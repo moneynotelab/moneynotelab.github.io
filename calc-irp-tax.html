@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연금저축·IRP 세액공제 계산기 — 900만원 한도, 얼마 돌려받나 | 머니노트 랩</title>
+<meta name="description" content="올해 연금저축·IRP에 넣은 금액으로 돌려받을 세액공제액을 계산합니다. 연금저축 600만원, 합산 900만원 한도와 공제율 16.5%/13.2%를 적용하고, 남은 한도에 더 넣었을 때의 추가 환급액까지 보여 줍니다.">
+<link rel="canonical" href="https://moneynotelab.github.io/calc-irp-tax.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니노트 랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="연금저축·IRP 세액공제 계산기 — 900만원 한도">
+<meta property="og:description" content="공제율 16.5%/13.2%, 한도 900만원. 올해 환급액과 남은 한도를 숫자로 확인하세요.">
+<meta property="og:url" content="https://moneynotelab.github.io/calc-irp-tax.html">
+<meta property="og:image" content="https://moneynotelab.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="연금저축·IRP 세액공제 계산기 (2026년)">
+<meta name="twitter:description" content="연금저축 600만원·합산 900만원 한도로 올해 환급액을 계산합니다.">
+<meta name="twitter:image" content="https://moneynotelab.github.io/assets/img/og-default.png">
+<meta name="theme-color" content="#f4f7f9">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>(function(){try{var t=localStorage.getItem("mnl-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "연금저축·IRP 세액공제 계산기",
+      "url": "https://moneynotelab.github.io/calc-irp-tax.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "연금저축·IRP 납입액으로 받을 수 있는 세액공제액을 2026년 소득세법 기준으로 계산하는 계산기",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "머니노트 랩" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://moneynotelab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "연금저축·IRP 세액공제", "item": "https://moneynotelab.github.io/calc-irp-tax.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "연금저축 900만원을 넣으면 900만원 모두 공제되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 연금저축계좌에 넣은 금액은 연 600만원까지만 인정됩니다. 600만원을 넘는 금액은 연금저축만으로는 공제되지 않고, IRP에 넣어야 합산 900만원 한도 안에서 공제받을 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "12월 31일에 입금하면 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "날짜만 보고 31일 밤에 이체하면 위험합니다. 금융회사마다 연말 입금 처리 시각이 달라 자정 전에 눌렀어도 다음 해 납입으로 잡힐 수 있습니다. 12월 26~30일 사이에 넣어 두는 편이 안전합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "낼 세금이 적으면 어떻게 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "세액공제는 계산된 세금에서 빼 주는 방식이라, 그해 낼 세금이 공제액보다 적으면 남는 공제는 돌려받지 못하고 사라집니다. 이월도 없습니다. 홈택스 연말정산 미리보기나 종합소득세 신고서에서 산출세액을 먼저 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금으로 IRP에 들어간 돈도 공제 대상인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. IRP로 받은 퇴직금(과세이연 소득)과 다른 연금계좌에서 옮겨 온 돈은 새로 넣은 돈으로 보지 않아 공제 대상이 아닙니다. DC형의 회사 부담금도 제외되며, 근로자가 DC형에 추가로 넣은 돈은 대상입니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="머니노트 랩 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+      </span>
+      <span>머니노트 랩<span class="brand__sub">퇴직·절세 실용 계산기</span></span>
+    </a>
+    <nav class="nav" data-nav aria-label="주요 메뉴">
+      <a href="calc-health-insurance.html">건강보험료</a>
+      <a href="calc-irp-tax.html" aria-current="page">연금·IRP 세액공제</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="disclaimer.html">면책조항</a>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="어두운 화면으로 전환">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="메뉴 열기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>연금저축·IRP 세액공제<br>900만원 한도 계산기</h1>
+      <p class="page-head__lead">
+        올해 연금저축·IRP에 넣은 돈으로 <strong>얼마를 돌려받는지</strong>, 그리고 <strong>더 넣으면 얼마를 더
+        받는지</strong>를 계산합니다. 900만원은 돌려받는 돈이 아니라 공제 대상 납입액의 한도입니다.
+      </p>
+      <div class="page-head__meta">
+        <span>2026년 소득세법 제59조의3 기준</span><span class="dot">·</span>
+        <span>지방소득세 포함 공제율</span><span class="dot">·</span>
+        <span>12월 31일 입금 마감</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="calc-layout">
+
+        <!-- 입력 -->
+        <div class="calc-form-wrap">
+          <form id="calcForm" novalidate>
+            <div class="panel">
+              <h2 class="panel__title"><span class="step">1</span> 내 소득 구간</h2>
+
+              <div class="field">
+                <label for="incomeType">소득 종류</label>
+                <span class="field__hint">공제율을 가르는 기준입니다.</span>
+                <select id="incomeType">
+                  <option value="salary" selected>근로소득 (직장인)</option>
+                  <option value="income">종합소득 (사업·프리랜서 등)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="income" id="incomeLabel">총급여 (연)</label>
+                <span class="field__hint" id="incomeHint">회사에서 받은 총급여(비과세 제외)를 넣으세요. 5,500만원 이하면 16.5% 구간입니다. 비우면 13.2% 구간으로 계산합니다.</span>
+                <div class="input-wrap">
+                  <input id="income" type="text" inputmode="numeric" value="50,000,000" autocomplete="off">
+                  <span class="input-suffix">원</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel__title"><span class="step">2</span> 올해 납입액</h2>
+
+              <div class="field">
+                <label for="pension">연금저축 납입액</label>
+                <span class="field__hint">연금저축계좌에 올해 들어간 금액 · 인정 한도 600만원</span>
+                <div class="input-wrap">
+                  <input id="pension" type="text" inputmode="numeric" value="3,000,000" autocomplete="off">
+                  <span class="input-suffix">원</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="irp">IRP 납입액</label>
+                <span class="field__hint">본인이 추가로 넣은 금액만. 퇴직금으로 이체된 금액은 빼고 계산하세요.</span>
+                <div class="input-wrap">
+                  <input id="irp" type="text" inputmode="numeric" value="" placeholder="0" autocomplete="off">
+                  <span class="input-suffix">원</span>
+                </div>
+              </div>
+
+              <details class="more">
+                <summary>더 정확하게 계산하기 (선택)</summary>
+                <div class="more__body">
+                  <div class="field">
+                    <label for="isa">ISA 만기 후 이전 금액</label>
+                    <span class="field__hint">
+                      계약기간 만료 후 60일 이내에 연금계좌로 옮긴 금액. 옮긴 금액의 10%와 300만원 중
+                      적은 금액만큼 합산 한도가 늘어납니다.
+                    </span>
+                    <div class="input-wrap">
+                      <input id="isa" type="text" inputmode="numeric" value="" placeholder="0" autocomplete="off">
+                      <span class="input-suffix">원</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="taxDue">올해 예상 산출세액</label>
+                    <span class="field__hint">
+                      공제를 받기 전 내 세금입니다. 홈택스 연말정산 미리보기나 5월 신고서에서 확인할 수
+                      있어요. 넣으면 '실제로 돌려받는 금액'을 계산합니다.
+                    </span>
+                    <div class="input-wrap">
+                      <input id="taxDue" type="text" inputmode="numeric" value="" placeholder="모르면 비워 두세요" autocomplete="off">
+                      <span class="input-suffix">원</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <div class="btn-row" style="margin-top:18px;">
+              <button class="btn btn--ghost" type="reset" id="resetBtn">초기값으로</button>
+            </div>
+          </form>
+
+          <div class="callout callout--warn" style="margin-top:20px;">
+            <div class="callout__title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            12월 31일 밤 이체는 피하세요
+            </div>
+            <p>
+              금융회사마다 연말 입금 처리 시각이 달라, 자정 전에 눌렀어도 다음 해 납입으로 잡힐 수
+              있습니다. <strong>12월 26~30일 사이</strong>에 넣어 두는 편이 안전합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 결과 -->
+        <div class="result calc-result">
+          <div class="result__head">
+            <h2>예상 세액공제</h2>
+            <span class="result__badge" id="rateBadge">16.5%</span>
+          </div>
+          <div class="result__body" id="resultBody">
+            <div class="verdict" aria-live="polite">
+              <div class="verdict__label" id="verdictLabel">올해 예상 세액공제</div>
+              <div class="verdict__main" id="verdictMain"><span class="verdict__amount">0원</span> 돌려받아요</div>
+              <div class="verdict__sub" id="verdictSub"></div>
+            </div>
+
+            <div style="margin-bottom:18px;">
+              <div class="compare-row__top">
+                <span class="compare-row__name">공제 한도 사용률</span>
+              </div>
+              <div class="bar"><div class="bar__fill bar__fill--brand" id="usageBar" style="width:0"></div></div>
+              <div class="result__note" id="usageText" style="margin-top:8px;"></div>
+            </div>
+
+            <div class="metrics">
+              <div class="metric">
+                <div class="metric__label">적용 공제율</div>
+                <div class="metric__value" id="mRate">16.5%</div>
+              </div>
+              <div class="metric">
+                <div class="metric__label">공제 대상 납입액</div>
+                <div class="metric__value" id="mRecognized">-</div>
+              </div>
+              <div class="metric">
+                <div class="metric__label">남은 한도</div>
+                <div class="metric__value" id="mRemaining">-</div>
+              </div>
+              <div class="metric">
+                <div class="metric__label">남은 한도 채우면</div>
+                <div class="metric__value" id="mNext">-</div>
+              </div>
+            </div>
+
+            <div class="callout callout--warn" id="taxNote" style="margin-top:16px;" hidden>
+              <div class="callout__title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+                낼 세금이 한도입니다
+              </div>
+              <p id="taxNoteText"></p>
+            </div>
+
+            <table class="breakdown" style="margin-top:18px;">
+              <caption>계산 내역</caption>
+              <tbody>
+                <tr><th scope="row">연금저축 납입액</th><td id="tPension">-</td></tr>
+                <tr><th scope="row">연금저축 인정액</th><td id="tPensionRecognized">-</td></tr>
+                <tr><th scope="row">IRP 납입액</th><td id="tIrp">-</td></tr>
+                <tr><th scope="row">합계 납입액</th><td id="tTotalPaid">-</td></tr>
+                <tr><th scope="row">적용 한도</th><td id="tLimit">-</td></tr>
+                <tr><th scope="row">공제 대상액</th><td id="tRecognized">-</td></tr>
+                <tr><th scope="row">공제율</th><td id="tRate">16.5%</td></tr>
+                <tr><th scope="row">세액공제액</th><td id="tDeduction">-</td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout" id="excessNote" style="margin-top:16px;" hidden>
+              <p id="excessNoteText"></p>
+            </div>
+
+            <p class="result__note" id="summaryText"></p>
+
+            <p class="result__note">
+              공제율은 소득세 15%·12%에 지방소득세 10%를 더한 16.5%·13.2%입니다. 한도는 연금저축 600만원,
+              연금저축+IRP 합산 900만원이며, ISA 만기 이전분이 있으면 최대 1,200만원까지 늘어납니다.
+            </p>
+
+            <div class="result__actions">
+              <button class="btn btn--ghost" type="button" data-copy-target="resultBody">결과 복사</button>
+              <button class="btn btn--ghost" type="button" onclick="window.print()">인쇄</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        <div class="toc" style="margin-bottom:32px;">
+          <strong style="color:var(--ink);">이 글에서 확인할 것</strong>
+          <ol>
+            <li><a href="#limit">900만원은 '돌려받는 돈'이 아닙니다</a></li>
+            <li><a href="#exclude">공제 대상에서 빠지는 돈</a></li>
+            <li><a href="#date">12월 31일까지 입금이 끝나야</a></li>
+            <li><a href="#taxdue">낼 세금이 적으면 공제도 줄어듭니다</a></li>
+            <li><a href="#order">어디에 먼저 넣을까</a></li>
+            <li><a href="#isa-limit">ISA 만기 자금을 옮겼다면</a></li>
+            <li><a href="#checklist">12월 31일 전 체크리스트</a></li>
+            <li><a href="#sources">출처와 기준일</a></li>
+          </ol>
+        </div>
+
+        <h2 id="limit">1. 900만원은 '돌려받는 돈'이 아닙니다</h2>
+        <p>
+          소득세법 제59조의3은 연금계좌세액공제를 이렇게 정합니다. 종합소득이 있는 거주자가 연금계좌에
+          납입한 금액의 12%(종합소득금액 4,500만원 이하이거나 근로소득만 있는 경우 총급여 5,500만원
+          이하이면 15%)를 그해 종합소득산출세액에서 빼 줍니다.
+        </p>
+        <p>
+          여기에 두 개의 상한이 붙습니다. 연금저축계좌에 넣은 금액은 연 <strong>600만원</strong>까지만 인정되고,
+          그 600만원 이내의 연금저축 납입액과 IRP·DC형 같은 퇴직연금계좌에 넣은 금액을 합쳐 연
+          <strong>900만원</strong>까지만 인정됩니다. 그래서 연금저축에 900만원을 넣어도 공제 대상은 600만원이고,
+          IRP에만 900만원을 넣으면 900만원 전액이 대상입니다.
+        </p>
+        <p>
+          세율은 소득세 12%·15%에 지방소득세 10%가 함께 줄어 <strong>13.2%·16.5%</strong>가 됩니다. 900만원을
+          채웠을 때 줄어드는 세금은 <strong>148만 5,000원</strong>(16.5%) 또는 <strong>118만 8,000원</strong>(13.2%)입니다.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption>납입액별 세금 감소액 (지방소득세 포함, 2026년)</caption>
+            <thead>
+              <tr><th scope="col">공제 대상 납입액</th><th scope="col">16.5% 구간</th><th scope="col">13.2% 구간</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">300만원</th><td>495,000원</td><td>396,000원</td></tr>
+              <tr><th scope="row">600만원</th><td>990,000원</td><td>792,000원</td></tr>
+              <tr><th scope="row">900만원</th><td>1,485,000원</td><td>1,188,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="exclude">2. 공제 대상에서 빠지는 돈</h2>
+        <p>
+          IRP로 받은 <strong>퇴직금(과세이연 소득)</strong>과 다른 연금계좌에서 옮겨 온 돈은 새로 넣은 돈으로 보지
+          않아 공제 대상이 아닙니다. 퇴직금은 이미 퇴직소득세를 미뤄 두는 혜택을 받고 있어서 한 번 더
+          공제하지 않는 구조입니다. 계좌 안에서 펀드를 갈아탄 것도 새 납입이 아니고, DC형의 회사
+          부담금도 본인이 낸 돈이 아니라 빠집니다. 반대로 DC형에 근로자가 추가로 넣은 돈은 공제 대상입니다.
+        </p>
+        <p>
+          퇴직 후 IRP 계좌에 퇴직금이 들어와 있다면, 그 금액은 빼고 <strong>본인이 새로 입금한 금액</strong>만
+          계산기에 넣으세요. 이 구분을 놓치면 환급액을 실제보다 크게 기대하게 됩니다.
+        </p>
+
+        <h2 id="date">3. 12월 31일까지 입금이 끝나야</h2>
+        <p>
+          소득세는 1월 1일부터 12월 31일까지를 한 해로 묶어 계산합니다(소득세법 제5조). 그래서 2026년
+          세액공제는 2026년 안에 계좌에 들어간 돈으로만 계산하고, 해를 넘겨 1월에 넣은 돈은 2027년
+          몫이 됩니다. 지난해 못 채운 한도를 올해 몰아서 채우는 것도 안 됩니다. 한도는 해마다 새로
+          생기고, 쓰지 않으면 그대로 없어집니다.
+        </p>
+
+        <h2 id="taxdue">4. 낼 세금이 적으면 공제도 줄어듭니다</h2>
+        <p>
+          세액공제는 '계산된 세금'에서 빼 주는 방식입니다. 그래서 그해 낼 세금이 공제액보다 적으면
+          남는 공제는 돌려받지 못하고 사라집니다. 이월도 없습니다.
+        </p>
+        <p>
+          예를 들어 다른 공제를 모두 받고 남은 세금이 50만원이라면, 16.5% 기준으로는 약 303만원,
+          13.2% 기준으로는 약 379만원을 넣으면 그해에 줄일 수 있는 세금을 사실상 다 줄인 셈이 됩니다.
+          900만원을 채우지 않아도 되는 경우인데도 "한도까지 채워야 한다"는 말에 끌려 넣으면, 묶어 둔
+          돈만 늘어납니다.
+        </p>
+        <p>
+          내 세금은 직장인이라면 홈택스 연말정산 미리보기에서, 사업·프리랜서 소득이 있다면 5월에 낸
+          종합소득세 신고서의 산출세액에서 확인할 수 있습니다. 계산기의 '올해 예상 산출세액' 칸에
+          넣으면 실제 돌려받는 금액과 쓰지 못하는 금액을 나눠서 보여 줍니다.
+        </p>
+
+        <h2 id="order">5. 어디에 먼저 넣을까</h2>
+        <p>
+          남은 금액이 정해졌다면 순서를 정합니다. 흔한 조합은 <strong>연금저축 600만원을 먼저 채우고,
+          나머지 300만원을 IRP</strong>에 넣는 것입니다. 연금저축은 IRP보다 돈을 꺼내기 상대적으로
+          자유롭기 때문입니다. IRP는 법에서 정한 사유(무주택자의 주택 구입, 전세보증금, 6개월 이상
+          요양, 파산·개인회생, 재난)가 아니면 중도인출이 되지 않고, 그 외에는 계좌를 해지해야 합니다.
+        </p>
+        <p>
+          두 계좌 모두 세액공제를 받은 금액을 중도에 꺼내면 <strong>16.5% 기타소득세</strong>가 붙습니다.
+          공제로 받은 16.5%를 다시 토해내는 셈이라, 1~2년 안에 쓸 돈은 넣지 않는 것이 맞습니다.
+        </p>
+
+        <h2 id="isa-limit">6. ISA 만기 자금을 옮겼다면 한도가 300만원 더</h2>
+        <p>
+          개인종합자산관리계좌(ISA)의 계약기간이 만료된 뒤 60일 이내에 잔액을 연금계좌로 옮기면, 옮긴
+          금액의 10%와 300만원 중 적은 금액만큼 공제 한도가 추가됩니다. 3,000만원을 옮기면 300만원이
+          추가되어 그해 공제 대상은 최대 <strong>1,200만원</strong>이 됩니다. 다만 이 추가 한도는 옮긴 해에만 쓰고
+          다음 해로 넘기지 못하며, 옮긴 돈 전부를 연금저축에 넣으면 연금저축 600만원 한도에 먼저
+          걸린다는 점도 기억해 두세요.
+        </p>
+
+        <h2 id="checklist">7. 12월 31일 전 체크리스트</h2>
+        <ul class="checklist">
+          <li>
+            가입한 금융회사 앱에서 <strong>올해 연금저축·IRP 납입액</strong>을 확인합니다.
+            퇴직금으로 들어온 금액은 빼고 셉니다.
+          </li>
+          <li>
+            홈택스 연말정산 미리보기(직장인)나 지난 5월 신고서에서 <strong>내 산출세액</strong>을 확인합니다.
+            50만원 이하면 900만원을 다 채울 필요가 없습니다.
+          </li>
+          <li>
+            남은 금액을 정했으면 <strong>12월 26~30일 사이</strong>에 입금합니다. 31일 당일은 처리 시각 때문에
+            피합니다.
+          </li>
+          <li>
+            ISA를 만기 해지했다면 <strong>60일 이내</strong>에 연금계좌로 이전해 추가 한도를 챙깁니다.
+          </li>
+          <li>
+            공제받은 금액을 1~2년 안에 꺼낼 계획이 있다면 넣지 않습니다. 중도해지 시 16.5%가 붙습니다.
+          </li>
+        </ul>
+
+        <div class="callout callout--brand" style="margin:2rem 0;">
+          <div class="callout__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+            2027년에 달라지는 것
+          </div>
+          <p>
+            2026년 8월 3일 정부가 발표한 세제개편안에는 연금계좌의 기본 한도(600만원·900만원)와
+            공제율(12%·15%)을 바꾸는 내용이 없습니다. 2027년 납입분부터 청년(15~34세)의 IRP 납입액
+            공제율을 올리는 내용만 담겨 있고, 이 역시 국회 심의 중입니다. 40~60대 기준은 올해와
+            같으니 "내년에 유리해지지 않을까" 기다릴 이유는 없습니다. 확정 내용은 국세청 안내로
+            확인하세요.
+          </p>
+        </div>
+
+        <h2 id="sources">8. 출처와 기준일</h2>
+        <div class="sources">
+          <ul>
+            <li>소득세법 제59조의3(연금계좌세액공제, 법률 제21221호, 2026. 1. 1. 시행) — 공제 대상·한도 600만원·900만원, 공제율 12%·15%, ISA 전환금액 추가 한도</li>
+            <li>소득세법 제5조(과세기간 1.1.~12.31.), 시행령 제40조의3(공제받지 않은 납입금), 제118조의3(전환특례)</li>
+            <li>근로자퇴직급여 보장법 시행령 제18조(IRP 중도인출 사유)</li>
+            <li>국세청 「연말정산 종합 안내 — 연금계좌 세액공제」</li>
+            <li>국세상담센터 「연금계좌세액공제」 Q&amp;A(중도해지 16.5%, 연금소득세율 5%·4%·3%)</li>
+            <li>금융감독원 통합연금포털 「퇴직연금 세제 — 세액공제」</li>
+            <li>기획재정부 「2026년 세제개편안」(2026. 8. 3.)</li>
+            <li>문의: 국세상담센터 ☎126</li>
+          </ul>
+          <p style="margin-top:12px;">
+            기준일 2026년 12월 1일(블로그 검증 자료) 이후 확인. 금액은 지방소득세를 포함한 계산상
+            최대치이며, 실제 공제액과 환급액은 산출세액과 다른 공제 항목에 따라 달라집니다.
+          </p>
+        </div>
+
+        <div class="callout callout--brand" style="margin-top:2rem;">
+          <div class="callout__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+            참고용 모의 계산입니다
+          </div>
+          <p>
+            이 계산기는 공개된 법령과 기관 자료를 바탕으로 한 참고용입니다. 실제 공제액과 환급액은
+            산출세액과 다른 공제 항목에 따라 달라집니다. 납입 전에 국세청(126)이나 가입 금융회사에
+            본인 기준으로 확인하세요. <a href="disclaimer.html">면책조항 전문</a>
+          </p>
+        </div>
+
+        <p style="margin-top:2rem;font-size:0.95rem;">
+          함께 보기 → <a href="calc-health-insurance.html">퇴직 후 건강보험료 비교 계산기 (임의계속가입 vs 지역가입자)</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand site-footer__brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+          </span>
+          <span>머니노트 랩</span>
+        </a>
+        <p style="max-width:34ch;font-size:0.86rem;">
+          퇴직·절세·생활금융을 숫자로 확인하는 실용 계산기 모음입니다.
+          모든 계산은 공개된 법령과 기관 자료를 기준으로 하며, 참고용입니다.
+        </p>
+      </div>
+      <div>
+        <h2>계산기</h2>
+        <ul>
+          <li><a href="calc-health-insurance.html">퇴직 후 건강보험료</a></li>
+          <li><a href="calc-irp-tax.html">연금저축·IRP 세액공제</a></li>
+          <li><a href="index.html#soon">준비 중인 도구</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="disclaimer.html">면책조항</a></li>
+          <li><a href="mailto:contact@moneynotelab.com">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__disc">
+      <p>
+        본 사이트는 정보 제공을 목적으로 하며, 특정 금융상품의 가입이나 투자·절세 상품을 권유하지 않습니다.
+        게시된 계산식과 기준값은 작성 시점의 법령·기관 안내에 따르며, 이후 개정으로 달라질 수 있습니다.
+        계산 결과의 최종 확인과 판단은 이용자 본인과 국민건강보험공단·국세청 등 공적 기관에서 하시기 바랍니다.
+      </p>
+      <p class="site-footer__copy">© <span data-current-year>2026</span> 머니노트 랩. 본 사이트의 글과 계산기는 생성형 AI의 도움을 받아 제작·검수합니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/calc-irp.js" defer></script>
+</body>
+</html>

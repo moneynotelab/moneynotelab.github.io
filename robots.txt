@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# 이미지 검색 로봇 허용
+User-agent: Googlebot-Image
+Allow: /
+
+Sitemap: https://moneynotelab.github.io/sitemap.xml

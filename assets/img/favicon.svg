@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="머니노트 랩">
+  <rect width="64" height="64" rx="15" fill="#0b6b52"/>
+  <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+    <path d="M16 44V32"/>
+    <path d="M28 44V20"/>
+    <path d="M40 44V27"/>
+    <path d="M14 50h36" stroke-opacity=".75"/>
+  </g>
+</svg>

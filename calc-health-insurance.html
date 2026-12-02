@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴직 후 건강보험료 비교 계산기 (임의계속가입 vs 지역가입자) | 머니노트 랩</title>
+<meta name="description" content="퇴직 후 건강보험료를 임의계속가입과 지역가입자로 나눠 월 납부액을 비교합니다. 2026년 건강보험료율 7.19%, 재산 부과점수당 211.5원, 재산 1억원 공제를 적용하며 신청 기한(첫 고지서 납부기한+2개월)도 함께 정리했습니다.">
+<link rel="canonical" href="https://moneynotelab.github.io/calc-health-insurance.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니노트 랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="퇴직 후 건강보험료 비교 계산기 — 임의계속가입 vs 지역가입자">
+<meta property="og:description" content="같은 조건에서 두 제도의 월 보험료와 연간 차액을 계산합니다. 2026년 요율·부과점수표 반영.">
+<meta property="og:url" content="https://moneynotelab.github.io/calc-health-insurance.html">
+<meta property="og:image" content="https://moneynotelab.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="퇴직 후 건강보험료 비교 계산기 (2026년)">
+<meta name="twitter:description" content="임의계속가입과 지역가입자, 내 조건에서 어느 쪽이 유리한지 월 납부액으로 비교합니다.">
+<meta name="twitter:image" content="https://moneynotelab.github.io/assets/img/og-default.png">
+<meta name="theme-color" content="#f4f7f9">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>(function(){try{var t=localStorage.getItem("mnl-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "퇴직 후 건강보험료 비교 계산기",
+      "url": "https://moneynotelab.github.io/calc-health-insurance.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "퇴직 후 임의계속가입과 지역가입자의 월 건강보험료를 2026년 기준으로 비교하는 계산기",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "머니노트 랩" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://moneynotelab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "퇴직 후 건강보험료 비교", "item": "https://moneynotelab.github.io/calc-health-insurance.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "임의계속가입 신청 기한은 퇴직일부터 2개월인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 기한의 기준은 퇴직일이 아니라 첫 지역보험료 고지서입니다. 고지서에 적힌 납부기한에서 2개월이 지나기 전까지 신청해야 합니다. 퇴직일로 계산하면 실제 기한보다 짧게 잡히기 쉽습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "임의계속가입이 항상 유리한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 임의계속보험료는 퇴직 전 월급만으로 정해져 재산을 보지 않지만, 지역보험료는 소득과 재산에 따라 낮게 나올 수 있습니다. 재산세 과세표준과 소득이 적은 세대는 지역가입자가 더 싼 경우가 흔합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "임의계속가입을 신청하면 바로 적용되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "신청과 보험료 납부는 별개입니다. 신청 후 처음 나오는 임의계속보험료를 납부기한부터 2개월 안에 내지 않으면 자격을 유지할 수 없고, 퇴직 다음 날부터 지역가입자였던 것으로 소급 정리됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "재산은 공시가격으로 넣어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "공시가격이 아니라 재산세 과세표준으로 넣어야 합니다. 과세표준은 공시가격에 공정시장가액비율을 곱해 정해지며, 고지서에 '과세표준'으로 표시됩니다. 여기서 1억원을 공제한 금액으로 60등급 점수를 매깁니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="머니노트 랩 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+      </span>
+      <span>머니노트 랩<span class="brand__sub">퇴직·절세 실용 계산기</span></span>
+    </a>
+    <nav class="nav" data-nav aria-label="주요 메뉴">
+      <a href="calc-health-insurance.html" aria-current="page">건강보험료</a>
+      <a href="calc-irp-tax.html">연금·IRP 세액공제</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="disclaimer.html">면책조항</a>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="어두운 화면으로 전환">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="메뉴 열기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>퇴직 후 건강보험료<br>임의계속가입 vs 지역가입자</h1>
+      <p class="page-head__lead">
+        퇴직하면 직장가입자 자격이 끝나고 지역가입자 고지서가 옵니다. 그 고지서를 받은 뒤
+        <strong>납부기한에서 2개월</strong> 안에 '임의계속가입'을 신청할 수 있는데, 어느 쪽이 싼지는
+        재산과 소득에 따라 갈립니다. 두 제도를 같은 조건에서 계산해 비교합니다.
+      </p>
+      <div class="page-head__meta">
+        <span>2026년 요율 기준</span><span class="dot">·</span>
+        <span>근거 국민건강보험법 제110조, 시행령 별표 4</span><span class="dot">·</span>
+        <span>참고용 모의 계산</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="calc-layout">
+
+        <!-- 입력 -->
+        <div class="calc-form-wrap">
+          <form id="calcForm" novalidate>
+            <div class="panel">
+              <h2 class="panel__title"><span class="step">1</span> 퇴직 전 월급</h2>
+
+              <div class="field">
+                <label for="avgWage">퇴직 전 평균 보수월액</label>
+                <span class="field__hint">
+                  퇴직한 달을 포함해 보수월액보험료가 산정된 최근 12개월의 평균입니다.
+                  임의계속가입 보험료의 기준이 됩니다.
+                </span>
+                <div class="input-wrap">
+                  <input id="avgWage" name="avgWage" type="text" inputmode="numeric" value="4,000,000" autocomplete="off" aria-describedby="avgWageError">
+                  <span class="input-suffix">원</span>
+                </div>
+                <span class="field__error" id="avgWageError" role="alert">퇴직 전 평균 보수월액을 입력해 주세요.</span>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel__title"><span class="step">2</span> 퇴직 후 소득</h2>
+
+              <details class="more">
+                <summary>소득이 있다면 입력 (선택)</summary>
+                <div class="more__body">
+                  <p style="font-size:0.86rem;color:var(--ink-3);margin-bottom:14px;">
+                    지역가입자는 소득과 재산으로 보험료를 냅니다. 근로·연금소득은 <strong>50%만</strong>,
+                    사업·기타소득은 <strong>100%</strong>가 반영됩니다. 이자·배당은 합계 1,000만원을
+                    넘을 때만 들어갑니다. 연금을 받기 시작한 퇴직자라면 연금소득을 넣어 보세요.
+                  </p>
+
+                  <div class="field">
+                    <label for="pension">연금소득 (연)</label>
+                    <span class="field__hint">국민연금·퇴직연금 등 연간 수령액 · 50% 반영</span>
+                    <div class="input-wrap">
+                      <input id="pension" type="text" inputmode="numeric" value="" placeholder="0" autocomplete="off">
+                      <span class="input-suffix">원</span>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="salary">근로소득 (연 총급여)</label>
+                    <span class="field__hint">재취업·아르바이트가 있다면 · 50% 반영</span>
+                    <div class="input-wrap">
+                      <input id="salary" type="text" inputmode="numeric" value="" placeholder="0" autocomplete="off">
+                      <span class="input-suffix">원</span>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="business">사업·기타소득 (연)</label>
+                    <span class="field__hint">프리랜서 3.3% 포함 · 100% 반영</span>
+                    <div class="input-wrap">
+                      <input id="business" type="text" inputmode="numeric" value="" placeholder="0" autocomplete="off">
+                      <span class="input-suffix">원</span>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="finance">이자·배당소득 (연)</label>
+                    <span class="field__hint">합계 1,000만원 초과일 때만 반영</span>
+                    <div class="input-wrap">
+                      <input id="finance" type="text" inputmode="numeric" value="" placeholder="0" autocomplete="off">
+                      <span class="input-suffix">원</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel__title"><span class="step">3</span> 재산</h2>
+
+              <div class="field">
+                <span class="field__label" id="propertyModeLabel">재산 입력 방식</span>
+                <div class="segmented" role="radiogroup" aria-labelledby="propertyModeLabel">
+                  <label>
+                    <input type="radio" name="propertyMode" value="taxbase" checked>
+                    <span>과세표준으로</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="propertyMode" value="points">
+                    <span>부과점수로</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field" id="propertyField">
+                <label for="property">재산세 과세표준 합계</label>
+                <span class="field__hint">
+                  고지서에 적힌 '과세표준'입니다. 공시가격이 아니며, 세대의 주택·건축물·토지
+                  과세표준을 합산한 금액입니다. 여기서 1억원을 먼저 공제합니다.
+                </span>
+                <div class="input-wrap">
+                  <input id="property" type="text" inputmode="numeric" value="300,000,000" autocomplete="off">
+                  <span class="input-suffix">원</span>
+                </div>
+              </div>
+
+              <div class="field" id="pointsField" hidden>
+                <label for="points">재산 부과점수</label>
+                <span class="field__hint">
+                  국민건강보험공단 모의계산에서 확인한 점수를 그대로 넣어도 됩니다.
+                </span>
+                <div class="input-wrap">
+                  <input id="points" type="text" inputmode="numeric" value="" placeholder="0" autocomplete="off">
+                  <span class="input-suffix">점</span>
+                </div>
+              </div>
+
+              <p style="font-size:0.82rem;color:var(--ink-3);margin:0;">
+                자동차는 2024년 2월부터 보험료 부과 대상에서 빠져 계산에 들어가지 않습니다
+                (국민건강보험법 시행령 별표 4 제4호 삭제).
+              </p>
+            </div>
+
+            <div class="btn-row" style="margin-top:18px;">
+              <button class="btn btn--ghost" type="reset" id="resetBtn">초기값으로</button>
+            </div>
+          </form>
+
+          <div class="callout callout--warn" style="margin-top:20px;">
+            <div class="callout__title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+              신청 기한은 '퇴직일 + 2개월'이 아닙니다
+            </div>
+            <p>
+              첫 <strong>지역보험료 고지서의 납부기한</strong>에서 2개월이 지나면 선택지가 사라집니다.
+              고지서를 받으면 그 날짜에 2개월을 더해 달력에 먼저 적어 두세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- 결과 -->
+        <div class="result calc-result">
+          <div class="result__head">
+            <h2>비교 결과</h2>
+            <span class="result__badge">2026년 기준</span>
+          </div>
+          <div class="result__body" id="resultBody">
+            <div class="verdict" aria-live="polite">
+              <div class="verdict__label" id="verdictLabel">계산 대기</div>
+              <div class="verdict__main" id="verdictMain">퇴직 전 보수월액을 입력하면<br>두 제도의 월 보험료를 비교합니다.</div>
+              <div class="verdict__sub" id="verdictSub">비워 둔 항목은 0원으로 계산합니다.</div>
+            </div>
+
+            <div id="barsBox" hidden>
+              <div class="compare-row" id="arbRow">
+                <div class="compare-row__top">
+                  <span class="compare-row__name">임의계속가입</span>
+                  <span class="compare-row__value"><span id="arbValue">0원</span> <small>/월</small></span>
+                </div>
+                <div class="bar"><div class="bar__fill bar__fill--brand" id="arbBar" style="width:0"></div></div>
+              </div>
+              <div class="compare-row" id="locRow">
+                <div class="compare-row__top">
+                  <span class="compare-row__name">지역가입자</span>
+                  <span class="compare-row__value"><span id="locValue">0원</span> <small>/월</small></span>
+                </div>
+                <div class="bar"><div class="bar__fill bar__fill--muted" id="locBar" style="width:0"></div></div>
+              </div>
+            </div>
+
+            <div class="metrics" id="metricsBox" hidden>
+              <div class="metric">
+                <div class="metric__label">임의계속 건강보험료</div>
+                <div class="metric__value" id="metricHealth">-</div>
+              </div>
+              <div class="metric">
+                <div class="metric__label">임의계속 장기요양</div>
+                <div class="metric__value" id="metricLtc">-</div>
+              </div>
+              <div class="metric">
+                <div class="metric__label">지역가입자 합계</div>
+                <div class="metric__value" id="metricLocal">-</div>
+              </div>
+              <div class="metric">
+                <div class="metric__label">연간 차액</div>
+                <div class="metric__value" id="metricSaving">-</div>
+              </div>
+            </div>
+
+            <div id="tableBox" hidden>
+              <table class="breakdown">
+                <caption>월 납부액 내역</caption>
+                <tbody>
+                  <tr><th scope="row">임의계속 · 기준 보수월액</th><td id="tWage">-</td></tr>
+                  <tr><th scope="row">임의계속 · 건강보험료</th><td id="tArbHealth">-</td></tr>
+                  <tr><th scope="row">임의계속 · 장기요양보험료</th><td id="tArbLtc">-</td></tr>
+                  <tr><th scope="row">임의계속 · 합계</th><td id="tArbTotal">-</td></tr>
+                  <tr><th scope="row">지역 · 소득분</th><td id="tLocIncome">-</td></tr>
+                  <tr><th scope="row">지역 · 재산분</th><td id="tLocProperty">-</td></tr>
+                  <tr><th scope="row">지역 · 건강보험료</th><td id="tLocHealth">-</td></tr>
+                  <tr><th scope="row">지역 · 장기요양보험료</th><td id="tLocLtc">-</td></tr>
+                  <tr><th scope="row">지역 · 합계</th><td id="tLocTotal">-</td></tr>
+                </tbody>
+              </table>
+              <p class="result__note" id="incomeNote"></p>
+            </div>
+
+            <p class="result__note">
+              건강보험료 7.19%, 장기요양보험료율 0.9448%(건강보험료 × 13.14%), 재산 부과점수당 211.5원,
+              지역보험료 하한 20,160원을 적용했습니다. 10원 미만은 버립니다. 지역보험료는 세대 단위로
+              부과되므로 세대 구성·경감·다른 소득에 따라 실제 고지액과 차이가 날 수 있습니다.
+            </p>
+
+            <div class="result__actions">
+              <button class="btn btn--ghost" type="button" data-copy-target="resultBody">결과 복사</button>
+              <button class="btn btn--ghost" type="button" onclick="window.print()">인쇄</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        <div class="toc" style="margin-bottom:32px;">
+          <strong style="color:var(--ink);">이 글에서 확인할 것</strong>
+          <ol>
+            <li><a href="#diff">두 제도는 무엇이 다른가</a></li>
+            <li><a href="#arbitrary">임의계속가입의 조건과 기한</a></li>
+            <li><a href="#formula">계산식과 실제 금액</a></li>
+            <li><a href="#which">어느 쪽이 유리한가</a></li>
+            <li><a href="#dependent">먼저 확인할 것 — 피부양자</a></li>
+            <li><a href="#checklist">신청 전 체크리스트</a></li>
+            <li><a href="#faq">자주 헷갈리는 것</a></li>
+            <li><a href="#sources">출처와 기준일</a></li>
+          </ol>
+        </div>
+
+        <h2 id="diff">1. 두 제도는 무엇이 다른가</h2>
+        <p>
+          퇴직하면 직장가입자 자격은 사용관계가 끝난 날의 <strong>다음 날</strong> 바뀝니다. 회사가 절반을
+          대주던 구조가 사라지고, 내 소득과 재산으로 세대 단위 보험료를 내는 지역가입자가 됩니다.
+          첫 고지서 금액이 재직 때보다 커 보이는 이유입니다.
+        </p>
+        <p>
+          이때 남는 선택이 <strong>임의계속가입</strong>입니다. 직장가입자 신분을 이어가며 보험료를 내되,
+          보수월액보험료의 50%를 경감받는 제도입니다. 다만 재산을 보지 않는 대신 퇴직 전 월급이
+          그대로 기준이 됩니다.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption>임의계속가입과 지역가입자 비교 (2026년)</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">임의계속가입</th><th scope="col">지역가입자</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">보험료 기준</th><td>퇴직 전 평균 보수월액</td><td>소득 + 재산</td></tr>
+              <tr><th scope="row">재산 반영</th><td>반영하지 않음</td><td>반영(1억원 공제 후 60등급)</td></tr>
+              <tr><th scope="row">적용 기간</th><td>최대 36개월</td><td>계속</td></tr>
+              <tr><th scope="row">신청</th><td>본인이 신청해야 적용</td><td>별도 신청 없음</td></tr>
+              <tr><th scope="row">피부양자</th><td>가족을 올릴 수 있음</td><td>없음</td></tr>
+              <tr><th scope="row">보험료 부담</th><td>본인 전액(50% 경감 반영)</td><td>본인 전액</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="arbitrary">2. 임의계속가입의 조건과 기한</h2>
+        <h3>누가 신청할 수 있나</h3>
+        <p>
+          퇴직한 날부터 거꾸로 <strong>18개월</strong> 동안 직장가입자였던 기간이 통산 <strong>1년(365일) 이상</strong>이면
+          됩니다. 한 회사에서 꼬박 1년을 채우지 않아도 되고, 여러 사업장의 기간을 합쳐 1년이면 됩니다.
+          개인사업 대표자로 있었던 기간은 이 1년에 들어가지 않습니다.
+        </p>
+
+        <h3>기한은 퇴직일이 아니라 고지서</h3>
+        <p>
+          가장 많이 틀리는 부분입니다. 기한의 기준은 퇴직일이 아니라 <strong>첫 지역보험료 고지서</strong>입니다.
+          고지서에 적힌 납부기한에서 <strong>2개월</strong>이 지나기 전까지 신청해야 하며, 이 날이 지나면
+          선택지 자체가 사라집니다. 퇴직일로 계산하면 실제 기한보다 짧게 잡히기 쉽습니다.
+        </p>
+
+        <h3>기간은 최대 36개월</h3>
+        <p>
+          퇴직 다음 날부터 세어 36개월이 되는 날까지가 한도입니다. 그 전에 재취업해 직장가입자가
+          되거나 가족의 피부양자가 되면 그 전날에 자격이 끝납니다. 스스로 그만두려면 탈퇴 신청서를
+          내면 되고, 효력은 접수된 날의 다음 날 생깁니다.
+        </p>
+
+        <div class="callout callout--warn" style="margin:1.6rem 0;">
+          <div class="callout__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            신청만 하면 끝이 아닙니다
+          </div>
+          <p>
+            신청한 뒤 처음 나오는 임의계속보험료를 그 납부기한부터 2개월 안에 내지 않으면 자격을
+            유지할 수 없습니다. 이때는 퇴직한 다음 날부터 지역가입자였던 것으로 소급해 정리됩니다.
+            <strong>신청 접수와 보험료 납부는 별개</strong>입니다.
+          </p>
+        </div>
+
+        <h2 id="formula">3. 계산식과 실제 금액</h2>
+        <h3>임의계속가입 — 반값이 된 직장보험료</h3>
+        <p>
+          퇴직한 달을 포함해 보수월액보험료가 산정된 최근 12개월의 <strong>평균 보수월액 × 7.19% × 50%</strong>에
+          장기요양보험료를 더합니다. 재직 때는 이 중 절반을 회사가 냈지만 임의계속가입자는 전액을
+          부담합니다. 대신 보험료 경감고시에 따라 보수월액보험료의 50%를 깎아 주기 때문에, 결과적으로
+          재직 때 월급에서 빠지던 금액과 비슷해집니다.
+        </p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption>평균 보수월액별 임의계속가입 월 납부액 (2026년)</caption>
+            <thead>
+              <tr><th scope="col">평균 보수월액</th><th scope="col">건강보험료(50% 경감)</th><th scope="col">장기요양보험료</th><th scope="col">월 합계</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">300만원</th><td>107,850원</td><td>14,170원</td><td>122,020원</td></tr>
+              <tr><th scope="row">400만원</th><td>143,800원</td><td>18,890원</td><td>162,690원</td></tr>
+              <tr><th scope="row">500만원</th><td>179,750원</td><td>23,610원</td><td>203,360원</td></tr>
+              <tr><th scope="row">600만원</th><td>215,700원</td><td>28,340원</td><td>244,040원</td></tr>
+              <tr><th scope="row">700만원</th><td>251,650원</td><td>33,060원</td><td>284,710원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.86rem;color:var(--ink-3);">
+          월급 외 소득이 연 2,000만원을 넘으면 초과분에 대한 보험료가 별도로 붙으며, 이 금액에는
+          50% 경감이 적용되지 않습니다.
+        </p>
+
+        <h3>지역가입자 — 소득 + 재산</h3>
+        <p>
+          <strong>소득월액 × 7.19%</strong>에 <strong>재산 부과점수 × 211.5원</strong>을 더하고, 거기에 건강보험료의
+          13.14%를 장기요양보험료로 붙입니다. 소득이 없어도 소득분 하한 <strong>20,160원</strong>이 적용되고,
+          월 보험료 상한은 <strong>4,591,740원</strong>입니다.
+        </p>
+        <p>
+          소득월액은 연간 소득을 12로 나눈 값입니다. 이때 근로소득과 연금소득은 <strong>50%만</strong> 반영되고,
+          사업·이자·배당·기타소득은 100% 반영됩니다. 같은 1,000만원이라도 연금으로 받으면 500만원으로
+          계산되는 것입니다. 연금이 주 수입인 퇴직자의 지역보험료가 생각보다 낮게 나오는 이유입니다.
+        </p>
+        <p>
+          재산은 재산세 과세표준을 세대 합산한 뒤 <strong>1억원을 빼고</strong>, 남은 금액을 60등급 표에 넣어
+          점수로 바꿉니다. 공시가격이 아니라 과세표준이라는 점이 중요합니다.
+        </p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption>소득이 없고 재산만 있는 세대의 월 납부액 (2026년)</caption>
+            <thead>
+              <tr><th scope="col">재산세 과세표준</th><th scope="col">재산 점수</th><th scope="col">월 합계</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">없음</th><td>0점</td><td>22,800원</td></tr>
+              <tr><th scope="row">2억원</th><td>439점</td><td>127,840원</td></tr>
+              <tr><th scope="row">3억원</th><td>586점</td><td>163,020원</td></tr>
+              <tr><th scope="row">4억원</th><td>681점</td><td>185,760원</td></tr>
+              <tr><th scope="row">5억원</th><td>757점</td><td>203,940원</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="which">4. 어느 쪽이 유리한가</h2>
+        <p>
+          숫자를 나란히 놓으면 갈리는 지점이 보입니다. 평균 보수월액 400만원인 사람의 임의계속가입은
+          월 <strong>162,690원</strong>입니다. 재산 과세표준 2억원 세대의 지역보험료는 127,840원으로 약
+          3만 5,000원 싸고, 4억원 세대는 185,760원으로 임의계속가입이 약 2만 3,000원 쌉니다.
+          과세표준 3억원(공제 후 2억원)이면 지역보험료가 163,020원으로 임의계속보험료와 거의 같아집니다.
+        </p>
+        <p>
+          정리하면 <strong>재산과 소득이 적으면 지역가입자</strong>, <strong>재산이 크거나 소득이 많으면 임의계속가입</strong>입니다.
+          임의계속보험료는 재산을 보지 않으므로 집이 큰데 소득이 적은 경우, 반대로 소득이 큰데 재산이
+          적은 경우에 방향이 갈립니다. 본인 재산 과세표준과 지난해 소득 두 줄만 확인하면 답이 거의 정해집니다.
+        </p>
+        <p>
+          공단도 임의계속보험료가 지역보험료보다 큰 경우 신청에 유의하라고 안내합니다. 신청 화면의
+          예상보험료와, 같은 소득·재산을 넣은 지역보험료 모의계산을 나란히 놓고 비교하는 것이 가장 정확합니다.
+        </p>
+
+        <h2 id="dependent">5. 먼저 확인할 것 — 피부양자</h2>
+        <p>
+          배우자나 자녀가 직장가입자라면 그 밑으로 들어가는 길이 있습니다. 소득 합계가 연
+          <strong>2,000만원 이하</strong>이고 재산세 과세표준이 <strong>5억 4,000만원 이하</strong>일 때입니다.
+          5억 4,000만원을 넘고 9억원 이하라면 연 소득 <strong>1,000만원 이하</strong>일 때만 인정됩니다.
+          이 요건을 채우면 월 보험료가 0원이므로, 임의계속가입보다 먼저 따져볼 자리입니다.
+        </p>
+
+        <h2 id="checklist">6. 신청 전 체크리스트</h2>
+        <ul class="checklist">
+          <li>
+            <strong>첫 지역보험료 고지서의 납부기한</strong>을 찾아 그 날짜에 2개월을 더한 날을 달력에 적습니다.
+            이 날이 신청 마감입니다.
+          </li>
+          <li>
+            국민건강보험공단 홈페이지나 'The건강보험' 앱에서 <strong>임의계속 가입 신청 및 결과조회</strong>를 열어
+            예상보험료를 조회합니다. 본인인증이 필요하고, 조회만으로는 신청되지 않습니다.
+          </li>
+          <li>
+            같은 소득·재산으로 <strong>지역보험료 모의계산</strong>을 돌려 두 금액을 나란히 놓습니다.
+            이 계산기의 결과와도 비교해 보세요.
+          </li>
+          <li>
+            배우자·자녀가 직장가입자라면 <strong>피부양자 요건</strong>(소득 2,000만원, 재산 5억 4,000만원)을
+            함께 확인합니다. 요건이 되면 보험료는 0원입니다.
+          </li>
+          <li>
+            신청했다면 <strong>첫 임의계속보험료</strong>를 납부기한부터 2개월 안에 냅니다. 미납이면 자격이
+            소급해 취소됩니다.
+          </li>
+        </ul>
+
+        <h2 id="faq">7. 자주 헷갈리는 것</h2>
+        <h3>Q. 임의계속가입이 항상 유리한가요?</h3>
+        <p>
+          아닙니다. 재산과 소득이 적은 세대는 지역가입자가 더 싼 경우가 흔합니다. 이때는 신청하지
+          않는 것이 답입니다. 반대로 집이 크거나 사업·임대소득이 있으면 지역보험료가 빠르게 올라가
+          임의계속가입이 유리해집니다.
+        </p>
+        <h3>Q. 재산은 공시가격으로 넣어야 하나요?</h3>
+        <p>
+          아닙니다. <strong>재산세 과세표준</strong>입니다. 공시가격에 공정시장가액비율을 곱해 정해지고,
+          재산세 고지서에 '과세표준'으로 표시됩니다.
+        </p>
+        <h3>Q. 자동차도 보험료에 들어가나요?</h3>
+        <p>
+          2024년 2월 시행령 개정으로 자동차에 대한 부과점수 조항(별표 4 제4호)이 삭제되어, 2026년에는
+          자동차가 지역보험료 계산에 들어가지 않습니다.
+        </p>
+        <h3>Q. 36개월 동안 금액이 그대로인가요?</h3>
+        <p>
+          임의계속보험료는 퇴직 전 평균 보수월액으로 정해지므로 재산 변화에는 흔들리지 않습니다.
+          다만 보험료율이 매년 바뀌고, 그 사이 국민연금 수령이나 가족의 취업·퇴직으로 조건이 달라질 수
+          있으니 1년에 한 번은 다시 계산해 보는 편이 안전합니다.
+        </p>
+
+        <h2 id="sources">8. 출처와 기준일</h2>
+        <div class="sources">
+          <ul>
+            <li>국민건강보험법 제110조(실업자에 대한 특례 — 신청 자격·기한·보수월액·전액 부담): law.go.kr</li>
+            <li>국민건강보험법 시행령 제77조(임의계속가입자 적용기간 36개월), 제42조·별표 4(보험료부과점수 산정방법, 재산 60등급표), 제44조(점수당 금액)</li>
+            <li>국민건강보험법 시행규칙 제62조·제63조 및 별지 제39호서식(신청서, 첫 보험료 2개월 미납 시 소급 상실)</li>
+            <li>보건복지부 고시 제2025-221호(보험료 경감고시) 제9조 — 임의계속가입자 보수월액보험료 50% 경감</li>
+            <li>국민건강보험공단 「2026년 달라지는 건강·장기요양제도」 — 보험료율 7.19%, 재산 부과점수당 211.5원, 지역보험료 상한 4,591,740원·하한 20,160원</li>
+            <li>국민건강보험공단 「2026년도 보험료율 인상 안내」 — 장기요양보험료 = 건강보험료 × 0.9448% ÷ 7.19%</li>
+            <li>보건복지부 보도자료 — 2026년 건강보험료율 7.19% 결정(2025.8.28), 장기요양보험료율 0.9448%(2025.11.4)</li>
+            <li>문의: 국민건강보험공단 ☎1577-1000 (평일 09~18시)</li>
+          </ul>
+          <p style="margin-top:12px;">기준일 2026년 12월 3일. 이후 법령·고시 개정으로 요율과 한도가 달라질 수 있습니다.</p>
+        </div>
+
+        <div class="callout callout--brand" style="margin-top:2rem;">
+          <div class="callout__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+            참고용 모의 계산입니다
+          </div>
+          <p>
+            이 계산기는 공개된 법령과 기관 안내를 바탕으로 한 참고용입니다. 실제 고지액은 세대 구성,
+            소득 종류와 금액, 세대별 경감, 공단이 인정하는 공제 내역에 따라 달라집니다. 신청 전에
+            국민건강보험공단(1577-1000)에서 본인 기준 금액을 확인하세요.
+            <a href="disclaimer.html">면책조항 전문</a>
+          </p>
+        </div>
+
+        <p style="margin-top:2rem;font-size:0.95rem;">
+          다음 계산기 → <a href="calc-irp-tax.html">연금저축·IRP 세액공제 900만원 한도 계산기</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand site-footer__brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+          </span>
+          <span>머니노트 랩</span>
+        </a>
+        <p style="max-width:34ch;font-size:0.86rem;">
+          퇴직·절세·생활금융을 숫자로 확인하는 실용 계산기 모음입니다.
+          모든 계산은 공개된 법령과 기관 자료를 기준으로 하며, 참고용입니다.
+        </p>
+      </div>
+      <div>
+        <h2>계산기</h2>
+        <ul>
+          <li><a href="calc-health-insurance.html">퇴직 후 건강보험료</a></li>
+          <li><a href="calc-irp-tax.html">연금저축·IRP 세액공제</a></li>
+          <li><a href="index.html#soon">준비 중인 도구</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="disclaimer.html">면책조항</a></li>
+          <li><a href="mailto:contact@moneynotelab.com">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__disc">
+      <p>
+        본 사이트는 정보 제공을 목적으로 하며, 특정 금융상품의 가입이나 투자·절세 상품을 권유하지 않습니다.
+        게시된 계산식과 기준값은 작성 시점의 법령·기관 안내에 따르며, 이후 개정으로 달라질 수 있습니다.
+        계산 결과의 최종 확인과 판단은 이용자 본인과 국민건강보험공단·국세청 등 공적 기관에서 하시기 바랍니다.
+      </p>
+      <p class="site-footer__copy">© <span data-current-year>2026</span> 머니노트 랩. 본 사이트의 글과 계산기는 생성형 AI의 도움을 받아 제작·검수합니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/calc-health.js" defer></script>
+</body>
+</html>
