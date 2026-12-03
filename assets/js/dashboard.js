@@ -54,10 +54,11 @@
         if (m.change_unit === "%p") {
           changeEl.textContent = arrow + " " + diff + "%p (전월 대비)";
         } else {
-          var base = m.change_pct === null || m.change_pct === undefined
-            ? ""
-            : " (" + fmt(Math.abs(m.change_pct), 2) + "%)";
-          changeEl.textContent = arrow + " " + diff + (m.unit || "") + base + " (전일 대비)";
+          var pctText = "";
+          if (m.change_pct !== null && m.change_pct !== undefined && Math.abs(m.change_pct) >= 0.005) {
+            pctText = " (" + fmt(Math.abs(m.change_pct), 2) + "%)";
+          }
+          changeEl.textContent = arrow + " " + diff + (m.unit || "") + pctText + " (전일 대비)";
         }
         changeEl.setAttribute("data-dir", dir);
       }
