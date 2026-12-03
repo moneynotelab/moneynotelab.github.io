@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#f4f7f9">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=20261203-5">
+<link rel="stylesheet" href="assets/css/style.css?v=20261203-6">
 <script>(function(){try{var t=localStorage.getItem("mnl-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -54,6 +54,7 @@
       <a href="calc-health-insurance.html">건강보험료</a>
       <a href="calc-irp-tax.html">연금·IRP 세액공제</a>
       <a href="calc-national-pension.html">국민연금 수령시점</a>
+      <a href="dashboard.html">오늘의 지표</a>
       <a href="about.html">사이트 소개</a>
       <a href="disclaimer.html">면책조항</a>
     </nav>
@@ -96,6 +97,27 @@
           서버로 전송되는 개인정보 없음
         </span>
         <span>기준일 <time datetime="2026-12-03">2026년 12월 3일</time></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="today">
+    <div class="wrap">
+      <div class="callout callout--brand" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+        <div style="min-width:min(100%,320px);flex:1;">
+          <div class="callout__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 6-7"/><path d="M3 21h18"/></svg>
+            오늘의 금융지표 — 매일 아침 자동 갱신
+          </div>
+          <p style="margin:0;">
+            기준금리·원/달러 환율·소비자물가를 공개 데이터로 다시 받아 기준일과 함께 보여 줍니다.
+            2026년 건강보험료율·국민연금·최저임금 같은 제도 기준도 한 화면에 정리했습니다.
+          </p>
+        </div>
+        <a class="btn" href="dashboard.html">
+          지표 보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
     </div>
   </section>
@@ -276,6 +298,7 @@
       <div>
         <h2>사이트</h2>
         <ul>
+          <li><a href="dashboard.html">오늘의 금융지표</a></li>
           <li><a href="about.html">사이트 소개</a></li>
           <li><a href="privacy.html">개인정보처리방침</a></li>
           <li><a href="disclaimer.html">면책조항</a></li>
