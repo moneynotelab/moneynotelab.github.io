@@ -346,10 +346,8 @@ var PensionCalc = (function () {
         rows.push(
           '<tr class="' + (isSel ? "is-selected" : "") + '"' + (isSel ? ' aria-current="true"' : "") + ">" +
             "<th scope=\"row\">" + o.label + "</th>" +
-            "<td>" + o.startAge + "세</td>" +
-            "<td>" + Math.round(o.rate * 1000) / 10 + "%</td>" +
+            "<td>" + o.startAge + "세 · " + Math.round(o.rate * 1000) / 10 + "%</td>" +
             "<td>" + money(o.monthly) + "원</td>" +
-            "<td>" + (o.offset === 0 ? "—" : signedWon(o.diff)) + "</td>" +
             "<td>" + (o.offset === 0 ? "—" : o.breakEvenText) + "</td>" +
             "<td>" + money(o.cumulative) + "원</td>" +
           "</tr>"
