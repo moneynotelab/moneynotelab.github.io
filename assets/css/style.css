@@ -996,9 +996,9 @@ legend {
 .legend-swatch--late { background: var(--accent); }
 
 /* 12-c. 결과 표(수령 시점별) ---------------------------------------------- */
-.data-table--compact { font-size: 0.78rem; min-width: 100%; }
+.data-table--compact { font-size: 0.76rem; min-width: 0; }
 .data-table--compact th,
-.data-table--compact td { padding: 8px 4px; white-space: nowrap; }
+.data-table--compact td { padding: 8px 3px; white-space: nowrap; }
 .data-table--compact th:first-child,
 .data-table--compact td:first-child { white-space: normal; padding-right: 8px; }
 .plan-cell__name { display: block; font-weight: 700; color: var(--ink); }
