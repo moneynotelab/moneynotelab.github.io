@@ -952,6 +952,61 @@ legend {
 @media (max-width: 939px) {
   .calc-result { order: -1; }
 }
+
+/* 12-b. 누적 수령액 그래프 ------------------------------------------------- */
+.chart-box {
+  margin-top: 6px;
+  padding: 10px 12px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.chart-box:empty { display: none; }
+.chart { width: 100%; height: auto; }
+.chart-grid { stroke: var(--line-strong); stroke-width: 1; opacity: 0.7; }
+.chart-marker { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.chart-line { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.chart-line--early { stroke: var(--ink-3); }
+.chart-line--normal { stroke: var(--brand); }
+.chart-line--late { stroke: var(--accent); }
+.chart-label {
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 600;
+  fill: var(--ink-3);
+}
+.chart-label--marker { fill: var(--ink-2); }
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-swatch {
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--ink-3);
+}
+.legend-swatch--normal { background: var(--brand); }
+.legend-swatch--late { background: var(--accent); }
+
+/* 12-c. 결과 표(수령 시점별) ---------------------------------------------- */
+.data-table--compact { font-size: 0.82rem; min-width: 560px; }
+.data-table--compact th,
+.data-table--compact td { padding: 8px 8px; }
+.data-table--compact tbody tr.is-selected {
+  background: var(--brand-soft);
+}
+.data-table--compact tbody tr.is-selected th,
+.data-table--compact tbody tr.is-selected td {
+  color: var(--ink);
+  font-weight: 800;
+}
 @media (max-width: 480px) {
   .result__head, .result__body { padding-inline: 16px; }
   .metrics { grid-template-columns: 1fr 1fr; gap: 8px; }
