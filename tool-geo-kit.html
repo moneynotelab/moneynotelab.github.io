@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 검색(GEO) 준비도 진단·llms.txt 생성기 (무료) | 머니노트 랩</title>
+<meta name="description" content="우리 사이트가 AI 검색에 얼마나 잘 읽히는지 8개 항목 100점으로 진단하고, 상호·서비스·Q&A만 넣으면 llms.txt와 Organization·FAQPage JSON-LD를 바로 복사·다운로드할 수 있습니다. 회원가입 없이 무료, 입력값은 브라우저 밖으로 나가지 않습니다.">
+<link rel="canonical" href="https://moneynotelab.github.io/tool-geo-kit.html">
+<meta name="robots" content="index,follow">
+<meta name="author" content="머니노트 랩">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니노트 랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI 검색(GEO) 준비도 진단·llms.txt 생성기">
+<meta property="og:description" content="8개 항목 자가 진단으로 AI 검색 준비도를 확인하고, llms.txt와 JSON-LD를 1분 만에 만들어 붙이세요. 과장 없는 무료 진단.">
+<meta property="og:url" content="https://moneynotelab.github.io/tool-geo-kit.html">
+<meta property="og:image" content="https://moneynotelab.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 검색 준비도 진단·llms.txt 생성기">
+<meta name="twitter:description" content="챗GPT·퍼플렉시티·구글 AI 요약에 인용되려면 무엇을 갖춰야 할까요. 8항목 진단과 llms.txt·JSON-LD 생성기를 무료로 제공합니다.">
+<meta name="twitter:image" content="https://moneynotelab.github.io/assets/img/og-default.png">
+<meta name="theme-color" content="#f4f7f9">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css?v=20261207-3">
+<script>(function(){try{var t=localStorage.getItem("mnl-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "AI 검색(GEO) 준비도 진단·llms.txt 생성기",
+      "url": "https://moneynotelab.github.io/tool-geo-kit.html",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "8개 항목으로 사이트가 AI 검색에 얼마나 잘 읽히는지 100점으로 진단하고, 상호·사이트 주소·서비스·Q&A를 입력하면 llms.txt와 Organization·WebSite·FAQPage JSON-LD를 생성해 복사·다운로드할 수 있는 무료 도구",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "머니노트 랩" },
+      "featureList": "AI 검색 준비도 8항목 자가 진단, 부족 항목별 개선 가이드, llms.txt 생성·복사·다운로드, Organization·WebSite·FAQPage JSON-LD 생성, 진단 결과 요약 복사"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://moneynotelab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "AI 검색(GEO) 도구", "item": "https://moneynotelab.github.io/tool-geo-kit.html" }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "AI 검색 준비도 진단하고 llms.txt·JSON-LD 만드는 방법",
+      "description": "8개 항목을 체크해 준비도를 확인하고, 사이트 정보를 넣어 llms.txt와 구조화 데이터를 만들어 붙이는 3단계입니다.",
+      "inLanguage": "ko-KR",
+      "totalTime": "PT5M",
+      "tool": [ { "@type": "HowToTool", "name": "AI 검색 준비도 진단·llms.txt 생성기" } ],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "8개 항목 체크", "text": "robots.txt 허용, 본문에 적힌 가격·영업시간, 구조화 데이터, Q&A, 페이지별 제목, 출처·기준일, 사이트맵, llms.txt 여부를 차례로 확인합니다. 체크할 때마다 점수와 부족한 항목의 개선 방법이 바로 나옵니다." },
+        { "@type": "HowToStep", "position": 2, "name": "llms.txt와 JSON-LD 생성", "text": "상호, 사이트 주소, 한 줄 소개, 핵심 서비스 3개, 대표 질문과 답 2쌍을 넣으면 llms.txt와 Organization·WebSite·FAQPage JSON-LD가 실시간으로 만들어집니다. 복사해서 사이트 루트와 head에 붙입니다." },
+        { "@type": "HowToStep", "position": 3, "name": "진단 결과와 함께 점검 의뢰", "text": "부족한 항목이 많거나 페이지가 여러 개면 진단 결과를 복사해 문의 폼으로 보냅니다. 범위와 비용을 확인한 뒤 맞춤 세팅을 진행합니다." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "GEO(AI 검색 최적화)는 SEO와 무엇이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "구글은 2026년 공식 가이드에서 생성형 AI 검색(AI 개요·AI 모드) 최적화도 결국 SEO라고 밝혔습니다. 다만 답이 문장으로 합성되므로, 링크 제목만 잘 쓰는 것으로는 부족하고 본문에 숫자·조건·기준일이 문장으로 적혀 있어야 인용되기 쉽습니다. 이 도구는 그 차이를 8개 항목으로 점검합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "llms.txt만 만들면 챗GPT가 우리 사이트를 인용하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. llms.txt는 2024년 9월 제안된 관례로 표준이 아니며, 구글 검색은 이 파일을 쓰지 않는다고 공식 문서에 밝혔습니다. 2026년 로그 연구에서도 파일을 둔 사이트 대부분이 한 달간 요청을 받지 못했고, 인용 빈도와의 상관관계도 확인되지 않았습니다. 비용이 거의 들지 않아 함께 두는 파일로 보고, 실제 인용은 본문의 정확한 정보와 구조화 데이터에서 나온다고 보는 편이 맞습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "진단 점수는 공식 점수인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 공개된 검색엔진 가이드와 2026년 현재 확인 가능한 자료를 바탕으로 만든 참고용 자가 점검입니다. 점수 자체보다 체크하지 못한 항목의 개선 안내를 순서대로 처리하는 데 쓰시기 바랍니다. 점수와 AI 노출은 비례하지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "JSON-LD 구조화 데이터는 꼭 필요한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "검색엔진이 상호·서비스·질문을 기계가 읽는 형태로 확인하는 데 도움이 됩니다. 다만 화면에 보이는 내용과 다르면 스팸으로 처리될 수 있으므로, 실제 가격·영업시간·서비스와 똑같이 적어야 합니다. 이 도구는 Organization·WebSite·FAQPage를 만들며, 매장이라면 LocalBusiness로 바꾸고 주소·전화·영업시간을 채우도록 안내합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "소상공인이나 1인 사업자도 직접 할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 이 페이지의 생성기는 상호·주소·서비스·질문만 알면 되고, 만든 파일을 사이트 루트와 head에 붙이는 일만 남습니다. 다만 사이트가 이미지 중심이거나 페이지가 10개를 넘으면 손볼 곳이 많아져, 진단 결과를 보고 범위를 정하는 편이 좋습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 정보는 어디로 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "서버로 보내지 않습니다. 진단과 생성은 접속한 브라우저 안에서 자바스크립트로만 처리되고, 입력값을 저장하거나 계정에 남기지 않습니다. 문의 폼을 직접 보낼 때만 작성한 내용이 전달됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "유료 맞춤 세팅은 무엇을 해 주나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "진단 결과를 바탕으로 llms.txt와 구조화 데이터를 직접 넣고, 본문에 흩어진 가격·영업시간·서비스 정보를 AI가 읽을 수 있는 형태로 정리하며, 대표 질문 20개 분량의 Q&A와 점검 리포트를 만들어 드립니다. AI 검색 노출이나 인용을 보장하지는 않으며, 범위와 비용은 페이지 수와 언어에 따라 견적으로 안내합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="머니노트 랩 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+      </span>
+      <span>머니노트 랩<span class="brand__sub">퇴직·절세 실용 계산기</span></span>
+    </a>
+    <nav class="nav" data-nav aria-label="주요 메뉴">
+      <a href="calc-health-insurance.html">건강보험료</a>
+      <a href="calc-irp-tax.html">연금·IRP 세액공제</a>
+      <a href="calc-national-pension.html">국민연금 수령시점</a>
+      <a href="calc-retirement-tax.html">퇴직소득세</a>
+      <a href="dashboard.html">오늘의 지표</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="disclaimer.html">면책조항</a>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="어두운 화면으로 전환">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="메뉴 열기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>AI 검색 준비도 진단 &amp;<br>llms.txt 생성기</h1>
+      <p class="page-head__lead">
+        챗GPT·퍼플렉시티·구글 AI 요약은 사이트를 눌러 들어오지 않고, 검색 색인에 있는 <strong>문장과 구조를 읽어 인용</strong>합니다.
+        8개 항목으로 우리 사이트가 AI에게 얼마나 읽히기 쉬운지 <strong>100점으로 확인</strong>하고,
+        llms.txt와 구조화 데이터(JSON-LD)를 <strong>1분 만에 만들어</strong> 붙여 보세요.
+      </p>
+      <div class="page-head__meta">
+        <span>2026년 12월 기준</span><span class="dot">·</span>
+        <span>무료 · 회원가입 없음</span><span class="dot">·</span>
+        <span>참고용 자가 진단</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="calc-layout">
+
+        <!-- 입력 -->
+        <div class="calc-form-wrap">
+          <form id="calcForm" novalidate>
+            <div class="panel">
+              <h2 class="panel__title"><span class="step">1</span> AI 검색 준비도 8항목</h2>
+              <p class="field__hint" style="margin-top:-6px;">
+                지금 우리 사이트에 해당하는 항목만 체크하세요. 체크할 때마다 점수와 부족한 항목의 개선 방법이 오른쪽에 바로 나옵니다.
+                잘 모르겠는 항목은 비워 두고, 오른쪽 개선 안내를 보고 확인하면 됩니다.
+              </p>
+
+              <div class="geo-checks">
+                <label class="check check--geo" for="geo-crawl">
+                  <input id="geo-crawl" type="checkbox" data-geo-check="crawl" checked>
+                  <span>
+                    <span class="check__title">검색엔진·AI 크롤러를 막지 않았어요 <span class="chip chip--xs">15점</span></span>
+                    <span class="check__desc">robots.txt에서 Googlebot·Bingbot을 허용했고, AI 검색 크롤러(GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot)도 차단하지 않았습니다.</span>
+                  </span>
+                </label>
+                <label class="check check--geo" for="geo-facts">
+                  <input id="geo-facts" type="checkbox" data-geo-check="facts" checked>
+                  <span>
+                    <span class="check__title">가격·영업시간·서비스 범위가 본문 글자로 적혀 있어요 <span class="chip chip--xs">20점</span></span>
+                    <span class="check__desc">이미지·표 안에만 있거나 '문의'로 비워 두지 않고, 숫자와 조건을 문장으로도 적었습니다.</span>
+                  </span>
+                </label>
+                <label class="check check--geo" for="geo-schema">
+                  <input id="geo-schema" type="checkbox" data-geo-check="schema">
+                  <span>
+                    <span class="check__title">구조화 데이터(JSON-LD)가 있어요 <span class="chip chip--xs">15점</span></span>
+                    <span class="check__desc">Organization·LocalBusiness·FAQPage 같은 schema.org 형식으로 상호·서비스·질문을 기계가 읽는 형태로 표시합니다.</span>
+                  </span>
+                </label>
+                <label class="check check--geo" for="geo-faq">
+                  <input id="geo-faq" type="checkbox" data-geo-check="faq" checked>
+                  <span>
+                    <span class="check__title">고객이 묻는 질문과 답이 Q&amp;A 형식으로 있어요 <span class="chip chip--xs">12점</span></span>
+                    <span class="check__desc">상담에서 반복되는 질문을 'Q. / A.' 형태로 한 페이지에 정리했습니다.</span>
+                  </span>
+                </label>
+                <label class="check check--geo" for="geo-meta">
+                  <input id="geo-meta" type="checkbox" data-geo-check="meta" checked>
+                  <span>
+                    <span class="check__title">페이지마다 고유한 title·description·canonical이 있어요 <span class="chip chip--xs">10점</span></span>
+                    <span class="check__desc">복사한 페이지가 아니라 페이지별 제목과 설명이 다르고, 대표 주소(canonical)를 지정했습니다.</span>
+                  </span>
+                </label>
+                <label class="check check--geo" for="geo-source">
+                  <input id="geo-source" type="checkbox" data-geo-check="source">
+                  <span>
+                    <span class="check__title">정보의 출처·기준일·운영 주체를 밝히고 있어요 <span class="chip chip--xs">10점</span></span>
+                    <span class="check__desc">가격·비교 정보에 기준일과 근거를 적고, 사업자 정보·개인정보처리방침으로 신뢰를 보였습니다.</span>
+                  </span>
+                </label>
+                <label class="check check--geo" for="geo-sitemap">
+                  <input id="geo-sitemap" type="checkbox" data-geo-check="sitemap">
+                  <span>
+                    <span class="check__title">sitemap.xml을 제출했고 최근 페이지가 반영돼 있어요 <span class="chip chip--xs">10점</span></span>
+                    <span class="check__desc">Search Console·Bing Webmaster Tools·네이버 서치어드바이저에 사이트맵을 제출했습니다.</span>
+                  </span>
+                </label>
+                <label class="check check--geo" for="geo-llms">
+                  <input id="geo-llms" type="checkbox" data-geo-check="llms">
+                  <span>
+                    <span class="check__title">llms.txt(또는 llms-full.txt)를 제공해요 <span class="chip chip--xs">8점</span></span>
+                    <span class="check__desc">AI에게 사이트 구조와 핵심 정보를 알려 주는 Markdown 파일입니다. 아직 표준이 아닌 제안 형식이라 배점을 가장 낮게 두었습니다.</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel__title"><span class="step">2</span> llms.txt · JSON-LD 생성</h2>
+              <p class="field__hint" style="margin-top:-6px;">
+                예시 값이 채워져 있습니다. 우리 사업 정보로 바꾸면 오른쪽 파일이 바로 갱신됩니다. 입력값은 서버로 전송되지 않습니다.
+              </p>
+
+              <div class="field">
+                <label for="brand">상호·브랜드명</label>
+                <input id="brand" type="text" value="한결 베이커리" autocomplete="organization" maxlength="80">
+                <span class="field__error" id="errBrand"></span>
+              </div>
+
+              <div class="field">
+                <label for="url">사이트 주소</label>
+                <input id="url" type="text" value="https://example.com" autocomplete="url" inputmode="url" spellcheck="false">
+                <span class="field__error" id="errUrl"></span>
+              </div>
+
+              <div class="field">
+                <label for="summary">한 줄 소개</label>
+                <span class="field__hint">무엇을 하는 곳인지 한 문장으로. 200자 이내.</span>
+                <input id="summary" type="text" value="매일 아침 굽는 통밀 사워도우와 무설탕 케이크를 만드는 동네 빵집입니다." maxlength="200">
+                <span class="field__error" id="errSummary"></span>
+              </div>
+
+              <fieldset>
+                <legend>핵심 서비스·상품 3가지</legend>
+                <div class="field">
+                  <label class="visually-hidden" for="service1">핵심 서비스 1</label>
+                  <input id="service1" type="text" value="통밀 사워도우·호밀 식빵" maxlength="80">
+                </div>
+                <div class="field">
+                  <label class="visually-hidden" for="service2">핵심 서비스 2</label>
+                  <input id="service2" type="text" value="생일 케이크 주문 제작" maxlength="80">
+                </div>
+                <div class="field">
+                  <label class="visually-hidden" for="service3">핵심 서비스 3</label>
+                  <input id="service3" type="text" value="카페 대관·단체 케이터링" maxlength="80">
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>대표 질문과 답 2쌍</legend>
+                <div class="field">
+                  <label for="q1">질문 1</label>
+                  <input id="q1" type="text" value="주문은 어떻게 하나요?" maxlength="120">
+                  <label for="a1" style="margin-top:10px;">답 1</label>
+                  <input id="a1" type="text" value="홈페이지 주문서나 전화로 받고, 생일 케이크는 3일 전까지 예약을 받습니다." maxlength="300">
+                </div>
+                <div class="field">
+                  <label for="q2">질문 2</label>
+                  <input id="q2" type="text" value="배달도 하나요?" maxlength="120">
+                  <label for="a2" style="margin-top:10px;">답 2</label>
+                  <input id="a2" type="text" value="3km 이내는 당일 배달하며, 배달비는 3,000원입니다." maxlength="300">
+                </div>
+              </fieldset>
+            </div>
+          </form>
+        </div>
+
+        <!-- 결과 -->
+        <div class="calc-result">
+          <div class="result">
+            <div class="result__head">
+              <h2>진단 결과</h2>
+              <span class="result__badge">참고용</span>
+            </div>
+            <div class="result__body">
+
+              <div class="score" id="scoreBox" data-band="mid">
+                <div class="score__top">
+                  <span class="score__num"><span id="scoreValue">57</span><span class="score__unit">점</span></span>
+                  <span class="score__band" id="scoreBand">보완 필요</span>
+                </div>
+                <div class="score__bar"><span id="scoreBar" style="width:57%"></span></div>
+                <p class="score__meta" id="scoreMeta">8개 항목 중 4개 확인 · 부족한 항목 4개</p>
+                <p class="score__advice" id="scoreAdvice">기본은 있지만 AI가 값을 읽지 못하는 구간이 있습니다. 아래 부족한 항목부터 고치세요.</p>
+              </div>
+
+              <h3 class="result__sub" id="gapTitle">부족한 항목 4개 — 위에서부터 고쳐 보세요</h3>
+              <ul class="gap-list" id="gapList">
+                <li class="gap"><strong class="gap__title">구조화 데이터(JSON-LD)가 있어요</strong><span class="gap__body">아래 생성기로 Organization·WebSite·FAQPage JSON-LD를 만들어 head에 붙이세요.</span></li>
+              </ul>
+
+              <h3 class="result__sub">생성 파일</h3>
+              <div class="tabs" role="tablist" aria-label="생성 파일 선택">
+                <button class="tab" id="tabLlms" type="button" role="tab" aria-selected="true" aria-controls="panelLlms">llms.txt</button>
+                <button class="tab" id="tabJson" type="button" role="tab" aria-selected="false" aria-controls="panelJson">JSON-LD</button>
+              </div>
+              <div id="panelLlms" role="tabpanel" aria-labelledby="tabLlms">
+                <pre class="code" id="llmsOut"># 한결 베이커리
+
+&gt; 매일 아침 굽는 통밀 사워도우와 무설탕 케이크를 만드는 동네 빵집입니다.</pre>
+                <div class="btn-row">
+                  <button class="btn btn--small" type="button" data-copy-target="llmsOut">복사</button>
+                  <button class="btn btn--ghost btn--small" id="dlLlms" type="button">llms.txt 다운로드</button>
+                </div>
+              </div>
+              <div id="panelJson" role="tabpanel" aria-labelledby="tabJson" hidden>
+                <pre class="code" id="jsonOut">&lt;script type="application/ld+json"&gt;
+{ ... }
+&lt;/script&gt;</pre>
+                <div class="btn-row">
+                  <button class="btn btn--small" type="button" data-copy-target="jsonOut">복사</button>
+                  <button class="btn btn--ghost btn--small" id="dlJson" type="button">JSON 다운로드</button>
+                </div>
+              </div>
+              <p class="result__note" id="genNote">서비스 3개 · Q&amp;A 2쌍이 생성 파일에 들어갔습니다.</p>
+
+              <h3 class="result__sub">진단 요약 (문의에 붙여넣기)</h3>
+              <pre class="code code--sm" id="diagSummary">AI 검색 준비도: 57점 / 100 (보완 필요)</pre>
+              <div class="btn-row">
+                <button class="btn btn--ghost btn--small" type="button" data-copy-target="diagSummary">요약 복사</button>
+                <a class="btn btn--small" href="https://docs.google.com/forms/d/e/1FAIpQLScHrNZK1Das-Mj2T29NzDEaAecc5hcGCGOgTWqHPdeyY2LuKg/viewform" target="_blank" rel="noopener noreferrer">진단 결과로 상담 신청</a>
+              </div>
+              <p class="result__note">
+                AI 검색 노출·인용은 어떤 방법으로도 보장되지 않습니다. 이 점수는 공식 지표가 아니라 참고용 자가 점검입니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="packages">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>무료 진단 다음 — AI 검색 맞춤 세팅</h2>
+        <p>진단에서 나온 부족한 항목을 직접 넣고, 본문 정보를 AI가 읽는 형태로 정리합니다. 가격은 범위를 정하기 위한 참고 금액입니다.</p>
+      </div>
+
+      <div class="pkg-grid">
+        <article class="pkg">
+          <h3 class="pkg__name">Starter</h3>
+          <p class="pkg__for">처음 시작하는 1인 사업자·소상공인</p>
+          <p class="pkg__price">198,000원<span>1회 · 부가세 별도</span></p>
+          <ul class="pkg__list">
+            <li>대표 페이지 1개 점검·수정</li>
+            <li>llms.txt + Organization·FAQPage JSON-LD</li>
+            <li>로봇·사이트맵 기본 점검</li>
+            <li>진단 리포트 1부 (전후 비교)</li>
+            <li>작업 기간 3영업일</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="https://docs.google.com/forms/d/e/1FAIpQLScHrNZK1Das-Mj2T29NzDEaAecc5hcGCGOgTWqHPdeyY2LuKg/viewform" target="_blank" rel="noopener noreferrer">Starter 문의</a>
+        </article>
+
+        <article class="pkg pkg--feature">
+          <span class="pkg__flag">권장</span>
+          <h3 class="pkg__name">Business</h3>
+          <p class="pkg__for">페이지가 여러 개인 매장·쇼핑몰·B2B</p>
+          <p class="pkg__price">598,000원부터<span>1회 · 부가세 별도</span></p>
+          <ul class="pkg__list">
+            <li>최대 10페이지 구조화 데이터</li>
+            <li>가격·영업시간·서비스 팩트시트 정리</li>
+            <li>대표 질문 20개 Q&amp;A 작성</li>
+            <li>비교·요약 페이지 1장</li>
+            <li>검색엔진 사이트맵 제출 확인</li>
+            <li>작업 기간 5~7영업일</li>
+          </ul>
+          <a class="btn btn--block" href="https://docs.google.com/forms/d/e/1FAIpQLScHrNZK1Das-Mj2T29NzDEaAecc5hcGCGOgTWqHPdeyY2LuKg/viewform" target="_blank" rel="noopener noreferrer">Business 문의</a>
+        </article>
+
+        <article class="pkg">
+          <h3 class="pkg__name">Monthly Care</h3>
+          <p class="pkg__for">정보가 자주 바뀌는 사업자</p>
+          <p class="pkg__price">월 99,000원<span>3개월부터 · 부가세 별도</span></p>
+          <ul class="pkg__list">
+            <li>월 1회 AI 인용 점검 리포트</li>
+            <li>가격·영업시간 변경 반영</li>
+            <li>신규 페이지 구조화 데이터 월 2장</li>
+            <li>AI 검색 스펙 변화 요약</li>
+            <li>해지 1개월 전 통보</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="https://docs.google.com/forms/d/e/1FAIpQLScHrNZK1Das-Mj2T29NzDEaAecc5hcGCGOgTWqHPdeyY2LuKg/viewform" target="_blank" rel="noopener noreferrer">Care 문의</a>
+        </article>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>패키지 비교 — 포함 범위와 산출물</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">Starter</th><th scope="col">Business</th><th scope="col">Monthly Care</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">대상 페이지</th><td>1장</td><td>최대 10장</td><td>월 2장 추가</td></tr>
+            <tr><th scope="row">llms.txt</th><td>포함</td><td>포함</td><td>갱신</td></tr>
+            <tr><th scope="row">JSON-LD</th><td>Organization·FAQPage</td><td>페이지별 + LocalBusiness·Product</td><td>신규분 추가</td></tr>
+            <tr><th scope="row">Q&amp;A 작성</th><td>2쌍</td><td>20개</td><td>월 5개 보강</td></tr>
+            <tr><th scope="row">점검 리포트</th><td>1회</td><td>1회</td><td>월 1회</td></tr>
+            <tr><th scope="row">가격</th><td>198,000원</td><td>598,000원부터</td><td>월 99,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout--warn" style="margin-top:20px;">
+        <div class="callout__title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v5M12 17h.01"/><path d="M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          먼저 알아 두실 점
+        </div>
+        <p>
+          AI 검색 노출·인용은 <strong>어떤 업체도 보장할 수 없습니다.</strong> 확실한 노출을 약속하거나, 숨은 글자·프롬프트 인젝션으로 AI를 속이는 방식은
+          쓰지 않습니다(검색엔진 스팸 정책과 표시광고법 위반 위험). 이 서비스는 <strong>기계가 읽을 수 있는 형태로 정보를 정리</strong>하고,
+          그 결과를 측정 가능한 범위에서 리포트로 남기는 일입니다. 최종 견적은 페이지 수·언어·상점 연동 여부에 따라 달라집니다.
+        </p>
+      </div>
+
+      <ol class="checklist" style="margin-top:24px;">
+        <li><strong>문의 폼으로 신청</strong> — 위의 '진단 요약 복사'를 눌러 결과를 함께 붙여넣으면 상담이 빠릅니다.</li>
+        <li><strong>2영업일 안에 무료 진단 회신</strong> — 사이트를 직접 열어 부족한 항목과 예상 작업량을 확인해 알려 드립니다.</li>
+        <li><strong>범위·비용 확정</strong> — 견적과 작업 범위를 문서로 보내고, 확인하신 뒤에만 진행합니다.</li>
+        <li><strong>작업·납품 리포트</strong> — 무엇을 바꿨는지, 어떤 파일을 넣었는지 전후 비교로 정리해 드립니다.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        <h2>AI 검색은 무엇을 읽나</h2>
+        <p>
+          챗GPT 검색, 퍼플렉시티, 구글 AI 개요·AI 모드 모두 답을 만들 때 검색 색인에서 가져온 문서의 문장을 근거로 씁니다.
+          배너 이미지에 그려 넣은 가격표, 자바스크립트로 나중에 그려지는 표, 로그인해야 보이는 안내는 이 과정에서 빠집니다.
+        </p>
+        <p>
+          구글은 2026년 공식 가이드에서 <strong>생성형 AI 검색 최적화도 결국 SEO</strong>라고 밝혔습니다. 특별한 기계용 파일을 새로 만들 필요는 없고,
+          고유하고 유용한 내용, 정확하고 최신인 정보, 읽기 좋은 구조, 구조화 데이터가 중요하다고 안내합니다.
+          그래서 이 도구는 'AI만을 위한 꼼수'가 아니라, <strong>기계가 읽을 수 있는 형태로 정보를 정리했는지</strong>를 점검합니다.
+        </p>
+
+        <h2>점수는 어떻게 매기나</h2>
+        <p>
+          가중치는 AI가 실제로 값을 읽는 순서에 맞췄습니다. 본문에 숫자로 적힌 정보(20점)와 크롤러 허용(15점)이 가장 크고,
+          아직 표준이 아닌 llms.txt는 8점으로 가장 낮습니다.
+        </p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption>자가 진단 8항목과 배점</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">배점</th><th scope="col">무엇을 보나</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">본문 글자로 적힌 핵심 정보</th><td>20</td><td>가격·영업시간·주소·서비스 범위가 이미지가 아닌 문장으로 있는지</td></tr>
+              <tr><th scope="row">크롤러 허용</th><td>15</td><td>robots.txt가 Googlebot·Bingbot·AI 검색 크롤러를 막지 않는지</td></tr>
+              <tr><th scope="row">구조화 데이터(JSON-LD)</th><td>15</td><td>Organization·LocalBusiness·FAQPage가 화면 내용과 일치하는지</td></tr>
+              <tr><th scope="row">Q&amp;A 구조</th><td>12</td><td>실제 질문과 답이 한 페이지에 정리돼 있는지</td></tr>
+              <tr><th scope="row">페이지별 제목·설명·canonical</th><td>10</td><td>페이지마다 다른 제목과 설명, 대표 주소가 있는지</td></tr>
+              <tr><th scope="row">출처·기준일·운영 주체</th><td>10</td><td>가격·비교 정보에 기준일과 근거, 사업자 정보가 있는지</td></tr>
+              <tr><th scope="row">사이트맵 제출</th><td>10</td><td>sitemap.xml이 최신이고 검색엔진에 제출됐는지</td></tr>
+              <tr><th scope="row">llms.txt</th><td>8</td><td>AI용 요약 파일을 두었는지(보조 수단)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>llms.txt, 실제로 효과가 있나</h2>
+        <p class="lead-strong">
+          결론부터 말하면, llms.txt는 '있으면 좋은 보조 파일'이지 만능 열쇠가 아닙니다.
+        </p>
+        <p>
+          llms.txt는 2024년 9월 제안된 관례이고, 아직 표준화 기구가 채택하지 않았습니다. 구글은 공식 문서에서
+          <strong>구글 검색이 llms.txt를 사용하지 않으며, 만들어도 순위에 도움이 되지도 해롭지도 않다</strong>고 밝혔습니다.
+          오픈AI·앤트로픽·퍼플렉시티도 자사 제품이 이 파일을 읽는다고 공식적으로 확인한 바 없습니다.
+          2026년 로그 분석에서는 파일을 둔 사이트 대부분이 한 달 동안 요청을 거의 받지 못했고, 인용 빈도와의 상관관계도 확인되지 않았습니다.
+        </p>
+        <p>
+          그래서 이 사이트는 llms.txt를 <strong>8점</strong>으로 가장 낮게 두고, 생성기에서도 "비용이 거의 없으니 함께 두는 파일"로 안내합니다.
+          "llms.txt만 넣으면 챗GPT가 우리 가게를 추천한다"는 식의 판매는 하지 않습니다. 실제 인용은 본문의 정확한 정보,
+          구조화 데이터, 질문·답 구조에서 나옵니다. 이 사이트도 같은 원칙으로 <a href="llms.txt">llms.txt</a>와
+          <a href="llms-full.txt">llms-full.txt</a>를 운영하며, 각 계산기에 구조화 데이터를 넣어 두었습니다.
+        </p>
+
+        <h2>자주 묻는 질문</h2>
+        <h3>GEO(AI 검색 최적화)는 SEO와 무엇이 다른가요?</h3>
+        <p>
+          구글은 2026년 공식 가이드에서 생성형 AI 검색(AI 개요·AI 모드) 최적화도 결국 SEO라고 밝혔습니다.
+          다만 답이 문장으로 합성되므로, 링크 제목만 잘 쓰는 것으로는 부족하고 본문에 숫자·조건·기준일이 문장으로 적혀 있어야 인용되기 쉽습니다.
+        </p>
+        <h3>llms.txt만 만들면 챗GPT가 우리 사이트를 인용하나요?</h3>
+        <p>
+          아닙니다. 구글 검색은 이 파일을 쓰지 않는다고 공식 문서에 밝혔고, 주요 AI 검색이 읽는다는 공식 확인도 아직 없습니다.
+          비용이 거의 들지 않아 함께 두는 파일로 보고, 실제 인용은 본문의 정확한 정보와 구조화 데이터에서 나온다고 보는 편이 맞습니다.
+        </p>
+        <h3>진단 점수는 공식 점수인가요?</h3>
+        <p>
+          아닙니다. 공개된 검색엔진 가이드와 2026년 현재 확인 가능한 자료를 바탕으로 만든 참고용 자가 점검입니다.
+          점수 자체보다 체크하지 못한 항목의 개선 안내를 순서대로 처리하는 데 쓰시기 바랍니다. 점수와 AI 노출은 비례하지 않습니다.
+        </p>
+        <h3>JSON-LD 구조화 데이터는 꼭 필요한가요?</h3>
+        <p>
+          검색엔진이 상호·서비스·질문을 기계가 읽는 형태로 확인하는 데 도움이 됩니다. 다만 화면에 보이는 내용과 다르면 스팸으로 처리될 수 있으므로,
+          실제 가격·영업시간·서비스와 똑같이 적어야 합니다. 매장이라면 생성된 Organization을 LocalBusiness로 바꾸고 주소·전화·영업시간을 채우세요.
+        </p>
+        <h3>소상공인이나 1인 사업자도 직접 할 수 있나요?</h3>
+        <p>
+          네. 상호·주소·서비스·질문만 알면 되고, 만든 파일을 사이트 루트와 head에 붙이는 일만 남습니다.
+          페이지가 10개를 넘거나 이미지 중심 사이트라면 진단 결과를 보고 범위를 정하는 편이 좋습니다.
+        </p>
+        <h3>입력한 정보는 어디로 저장되나요?</h3>
+        <p>
+          서버로 보내지 않습니다. 진단과 생성은 접속한 브라우저 안에서 자바스크립트로만 처리되고, 입력값을 저장하거나 계정에 남기지 않습니다.
+          문의 폼을 직접 보낼 때만 작성한 내용이 전달됩니다.
+        </p>
+
+        <h2>참고 자료</h2>
+        <div class="sources">
+          <ul>
+            <li>Google Search Central, <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener noreferrer">Optimizing your website for generative AI features on Google Search</a> — 생성형 AI 검색에서도 SEO 기본기가 중요하다는 공식 안내, llms.txt 미사용 명시(2026년 문서)</li>
+            <li><a href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llmstxt.org</a> — llms.txt 제안 원문(2024년 9월, 표준 아님)</li>
+            <li><a href="https://llmstxt.info/llms-txt-support-status" target="_blank" rel="noopener noreferrer">llmstxt.info — llms.txt 지원 현황 정리</a> — 주요 AI 제품의 공식 입장과 로그 연구를 모아 둔 참고 페이지</li>
+            <li><a href="https://openai.com/index/testing-ads-in-chatgpt/" target="_blank" rel="noopener noreferrer">OpenAI, Testing ads in ChatGPT</a> — 2026년 2월 미국에서 광고 시험 시작, 2026년 8월 한국 포함 확대 발표</li>
+          </ul>
+        </div>
+
+        <div class="callout callout--brand" style="margin-top:28px;">
+          <div class="callout__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+            참고용 안내
+          </div>
+          <p>
+            이 페이지의 진단 점수와 생성 파일은 <strong>참고용</strong>입니다. 검색엔진과 AI 서비스의 동작은 공개되지 않은 부분이 많아,
+            점수가 높다고 노출이 보장되지 않고 낮다고 노출되지 않는 것도 아닙니다. 생성한 llms.txt·JSON-LD는 붙이기 전에
+            실제 사이트 내용과 맞는지 확인하시고, 구조화 데이터 검사 도구로 오류가 없는지 한 번 더 확인하세요.
+            <a href="disclaimer.html">면책조항 전문 보기</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand site-footer__brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+          </span>
+          <span>머니노트 랩</span>
+        </a>
+        <p style="max-width:34ch;font-size:0.86rem;">
+          퇴직·절세·생활금융을 숫자로 확인하는 실용 계산기 모음입니다.
+          모든 계산은 공개된 법령과 기관 자료를 기준으로 하며, 참고용입니다.
+        </p>
+      </div>
+      <div>
+        <h2>계산기</h2>
+        <ul>
+          <li><a href="calc-health-insurance.html">퇴직 후 건강보험료</a></li>
+          <li><a href="calc-irp-tax.html">연금저축·IRP 세액공제</a></li>
+          <li><a href="calc-national-pension.html">국민연금 수령 시점</a></li>
+          <li><a href="calc-retirement-tax.html">퇴직소득세·실수령액</a></li>
+          <li><a href="index.html#soon">준비 중인 도구</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="dashboard.html">오늘의 금융지표</a></li>
+          <li><a href="tool-geo-kit.html">AI 검색(GEO) 도구</a></li>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="disclaimer.html">면책조항</a></li>
+          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScHrNZK1Das-Mj2T29NzDEaAecc5hcGCGOgTWqHPdeyY2LuKg/viewform" target="_blank" rel="noopener noreferrer">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__disc">
+      <p>
+        본 사이트는 정보 제공을 목적으로 하며, 특정 금융상품의 가입이나 투자·절세 상품을 권유하지 않습니다.
+        게시된 계산식과 기준값은 작성 시점의 법령·기관 안내에 따르며, 이후 개정으로 달라질 수 있습니다.
+        계산 결과의 최종 확인과 판단은 이용자 본인과 국민건강보험공단·국세청 등 공적 기관에서 하시기 바랍니다.
+      </p>
+      <p class="site-footer__copy">© <span data-current-year>2026</span> 머니노트 랩. 본 사이트의 글과 계산기는 생성형 AI의 도움을 받아 제작·검수합니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js?v=20261203-5" defer></script>
+<script src="assets/js/tool-geo-kit.js?v=20261207-1" defer></script>
+</body>
+</html>
