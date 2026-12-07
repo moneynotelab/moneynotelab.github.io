@@ -16,7 +16,7 @@
 ## 사업자·크리에이터 도구 (무료)
 
 - [AI 검색(GEO) 준비도 진단·llms.txt 생성기](https://moneynotelab.github.io/tool-geo-kit.html): 사이트가 AI 검색(ChatGPT·Perplexity·Gemini·구글 AI 개요·AI 모드)에 얼마나 잘 읽히는지 8항목 100점으로 자가 진단하고, 상호·사이트 주소·한 줄 소개·핵심 서비스 3개·대표 Q&A 2쌍을 넣으면 llms.txt와 Organization·WebSite·FAQPage JSON-LD를 만들어 복사·다운로드할 수 있는 무료 도구입니다. 배점은 본문에 적힌 핵심 정보 20점, 크롤러 허용 15점, 구조화 데이터 15점, Q&A 구조 12점, 페이지별 제목·설명·canonical 10점, 출처·기준일·운영 주체 10점, 사이트맵 제출 10점, llms.txt 8점입니다. llms.txt와 AI 검색 노출의 관계는 아직 공식 확인이 없고, 구글 검색은 llms.txt를 사용하지 않는다고 공식 문서에 밝혔으므로 이 도구는 llms.txt를 보조 수단(8점)으로만 다룹니다.
-- [맞춤 세팅 안내](https://moneynotelab.github.io/tool-geo-kit.html#packages): 진단 결과를 바탕으로 llms.txt·구조화 데이터·팩트시트·Q&A를 대신 정리하는 유료 작업의 범위와 참고 가격(Starter 198,000원, Business 598,000원부터, Monthly Care 월 99,000원, 부가세 별도)을 공개합니다. AI 검색 노출·인용은 보장하지 않습니다.
+- [맞춤 세팅 범위 안내](https://moneynotelab.github.io/tool-geo-kit.html#packages): 진단 결과를 바탕으로 llms.txt·구조화 데이터·팩트시트·Q&A를 대신 정리하는 작업의 범위(기본 점검·다중 페이지 정비·월간 관리)를 안내합니다. 현재는 무료 기초 진단과 상담 접수만 받고 있으며, 사이트에서는 결제를 받거나 유상 계약을 맺지 않습니다. 금액은 상담 때 범위에 맞춰 견적으로 안내하고, AI 검색 노출·인용은 보장하지 않습니다.
 
 ## 오늘의 금융지표 (매일 자동 갱신)
 
