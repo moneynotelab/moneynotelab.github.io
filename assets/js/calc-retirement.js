@@ -276,9 +276,9 @@ var RetireCalc = (function () {
     }
 
     setHTML("irpLump", wonText(lump) + (lump > 0 ? "" : ""));
-    setHTML("irp10", wonText(p10) + (lump > 0 ? '<small>−' + money(r.pensionSaved[0]) + "</small>" : ""));
-    setHTML("irp20", wonText(p20) + (lump > 0 ? '<small>−' + money(r.pensionSaved[1]) + "</small>" : ""));
-    setHTML("irp30", wonText(p30) + (lump > 0 ? '<small>−' + money(r.pensionSaved[2]) + "</small>" : ""));
+    setHTML("irp10", wonText(p10) + (lump > 0 ? '<small>−' + money(r.pensionSaved[0]) + "원</small>" : ""));
+    setHTML("irp20", wonText(p20) + (lump > 0 ? '<small>−' + money(r.pensionSaved[1]) + "원</small>" : ""));
+    setHTML("irp30", wonText(p30) + (lump > 0 ? '<small>−' + money(r.pensionSaved[2]) + "원</small>" : ""));
 
     var bars = { barLump: 100, bar10: 70, bar20: 60, bar30: 50 };
     for (var key in bars) {
@@ -327,10 +327,39 @@ var RetireCalc = (function () {
     var form = $("calcForm");
     if (!form) return;
 
+    /* 입사·퇴사 연월(YYYY-MM)을 넣으면 근속연수를 자동으로 채운다 */
+    function normalizeYM(value) {
+      var raw = String(value === null || value === undefined ? "" : value).trim();
+      var d = raw.replace(/[^0-9]/g, "");
+      if (d.length === 6) return d.slice(0, 4) + "-" + d.slice(4);
+      return raw;
+    }
+
+    function dateHandler() {
+      var hire = $("hireYM");
+      var leave = $("leaveYM");
+      if (!hire || !leave) return;
+      hire.value = normalizeYM(hire.value);
+      leave.value = normalizeYM(leave.value);
+      var got = yearsFromMonths(hire.value, leave.value);
+      if (got) {
+        var yearsEl = $("years");
+        if (yearsEl) yearsEl.value = String(got.years);
+        setText("dateNote", "총 근속 " + got.months + "개월 → 근속연수 " + got.years + "년으로 계산했습니다.");
+      } else {
+        setText("dateNote", "입사·퇴사 연월을 모두 넣으면 근속연수를 자동으로 계산합니다.");
+      }
+      render();
+    }
+
     var inputs = form.querySelectorAll("input, select");
     for (var i = 0; i < inputs.length; i++) {
       var el = inputs[i];
-      if (el.tagName === "SELECT") {
+      if (el.id === "hireYM" || el.id === "leaveYM") {
+        el.addEventListener("input", dateHandler);
+        el.addEventListener("change", dateHandler);
+        el.addEventListener("blur", dateHandler);
+      } else if (el.tagName === "SELECT") {
         el.addEventListener("change", render);
       } else if (el.tagName === "INPUT" && el.type !== "checkbox" && el.type !== "radio") {
         el.addEventListener("input", function () {
@@ -343,24 +372,6 @@ var RetireCalc = (function () {
         });
       }
     }
-
-    /* 입사·퇴사 연월을 넣으면 근속연수를 자동으로 채운다 */
-    var dateHandler = function () {
-      var hire = $("hireYM");
-      var leave = $("leaveYM");
-      if (!hire || !leave) return;
-      var got = yearsFromMonths(hire.value, leave.value);
-      if (got) {
-        var yearsEl = $("years");
-        if (yearsEl) yearsEl.value = String(got.years);
-        setText("dateNote", "총 근속 " + got.months + "개월 → 근속연수 " + got.years + "년으로 계산했습니다.");
-      } else {
-        setText("dateNote", "입사·퇴사 연월을 모두 넣으면 근속연수를 자동으로 계산합니다.");
-      }
-      render();
-    };
-    if ($("hireYM")) $("hireYM").addEventListener("change", dateHandler);
-    if ($("leaveYM")) $("leaveYM").addEventListener("change", dateHandler);
 
     var reset = $("resetBtn");
     if (reset) {

@@ -643,18 +643,6 @@ select {
   appearance: none;
 }
 .input-wrap input { padding-right: 44px; text-align: right; font-weight: 600; }
-input[type="month"] {
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
-}
 input:hover, select:hover { border-color: var(--ink-3); }
 input:focus, select:focus {
   outline: none;

@@ -220,11 +220,13 @@
                 <div class="more__body">
                   <div class="field">
                     <label for="hireYM">입사 연월</label>
-                    <input id="hireYM" type="month" value="" autocomplete="off">
+                    <span class="field__hint">예: 2004-01 (숫자만 넣어도 됩니다)</span>
+                    <input id="hireYM" type="text" inputmode="numeric" value="" placeholder="2004-01" maxlength="7" autocomplete="off">
                   </div>
                   <div class="field">
                     <label for="leaveYM">퇴사 연월</label>
-                    <input id="leaveYM" type="month" value="" autocomplete="off">
+                    <span class="field__hint">예: 2023-12</span>
+                    <input id="leaveYM" type="text" inputmode="numeric" value="" placeholder="2023-12" maxlength="7" autocomplete="off">
                   </div>
                   <p class="field__hint" id="dateNote" style="margin:0;"></p>
                 </div>
