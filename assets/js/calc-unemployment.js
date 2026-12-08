@@ -297,7 +297,7 @@ var UnemploymentCalc = (function () {
 
     setText("daysBadge", r.days + "일");
 
-    setText("verdictLabel", r.age + "세 · " + r.periodLabel + " · " + r.days + "일");
+    setText("verdictLabel", r.age + "세 · " + r.periodLabel + (r.disabled ? " · 장애인" : ""));
     var mainEl = $("verdictMain");
     if (mainEl) {
       if (empty) {
@@ -381,8 +381,7 @@ var UnemploymentCalc = (function () {
         var isSel = key === r.period;
         rows.push(
           '<tr class="' + (isSel ? "is-selected" : "") + '"' + (isSel ? ' aria-current="true"' : "") + ">" +
-            '<th scope="row"><span class="plan-cell__name">' + p.label + "</span>" +
-            '<span class="plan-cell__meta">' + (r.age >= 50 || r.disabled ? "50세 이상·장애인" : "50세 미만") + "</span></th>" +
+            '<th scope="row"><span class="plan-cell__name">' + p.label + "</span></th>" +
             "<td>" + p.under + "일</td>" +
             "<td>" + p.over + "일</td>" +
           "</tr>"
