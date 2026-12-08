@@ -188,6 +188,8 @@ main { display: block; }
   font-weight: 800;
   letter-spacing: -0.03em;
   font-size: 1.06rem;
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 .brand:hover { text-decoration: none; }
 .brand__mark {
@@ -216,14 +218,14 @@ main { display: block; }
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 .nav a {
   display: inline-block;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: 9px;
   color: var(--ink-2);
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   font-weight: 600;
   white-space: nowrap;
 }
