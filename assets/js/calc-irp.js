@@ -154,6 +154,18 @@ var IrpCalc = (function () {
     };
   }
 
+  /* 카드 문구용 짧은 금액 표기 (5,000만원 · 1억 2,000만원) */
+  function shortWon(n) {
+    var v = Math.round(Number(n) || 0);
+    if (v >= 100000000) {
+      var eok = Math.floor(v / 100000000);
+      var man = Math.round((v % 100000000) / 10000);
+      return eok + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만원" : "원");
+    }
+    if (v >= 10000) return Math.round(v / 10000).toLocaleString("ko-KR") + "만원";
+    return money(v) + "원";
+  }
+
   /* 공유용 진단 카드용 요약 */
   function publishShare(r) {
     if (typeof ShareCard === "undefined") return;
@@ -167,15 +179,15 @@ var IrpCalc = (function () {
       title: "연금저축·IRP 세액공제 계산기",
       headline:
         (r.type === "income" ? "종합소득금액 " : "총급여 ") +
-        money(r.income) +
-        "원이면 공제율 " +
+        shortWon(r.income) +
+        "이면 공제율 " +
         rateLabel +
-        (r.remainingLimit > 0 ? ", 한도 " + money(r.remainingLimit) + "원 남음" : ", 한도 소진"),
+        (r.remainingLimit > 0 ? " · 한도 " + shortWon(r.remainingLimit) + " 남음" : " · 한도 소진"),
       bigLabel: "올해 예상 세액공제",
       big: money(r.deduction) + "원",
       conditions: [
-        "연금저축 " + money(r.pension) + "원 · IRP " + money(r.irp) + "원",
-        "공제 대상 납입액 " + money(r.recognized) + "원"
+        "연금저축 " + shortWon(r.pension) + " · IRP " + shortWon(r.irp),
+        "공제 대상 납입액 " + shortWon(r.recognized) + " · 적용 한도 " + shortWon(r.combinedLimit)
       ],
       metrics: [
         { label: "공제율", value: rateLabel },

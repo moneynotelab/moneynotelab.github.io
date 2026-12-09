@@ -249,8 +249,8 @@ var HealthCalc = (function () {
       title: "퇴직 후 건강보험료 비교 계산기",
       headline:
         r.cheaper === "tie"
-          ? "이 조건이면 임의계속가입과 지역가입자 보험료가 같습니다"
-          : winner + " 월 " + money(r.absDiff) + "원 유리합니다",
+          ? "이 조건에서는 두 제도 보험료가 같습니다"
+          : winner + " 유리 · 월 " + money(r.absDiff) + "원 차이",
       bigLabel: "36개월 누적 차이",
       big: money(r.threeYearDiff) + "원",
       conditions: [
