@@ -206,10 +206,6 @@ var ShareCard = (function () {
     setFont(ctx, 34, 800);
     ctx.fillStyle = C.ink;
     ctx.fillText(SITE, PAD + markS + 18, markY + 31);
-    setFont(ctx, 21, 600);
-    ctx.fillStyle = C.ink3;
-    ctx.textAlign = "right";
-    ctx.fillText(BASIS, W - PAD, markY + 30);
     ctx.textAlign = "left";
     ctx.strokeStyle = C.line;
     ctx.lineWidth = 1;
@@ -252,17 +248,20 @@ var ShareCard = (function () {
       cursor += 40 + hLines.length * 46;
     }
 
-    /* 입력 조건 요약 */
+    /* 입력 조건 요약 — 조건마다 한 줄, 넘치면 그 줄만 글자를 줄인다 */
+    var condEnd = cursor;
     if (m.conditions.length) {
-      setFont(ctx, 23, 500);
-      ctx.fillStyle = C.ink2;
-      var cLines = wrapText(ctx, m.conditions.join("  ·  "), inner).slice(0, 2);
-      for (var c = 0; c < cLines.length; c++) {
-        ctx.fillText(cLines[c], PAD, cursor + 46 + c * 34);
+      for (var c = 0; c < m.conditions.length; c++) {
+        var lineY = cursor + 46 + c * 36;
+        var cSize = fitFont(ctx, m.conditions[c], inner, 23, 17, 500);
+        setFont(ctx, cSize, 500);
+        ctx.fillStyle = C.ink2;
+        ctx.fillText(m.conditions[c], PAD, lineY);
+        condEnd = lineY;
       }
     }
 
-    /* 아래 블록(비교 수치·출처·고지)은 바닥에 맞춘다 */
+    /* 아래 블록(비교 수치·출처·고지)은 바닥에 맞추고, 수치 표는 남는 공간에 가운데로 둔다 */
     var bottom = H - PAD;
     setFont(ctx, 20, 500);
     var noticeLines = wrapText(ctx, m.notice, inner).slice(0, 2);
@@ -270,9 +269,14 @@ var ShareCard = (function () {
     var dividerY = srcBaseline - 38;
 
     var rows = m.metrics.length;
-    var rowH = 76;
-    var metricsBottom = dividerY - 10;
-    var metricsTop = metricsBottom - rows * rowH;
+    var spaceTop = condEnd + 30;
+    var spaceBottom = dividerY - 16;
+    var rowH = Math.min(76, Math.floor((spaceBottom - spaceTop) / Math.max(1, rows)));
+    if (rowH < 56) rowH = 56;
+    var metricsTop = spaceTop;
+    if (spaceBottom - spaceTop > rows * rowH + 36) {
+      metricsTop = spaceTop + Math.round((spaceBottom - spaceTop - rows * rowH) / 2);
+    }
 
     for (var r = 0; r < rows; r++) {
       var rowTop = metricsTop + r * rowH;
@@ -283,12 +287,12 @@ var ShareCard = (function () {
       setFont(ctx, 24, 600);
       ctx.fillStyle = C.ink3;
       ctx.textAlign = "left";
-      ctx.fillText(m.metrics[r].label, PAD, rowTop + 48);
+      ctx.fillText(m.metrics[r].label, PAD, rowTop + Math.round(rowH / 2) + 10);
       var vs = fitFont(ctx, m.metrics[r].value, inner * 0.62, 29, 19, 800);
       setFont(ctx, vs, 800);
       ctx.fillStyle = C.ink;
       ctx.textAlign = "right";
-      ctx.fillText(m.metrics[r].value, W - PAD, rowTop + 48);
+      ctx.fillText(m.metrics[r].value, W - PAD, rowTop + Math.round(rowH / 2) + 10);
       ctx.textAlign = "left";
     }
 
