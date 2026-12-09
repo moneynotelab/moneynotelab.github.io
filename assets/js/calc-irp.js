@@ -154,6 +154,38 @@ var IrpCalc = (function () {
     };
   }
 
+  /* 공유용 진단 카드용 요약 */
+  function publishShare(r) {
+    if (typeof ShareCard === "undefined") return;
+    if (!r || !(r.recognized > 0)) {
+      ShareCard.clear();
+      return;
+    }
+    var rateLabel = r.rate === IrpCalc.BASE.rateLow ? "16.5%" : "13.2%";
+    ShareCard.update({
+      page: "irp-tax",
+      title: "연금저축·IRP 세액공제 계산기",
+      headline:
+        (r.type === "income" ? "종합소득금액 " : "총급여 ") +
+        money(r.income) +
+        "원이면 공제율 " +
+        rateLabel +
+        (r.remainingLimit > 0 ? ", 한도 " + money(r.remainingLimit) + "원 남음" : ", 한도 소진"),
+      bigLabel: "올해 예상 세액공제",
+      big: money(r.deduction) + "원",
+      conditions: [
+        "연금저축 " + money(r.pension) + "원 · IRP " + money(r.irp) + "원",
+        "공제 대상 납입액 " + money(r.recognized) + "원"
+      ],
+      metrics: [
+        { label: "공제율", value: rateLabel },
+        { label: "공제 대상 납입액", value: money(r.recognized) + "원" },
+        { label: "남은 한도", value: money(r.remainingLimit) + "원" }
+      ],
+      source: "moneynotelab.github.io/calc-irp-tax.html"
+    });
+  }
+
   function render() {
     var body = $("resultBody");
     if (!body) return;
@@ -265,6 +297,8 @@ var IrpCalc = (function () {
         money(r.income) + "원 기준 · 공제율 " + rateLabel +
         " · 공제 대상 " + money(r.recognized) + "원";
     }
+
+    publishShare(r);
   }
 
   function init() {

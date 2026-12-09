@@ -951,6 +951,53 @@ legend {
 }
 .result__actions .btn { min-height: 42px; font-size: 0.9rem; flex: 1 1 auto; }
 
+/* 12-a. 결과 공유 카드 (2026-12-09) -------------------------------------- */
+.result__share {
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+  padding: 18px 22px 20px;
+}
+.share-card__title { font-size: 0.95rem; letter-spacing: -0.01em; }
+.share-card__lead {
+  margin: 4px 0 14px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+.share-card__preview { margin-bottom: 14px; }
+.share-card__preview img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  background: var(--surface);
+}
+.share-card__empty {
+  padding: 22px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  background: var(--surface);
+}
+.share-card__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-card__actions .btn { flex: 1 1 220px; min-height: 44px; font-size: 0.9rem; }
+.share-card__actions .btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: none;
+}
+.share-card__note {
+  margin: 10px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: var(--ink-3);
+}
+
 @media (max-width: 939px) {
   .calc-result { order: -1; }
 }
@@ -1190,7 +1237,7 @@ legend {
 
 /* 15. 인쇄 --------------------------------------------------------------- */
 @media print {
-  .site-header, .site-footer, .result__actions, .btn, .more > summary::after { display: none !important; }
+  .site-header, .site-footer, .result__actions, .result__share, .btn, .more > summary::after { display: none !important; }
   body { background: #fff; color: #000; }
   .panel, .result { box-shadow: none; border: 1px solid #ccc; }
   .calc-layout { display: block; }

@@ -208,6 +208,37 @@ var RetireCalc = (function () {
     return { months: months, years: RetireCalc.serviceYears(months) };
   }
 
+  /* 공유용 진단 카드용 요약 */
+  function publishShare(r) {
+    if (typeof ShareCard === "undefined") return;
+    if (!r || !(r.amount > 0)) {
+      ShareCard.clear();
+      return;
+    }
+    var p10 = r.pension[0].total;
+    var p30 = r.pension[2].total;
+    ShareCard.update({
+      page: "retirement-tax",
+      title: "퇴직소득세·실수령액 계산기",
+      headline:
+        "퇴직급여 " + wonText(r.amount) + " · 근속 " + r.years + "년이면 세금은 " + wonText(r.totalTax),
+      bigLabel: "실수령액",
+      big: wonText(r.netAmount),
+      conditions: [
+        "근속연수공제 " + wonText(r.serviceDeduction) + " · 과세표준 " + wonText(r.taxBase),
+        r.totalTax > 0
+          ? "IRP로 옮겨 연금으로 받으면 세금 " + wonText(p30) + "~" + wonText(p10)
+          : "이 조건에서는 낼 퇴직소득세가 없습니다"
+      ],
+      metrics: [
+        { label: "총 세금(지방세 포함)", value: wonText(r.totalTax) },
+        { label: "실효세율", value: Math.round(r.effectiveRate * 10000) / 100 + "%" },
+        { label: "IRP 21년차 이후 세금", value: wonText(p30) }
+      ],
+      source: "moneynotelab.github.io/calc-retirement-tax.html"
+    });
+  }
+
   function render() {
     var body = $("resultBody");
     if (!body) return;
@@ -321,6 +352,8 @@ var RetireCalc = (function () {
       "퇴직급여 " + wonText(r.amount) + " · 근속 " + r.years + "년 · 근속연수공제 " + wonText(r.serviceDeduction) +
         " · 과세표준 " + wonText(r.taxBase) + " · 총 세금 " + wonText(r.totalTax) + " · 실수령 " + wonText(r.netAmount)
     );
+
+    publishShare(r);
   }
 
   function init() {

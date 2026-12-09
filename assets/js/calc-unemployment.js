@@ -291,11 +291,46 @@ var UnemploymentCalc = (function () {
     normal: "기초일액의 60%"
   };
 
+  /* 공유용 진단 카드에 넘길 요약 (계산기마다 문구가 다르므로 여기서 만든다) */
+  function publishShare(r, input) {
+    if (typeof ShareCard === "undefined") return;
+    if (!r || r.daily <= 0) {
+      ShareCard.clear();
+      return;
+    }
+    var reasonText =
+      r.reason === "voluntary"
+        ? "자발적 퇴사(수급 제한 가능)"
+        : r.reason === "justified"
+          ? "자발적 퇴사(정당한 사유)"
+          : "권고사직·계약만료";
+    ShareCard.update({
+      page: "unemployment",
+      title: "실업급여(구직급여) 계산기",
+      headline:
+        r.age + "세 · " + r.periodLabel + "이면 " + r.days + "일, 하루 " + wonText(r.daily) + "씩",
+      bigLabel: "총 예상 수급액",
+      big: wonText(r.total),
+      conditions: [
+        "퇴직 전 3개월 급여 " + wonText(Number(input.totalPay) || 0) + " · " + r.payDays +
+          "일 기준 · 1일 " + r.hours + "시간",
+        "이직 사유 " + reasonText
+      ],
+      metrics: [
+        { label: "1일 구직급여액", value: wonText(r.daily) },
+        { label: "소정급여일수", value: r.days + "일" },
+        { label: "월 환산(30일)", value: wonText(r.monthly) }
+      ],
+      source: "moneynotelab.github.io/calc-unemployment.html"
+    });
+  }
+
   function render() {
     var body = $("resultBody");
     if (!body) return;
 
-    var r = UnemploymentCalc.calc(read());
+    var input = read();
+    var r = UnemploymentCalc.calc(input);
     var empty = r.daily <= 0;
 
     setText("daysBadge", r.days + "일");
@@ -425,6 +460,8 @@ var UnemploymentCalc = (function () {
         warnList.innerHTML = "";
       }
     }
+
+    publishShare(r, input);
   }
 
   function init() {

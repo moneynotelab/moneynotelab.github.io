@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#f4f7f9">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=20261208-1">
+<link rel="stylesheet" href="assets/css/style.css?v=20261209-1">
 <script>(function(){try{var t=localStorage.getItem("mnl-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -450,6 +450,22 @@
               <button class="btn btn--ghost" type="button" data-copy-target="resultBody">결과 복사</button>
               <button class="btn btn--ghost" type="button" onclick="window.print()">인쇄</button>
             </div>
+          </div>
+
+          <div class="result__share" id="shareCard">
+            <h3 class="share-card__title">결과를 한 장으로 공유</h3>
+            <p class="share-card__lead">
+              내 조건의 핵심 수치만 담은 진단 카드입니다. 이름·주민번호 같은 개인정보는 묻지도, 넣지도 않습니다.
+            </p>
+            <div class="share-card__preview">
+              <div class="share-card__empty" id="shareCardEmpty">계산하면 공유용 카드가 만들어집니다.</div>
+              <img id="shareCardPreview" alt="내 조건으로 만든 결과 요약 카드 미리보기" width="1080" height="1080" hidden>
+            </div>
+            <div class="share-card__actions">
+              <button class="btn" type="button" id="shareCardDownload">내 결과 요약 카드 이미지로 저장(PNG)</button>
+              <button class="btn btn--ghost" type="button" id="shareCardCopy">결과 한 줄 복사</button>
+            </div>
+            <p class="share-card__note" id="shareCardStatus" role="status" aria-live="polite">참고용 시뮬레이션입니다. 실제 결정은 공단·국세청 확인이 필요합니다.</p>
           </div>
         </div>
       </div>
@@ -917,6 +933,7 @@
 </footer>
 
 <script src="assets/js/site.js?v=20261203-5" defer></script>
-<script src="assets/js/calc-unemployment.js?v=20261208-3" defer></script>
+<script src="assets/js/share-card.js?v=20261209-1" defer></script>
+<script src="assets/js/calc-unemployment.js?v=20261209-1" defer></script>
 </body>
 </html>

@@ -230,6 +230,42 @@ var HealthCalc = (function () {
       var el = $(id);
       if (el) el.hidden = true;
     });
+    if (typeof ShareCard !== "undefined") ShareCard.clear();
+  }
+
+  /* 공유용 진단 카드용 요약 */
+  function publishShare(r, input) {
+    if (typeof ShareCard === "undefined") return;
+    if (!r || !(input.avgMonthlyWage > 0)) {
+      ShareCard.clear();
+      return;
+    }
+    var winner =
+      r.cheaper === "arbitrary"
+        ? withJosa("임의계속가입", "이", "가")
+        : withJosa("지역가입자", "이", "가");
+    ShareCard.update({
+      page: "health-insurance",
+      title: "퇴직 후 건강보험료 비교 계산기",
+      headline:
+        r.cheaper === "tie"
+          ? "이 조건이면 임의계속가입과 지역가입자 보험료가 같습니다"
+          : winner + " 월 " + money(r.absDiff) + "원 유리합니다",
+      bigLabel: "36개월 누적 차이",
+      big: money(r.threeYearDiff) + "원",
+      conditions: [
+        "퇴직 전 평균 보수월액 " + money(r.arbitrary.wage) + "원",
+        input.propertyTaxBase
+          ? "재산 과세표준 " + money(input.propertyTaxBase) + "원"
+          : "재산 과세표준 없음"
+      ],
+      metrics: [
+        { label: "임의계속가입 월", value: money(r.arbitrary.total) + "원" },
+        { label: "지역가입자 월", value: money(r.local.total) + "원" },
+        { label: "연간 차이", value: money(r.annualDiff) + "원" }
+      ],
+      source: "moneynotelab.github.io/calc-health-insurance.html"
+    });
   }
 
   function render() {
@@ -355,6 +391,8 @@ var HealthCalc = (function () {
           " 월별 보험료 상한(4,591,740원)이 적용되었습니다.";
       }
     }
+
+    publishShare(r, input);
   }
 
   function init() {

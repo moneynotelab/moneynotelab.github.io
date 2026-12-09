@@ -264,6 +264,38 @@ var PensionCalc = (function () {
     return parts.join("");
   }
 
+  /* 공유용 진단 카드용 요약 */
+  function publishShare(r) {
+    if (typeof ShareCard === "undefined") return;
+    if (!r || !(r.monthly > 0)) {
+      ShareCard.clear();
+      return;
+    }
+    var sel = r.selected;
+    ShareCard.update({
+      page: "national-pension",
+      title: "국민연금 수령 시점 계산기",
+      headline:
+        sel.label +
+        " · " +
+        sel.startAge +
+        "세부터 평생" +
+        (sel.breakEvenAge ? ", 손익분기 " + sel.breakEvenText : ""),
+      bigLabel: "월 연금액",
+      big: wonText(sel.monthly),
+      conditions: [
+        r.birthYear + "년생 · 지급개시연령 " + r.normalAge + "세 · 조기 개시 " + r.earlyAge + "세",
+        "정상 수령 월 " + wonText(r.monthly) + " · " + r.lifeAge + "세까지 누적 비교"
+      ],
+      metrics: [
+        { label: "손익분기", value: sel.breakEvenAge ? sel.breakEvenText : "정상 수령" },
+        { label: "정상 대비 월 차이", value: signedWon(sel.diff) },
+        { label: r.lifeAge + "세까지 누적", value: wonText(sel.cumulative) }
+      ],
+      source: "moneynotelab.github.io/calc-national-pension.html"
+    });
+  }
+
   function render() {
     var body = $("resultBody");
     if (!body) return;
@@ -370,6 +402,8 @@ var PensionCalc = (function () {
         "세 · 정상 수령 월 " + wonText(r.monthly) + (r.family > 0 ? " (부양가족연금 " + wonText(r.family) + " 포함)" : "") +
         " · " + r.lifeAge + "세까지 누적 기준";
     }
+
+    publishShare(r);
   }
 
   function init() {
