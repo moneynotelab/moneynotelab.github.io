@@ -560,6 +560,11 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   grid-template-columns: 1fr;
   align-items: start;
 }
+/* 좁은 화면에서 표(최소 420px)가 그리드 칸을 밀어내지 않도록 */
+.calc-form-wrap,
+.calc-result,
+.calc-layout .panel { min-width: 0; }
+.calc-layout .table-scroll { min-width: 0; max-width: 100%; }
 @media (min-width: 940px) {
   .calc-layout {
     grid-template-columns: minmax(0, 1.1fr) minmax(370px, 0.9fr);

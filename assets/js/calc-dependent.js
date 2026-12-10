@@ -658,14 +658,20 @@ var DependentCalc = (function () {
         DependentCalc.headline(r) +
         '<br><span class="verdict__amount">' + brief.amount + "</span>";
     }
-    setText(
-      "verdictSub",
-      r.verdict === "risk"
-        ? brief.note + " " + (r.warns.length ? r.warns[0] : "")
-        : r.verdict === "check"
-        ? r.warns[0]
-        : "소득·사업소득·재산·부양요건을 모두 채웠습니다. 다만 매년 11월에 자료가 바뀌니 그때 다시 확인하세요."
-    );
+    var subText;
+    if (r.verdict === "risk") {
+      subText =
+        "요건을 채우지 못하면 공단이 확인한 날의 다음 날 자격을 잃고 지역가입자 보험료가 부과됩니다.";
+      if (r.local) {
+        subText += " 지금 조건이면 월 약 " + DependentCalc.won(r.local.total) + "입니다.";
+      }
+    } else if (r.verdict === "check") {
+      subText = r.warns[0] || "";
+    } else {
+      subText =
+        "소득·사업소득·재산·부양요건을 모두 채웠습니다. 다만 매년 11월에 자료가 바뀌니 그때 다시 확인하세요.";
+    }
+    setText("verdictSub", subText);
 
     renderChecks(r.checks);
 
