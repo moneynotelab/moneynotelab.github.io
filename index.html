@@ -54,6 +54,7 @@
       <a href="calc-health-insurance.html">건강보험료</a>
       <a href="calc-dependent.html">피부양자</a>
       <a href="calc-unemployment.html">실업급여</a>
+      <a href="calc-dec-vs-jan.html">12월 vs 1월</a>
       <a href="calc-irp-tax.html">연금·IRP</a>
       <a href="calc-national-pension.html">국민연금</a>
       <a href="calc-retirement-tax.html">퇴직소득세</a>
@@ -146,6 +147,26 @@
       </div>
 
       <div class="card-grid card-grid--2">
+        <a class="tool-card" href="calc-dec-vs-jan.html">
+          <span class="tool-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7v14H4z"/><path d="M13 5h7v14h-7z"/><path d="M7 10h1M7 14h1M16 10h1M16 14h1"/></svg>
+          </span>
+          <h3>12월 퇴사 vs 1월 퇴사</h3>
+          <p>
+            12월 31일과 1월 1일, 하루 차이로 실업급여 기준이 2026년에서 2027년으로 바뀝니다.
+            하루 금액, 1월분 건강보험료, 퇴직소득 귀속연도를 한 화면에서 비교합니다.
+          </p>
+          <div class="chips">
+            <span class="chip">하한 66,048 → 68,480원</span>
+            <span class="chip">270일 65만 6,640원</span>
+            <span class="chip chip--accent">2027년 상한 미확정</span>
+          </div>
+          <span class="tool-card__foot">
+            계산해 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
         <a class="tool-card" href="calc-unemployment.html">
           <span class="tool-card__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg>
@@ -272,35 +293,14 @@
           함께 확인하면 좋은 순서
         </div>
         <p>
-          퇴직 직후에는 <a href="calc-unemployment.html">① 실업급여</a>로 당장 들어올 돈과 수급 기간을 확인하고,
+          퇴직 직후에는 <a href="calc-dec-vs-jan.html">⓪ 12월 퇴사 vs 1월 퇴사</a>로 퇴사일부터 정하고,
+          <a href="calc-unemployment.html">① 실업급여</a>로 당장 들어올 돈과 수급 기간을 확인하고,
           <a href="calc-retirement-tax.html">② 퇴직소득세·실수령액</a>으로 세금과 IRP 이체 여부를 정한 뒤,
           <a href="calc-health-insurance.html">③ 건강보험료</a>로 매달 나가는 돈을 확인하고,
           <a href="calc-national-pension.html">④ 국민연금 수령 시점</a>으로 소득이 잡히는 때를 정하면 순서가 맞습니다.
           <a href="calc-irp-tax.html">⑤ 연금계좌 세액공제</a>는 12월 31일 전에 넣을 금액으로 마무리합니다.
           부모님·배우자를 <a href="calc-dependent.html">피부양자</a>로 올려 두었다면 ③ 전에 자격부터 확인하세요.
         </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tight" id="geo">
-    <div class="wrap">
-      <div class="callout callout--brand" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
-        <div style="min-width:min(100%,320px);flex:1;">
-          <div class="callout__title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-            사업자·크리에이터 도구 — AI 검색(GEO) 준비도 진단
-          </div>
-          <p style="margin:0;">
-            챗GPT·퍼플렉시티·구글 AI 요약은 검색 색인에 있는 문장을 읽어 인용합니다.
-            8문항으로 우리 사이트가 AI에게 얼마나 잘 읽히는지 100점으로 진단하고,
-            llms.txt와 구조화 데이터(JSON-LD)를 1분 만에 만들어 붙여 보세요. 회원가입 없이 무료입니다.
-          </p>
-        </div>
-        <a class="btn" href="tool-geo-kit.html">
-          도구 열기
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
       </div>
     </div>
   </section>
@@ -388,6 +388,7 @@
           <li><a href="calc-health-insurance.html">퇴직 후 건강보험료</a></li>
           <li><a href="calc-dependent.html">건강보험 피부양자 체크</a></li>
           <li><a href="calc-unemployment.html">실업급여(구직급여)</a></li>
+          <li><a href="calc-dec-vs-jan.html">12월 퇴사 vs 1월 퇴사</a></li>
           <li><a href="calc-irp-tax.html">연금저축·IRP 세액공제</a></li>
           <li><a href="calc-national-pension.html">국민연금 수령 시점</a></li>
           <li><a href="calc-retirement-tax.html">퇴직소득세·실수령액</a></li>

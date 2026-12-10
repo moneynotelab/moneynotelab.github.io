@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12월 퇴사 vs 1월 퇴사 — 실업급여 65만원·건강보험 1월분 비교 | 머니노트 랩</title>
+<meta name="description" content="12월 31일 퇴사와 1월 1일 퇴사는 이직일이 하루 다르지만 실업급여는 2026년·2027년 기준으로 갈립니다. 1일 하한액 66,048원에서 68,480원으로, 270일이면 65만 6,640원 차이입니다. 2027년 상한액은 미확정이라 범위로 계산하고, 건강보험 1월분 부과 차이와 퇴직소득 귀속연도까지 함께 비교합니다.">
+<link rel="canonical" href="https://moneynotelab.github.io/calc-dec-vs-jan.html">
+<meta name="robots" content="index,follow">
+<meta name="author" content="머니노트 랩">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="머니노트 랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="12월 퇴사 vs 1월 퇴사 — 실업급여·건강보험·퇴직소득 비교">
+<meta property="og:description" content="하루 차이로 실업급여 하한이 66,048원에서 68,480원으로 바뀝니다. 270일이면 65만 6,640원. 건강보험 1월분과 퇴직소득 귀속연도까지 함께 비교합니다.">
+<meta property="og:url" content="https://moneynotelab.github.io/calc-dec-vs-jan.html">
+<meta property="og:image" content="https://moneynotelab.github.io/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="12월 퇴사 vs 1월 퇴사 비교 (2026년 12월 기준)">
+<meta name="twitter:description" content="실업급여 하루 380~2,468원, 270일이면 10만~66만원 차이. 건강보험 1월분은 재산에 따라 방향이 뒤집힙니다.">
+<meta name="twitter:image" content="https://moneynotelab.github.io/assets/img/og-default.png">
+<meta name="theme-color" content="#f4f7f9">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210-2">
+<script>(function(){try{var t=localStorage.getItem("mnl-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "12월 퇴사 vs 1월 퇴사 비교 계산기",
+      "url": "https://moneynotelab.github.io/calc-dec-vs-jan.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "description": "12월 31일 퇴사(2026년 이직자)와 1월 1·2일 퇴사(2027년 이직자)를 실업급여 하한·상한 적용, 2027년 1월분 건강보험료 부과, 퇴직소득 귀속연도 세 가지로 비교하는 계산기. 2027년 상한액은 시행령 개정안이 공포되지 않아 하한 68,480원과 개정안 70,568원을 범위로 표시한다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "머니노트 랩" },
+      "featureList": "2026년·2027년 구직급여 하한액 비교, 소정급여일수 120~270일, 2027년 상한액 범위 계산, 1월분 건강보험료 직장가입자·지역가입자 비교, 임의계속가입 신청 기한, 퇴직소득 귀속연도와 원천징수 납부기한"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://moneynotelab.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "12월 퇴사 vs 1월 퇴사", "item": "https://moneynotelab.github.io/calc-dec-vs-jan.html" }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "12월 퇴사와 1월 퇴사의 차이를 계산하는 방법",
+      "description": "퇴사일과 3개월 급여, 보수월액과 재산 과세표준만 넣으면 실업급여·건강보험·퇴직소득 세 축의 차이를 한 화면에서 비교할 수 있습니다.",
+      "inLanguage": "ko-KR",
+      "totalTime": "PT3M",
+      "tool": [ { "@type": "HowToTool", "name": "12월 퇴사 vs 1월 퇴사 비교 계산기" } ],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "퇴사일 고르기", "text": "12월 31일, 1월 1일, 1월 2일 중 실제 마지막 근로일을 고릅니다. 실업급여 금액은 신청일이 아니라 이직일(마지막 근로일)이 속한 해의 기준으로 정해집니다." },
+        { "@type": "HowToStep", "position": 2, "name": "이직일 나이와 가입기간 넣기", "text": "소정급여일수는 이직일 현재 만 나이와 고용보험 피보험기간으로 120~270일 사이에서 정해집니다. 50세 이상이거나 장애인이면 같은 가입기간에서 30일이 더 붙습니다." },
+        { "@type": "HowToStep", "position": 3, "name": "퇴직 전 3개월 급여와 소정근로시간 넣기", "text": "기초일액은 3개월 임금 총액을 그 기간 일수로 나눈 값이고, 1일 구직급여액은 그 60%입니다. 2026년은 66,048~68,100원, 2027년은 하한 68,480원에 상한은 미확정이라 범위로 표시됩니다." },
+        { "@type": "HowToStep", "position": 4, "name": "1월분 건강보험료와 퇴직소득 귀속연도 확인", "text": "보수월액과 재산 과세표준을 넣으면 1월분을 직장가입자로 내는 경우와 지역가입자로 내는 경우를 비교합니다. 퇴직급여와 근속연수를 넣으면 퇴직소득세와 귀속연도가 함께 표시됩니다." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "12월 31일 퇴사와 1월 1일 퇴사는 실업급여가 얼마나 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "이직일이 2026년 12월 31일이면 2026년 기준(하한 66,048원·상한 68,100원)이, 2027년 1월 1일이면 2027년 기준(하한 68,480원·상한 미확정)이 적용됩니다. 8시간 근무자는 하루 380~2,432원이 오르고, 270일을 받으면 102,600~656,640원 차이입니다. 상한액 개정안(하루 70,568원)이 시행되면 최대 666,360원까지 벌어집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 실업급여 상한액은 확정됐나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 10일 기준 확정되지 않았습니다. 고용노동부는 2026년 9월 22일 고용보험법 시행령 개정안(공고 제2026-446호)을 입법예고했고, 기초일액 상한을 최저임금 × 8시간 × 1,374/1,000으로 바꿔 상한액을 하한액의 103% 수준에 맞추는 내용입니다. 2027년 최저임금 10,700원을 넣으면 상한액은 70,568원이지만, 국무회의 의결과 공포 전이라 확정 금액이 아닙니다. 개정되지 않으면 상한 68,100원이 하한 68,480원보다 낮아져 제46조제2항에 따라 8시간 근무자는 모두 68,480원을 받습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "1월에 퇴사하면 건강보험료를 한 달 더 내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "한 달치를 더 내는 것이 아니라 1월분을 직장가입자로 내게 됩니다. 국민건강보험법 제69조제2항은 보험료를 자격을 잃은 날의 전날이 속하는 달까지 징수하므로, 12월 31일 퇴사는 자격상실일이 1월 1일이라 12월분까지 직장가입자이고 1월분부터 지역가입자입니다. 1월 1일 퇴사는 자격상실일이 1월 2일이라 1월분까지 직장가입자이고 근로자 부담은 보수월액의 7.19% 중 절반입니다. 이 금액은 임의계속가입 월 보험료와 거의 같아, 지역보험료가 그보다 싸면 12월 31일 퇴사가 유리하고 비싸면 1월 퇴사가 유리합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "12월 31일 퇴사가 항상 유리한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 실업급여만 보면 1월 퇴사가 하루 380~2,468원 많아 270일 기준 10만~66만원 유리합니다. 반대로 건강보험 1월분은 재산이 적으면 12월 31일 퇴사가 유리하고 재산이 많으면 1월 퇴사가 유리합니다. 보수월액 400만원 기준으로 재산 과세표준 1억원이면 지역보험료 22,800원으로 13만 9,890원 싸지만, 4억원이면 185,760원으로 23,070원 비쌉니다. 재산 과세표준 3억원 부근에서 방향이 뒤집힙니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직소득세도 12월과 1월이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "세액 자체는 같습니다. 퇴직소득세는 퇴직급여와 근속연수로 계산하므로 퇴사일이 하루 달라진다고 금액이 바뀌지 않습니다. 달라지는 것은 귀속연도입니다. 소득세법 시행령 제50조제2항이 퇴직소득의 수입시기를 퇴직한 날로 정하고 있어 12월 31일 퇴사는 2026년 귀속, 1월 1일 퇴사는 2027년 귀속이 됩니다. 2027년에 세법이 바뀌면 1월 퇴사자에게 새 규정이 적용되고, 원천징수세액은 지급일이 속한 달의 다음 달 10일까지 납부합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "1월 1일과 1월 2일 퇴사는 무엇이 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "실업급여와 건강보험에서는 같습니다. 둘 다 이직일이 2027년이라 2027년 기준이 적용되고, 자격상실일이 1월 2일과 1월 3일로 모두 1월분 직장가입자 보험료가 부과됩니다. 차이는 근로계약과 급여 계산입니다. 1월 1일은 근로기준법상 공휴일이 아니라 회사 규정에 따라 유급·무급이 갈리고, 1월 2일 퇴사는 하루치 임금과 연차 정산이 붙습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 최저임금이 오르면 하한액은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2027년 최저임금은 시급 10,700원으로 2026년 8월 5일 고시됐습니다(고용노동부고시 제2026-60호). 최저구직급여일액은 최저임금의 80%에 1일 소정근로시간을 곱하므로 8시간 기준 68,480원이고, 2026년 66,048원보다 2,432원 많습니다. 4시간 근무자는 34,240원, 6시간은 51,360원입니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="index.html" aria-label="머니노트 랩 홈">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+      </span>
+      <span>머니노트 랩<span class="brand__sub">퇴직·절세 실용 계산기</span></span>
+    </a>
+    <nav class="nav" data-nav aria-label="주요 메뉴">
+      <a href="calc-health-insurance.html">건강보험료</a>
+      <a href="calc-dependent.html">피부양자</a>
+      <a href="calc-unemployment.html">실업급여</a>
+      <a href="calc-dec-vs-jan.html" aria-current="page">12월 vs 1월</a>
+      <a href="calc-irp-tax.html">연금·IRP</a>
+      <a href="calc-national-pension.html">국민연금</a>
+      <a href="calc-retirement-tax.html">퇴직소득세</a>
+      <a href="dashboard.html">오늘의 지표</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="disclaimer.html">면책조항</a>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="어두운 화면으로 전환">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="메뉴 열기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>12월 퇴사 vs 1월 퇴사<br>하루 차이로 갈리는 세 가지</h1>
+      <p class="page-head__lead">
+        12월 31일 퇴사와 1월 1일 퇴사는 마지막 근로일이 하루 다르지만, 실업급여에 적용되는 기준이
+        <strong>2026년에서 2027년으로</strong> 바뀝니다. 8시간 근무자의 1일 하한액은 66,048원에서
+        <strong>68,480원</strong>으로 오르고, 270일을 받으면 <strong>65만 6,640원</strong> 차이입니다.
+        건강보험은 반대로 1월 퇴사가 1월분을 직장가입자로 내게 되는데, 재산이 적으면 지역가입자가 더 싸서
+        결론이 뒤집힙니다. 퇴직소득은 세액이 같고 <strong>귀속연도만</strong> 달라집니다.
+      </p>
+      <div class="page-head__meta">
+        <span>이직일 기준 · 고용보험법·국민건강보험법·소득세법</span><span class="dot">·</span>
+        <span>2027년 상한액 미확정 반영</span><span class="dot">·</span>
+        <span>참고용 모의 계산</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="calc-layout">
+
+        <!-- 입력 -->
+        <div class="calc-form-wrap">
+          <form id="dvjForm" novalidate>
+            <div class="panel">
+              <h2 class="panel__title"><span class="step">1</span> 퇴사일과 이직 조건</h2>
+
+              <div class="field">
+                <label for="retireDay">마지막 근로일(이직일)</label>
+                <span class="field__hint">
+                  신청일이 아니라 <strong>마지막 근로일</strong>이 기준입니다. 12월 31일이면 2026년 이직자,
+                  1월 1·2일이면 2027년 이직자로 계산합니다.
+                </span>
+                <select id="retireDay">
+                  <option value="12-31" selected>12월 31일 퇴사 (2026년 이직자)</option>
+                  <option value="01-01">1월 1일 퇴사 (2027년 이직자)</option>
+                  <option value="01-02">1월 2일 퇴사 (2027년 이직자)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="age">이직일 현재 만 나이</label>
+                <span class="field__hint">
+                  50세 이상이면 같은 가입기간에서 소정급여일수가 30일 더 깁니다. 생일이 1월 1일이라면
+                  하루 차이로 30일이 갈릴 수 있으니 만 나이를 정확히 넣으세요.
+                </span>
+                <div class="input-wrap">
+                  <input id="age" type="text" inputmode="numeric" value="55" autocomplete="off">
+                  <span class="input-suffix">세</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="period">고용보험 가입기간</label>
+                <select id="period">
+                  <option value="lt1">1년 미만</option>
+                  <option value="1to3">1년 이상 3년 미만</option>
+                  <option value="3to5">3년 이상 5년 미만</option>
+                  <option value="5to10">5년 이상 10년 미만</option>
+                  <option value="gte10" selected>10년 이상</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel__title"><span class="step">2</span> 퇴직 전 임금</h2>
+
+              <div class="field">
+                <label for="totalPay">퇴직 전 3개월 임금 총액 (세전)</label>
+                <span class="field__hint">급여명세서의 세전 금액 3개월치를 더해 넣으세요. 원 미만은 버립니다.</span>
+                <div class="input-wrap">
+                  <input id="totalPay" type="text" inputmode="numeric" value="9,000,000" data-money="true" autocomplete="off">
+                  <span class="input-suffix">원</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="hours">1일 소정근로시간</label>
+                <span class="field__hint">
+                  최저구직급여일액은 시간에 비례합니다(2026년 시간당 8,256원, 2027년 8,560원).
+                  상한액은 시간과 무관하게 정액이라, 8시간 미만이면 상한액이 그대로일 때 차이가 0일 수도 있습니다.
+                </span>
+                <select id="hours">
+                  <option value="8" selected>8시간</option>
+                  <option value="7">7시간</option>
+                  <option value="6">6시간</option>
+                  <option value="5">5시간</option>
+                  <option value="4">4시간</option>
+                </select>
+              </div>
+
+              <details class="more">
+                <summary>3개월 일수 직접 넣기 (선택)</summary>
+                <div class="more__body">
+                  <div class="field">
+                    <label for="payDays">3개월 일수</label>
+                    <span class="field__hint">퇴직일이 속한 달을 포함한 3개월의 달력 일수입니다. 보통 89~92일이고, 비워 두면 92일로 계산합니다.</span>
+                    <div class="input-wrap">
+                      <input id="payDays" type="text" inputmode="numeric" value="92" autocomplete="off">
+                      <span class="input-suffix">일</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel__title"><span class="step">3</span> 건강보험·퇴직소득</h2>
+
+              <div class="field">
+                <label for="wage">퇴직 전 12개월 평균 보수월액</label>
+                <span class="field__hint">
+                  임의계속가입·직장가입자 1월분 보험료의 기준입니다. 급여명세서의 보수월액(비과세 제외)으로 넣으세요.
+                </span>
+                <div class="input-wrap">
+                  <input id="wage" type="text" inputmode="numeric" value="4,000,000" data-money="true" autocomplete="off">
+                  <span class="input-suffix">원</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="property">재산세 과세표준</label>
+                <span class="field__hint">
+                  공시가격이 아니라 <strong>재산세 과세표준</strong>입니다. 재산 1억원까지는 공제되어 지역보험료가
+                  최저 수준이 됩니다.
+                </span>
+                <div class="input-wrap">
+                  <input id="property" type="text" inputmode="numeric" value="200,000,000" data-money="true" autocomplete="off">
+                  <span class="input-suffix">원</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="income">퇴직 후 예상 연 소득</label>
+                <span class="field__hint">
+                  지역가입자 보험료에 반영되는 소득입니다. 근로소득처럼 50%만 반영해 계산하며, 사업소득이면
+                  100%가 반영되어 실제 고지액이 더 클 수 있습니다. 소득이 없으면 비워 두세요.
+                </span>
+                <div class="input-wrap">
+                  <input id="income" type="text" inputmode="numeric" value="" placeholder="0" data-money="true" autocomplete="off">
+                  <span class="input-suffix">원</span>
+                </div>
+              </div>
+
+              <details class="more">
+                <summary>퇴직급여·근속연수 넣기 (퇴직소득세 확인)</summary>
+                <div class="more__body">
+                  <div class="field">
+                    <label for="amount">퇴직급여</label>
+                    <span class="field__hint">세전 퇴직금입니다. 넣으면 퇴직소득세와 실수령액을 함께 보여 줍니다.</span>
+                    <div class="input-wrap">
+                      <input id="amount" type="text" inputmode="numeric" value="100,000,000" data-money="true" autocomplete="off">
+                      <span class="input-suffix">원</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="years">근속연수</label>
+                    <span class="field__hint">1년 미만은 1년으로 봅니다.</span>
+                    <div class="input-wrap">
+                      <input id="years" type="text" inputmode="numeric" value="20" autocomplete="off">
+                      <span class="input-suffix">년</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <div class="btn-row" style="margin-top:6px;">
+                <button class="btn btn--ghost" type="reset" id="resetBtn">초기값으로</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="callout callout--warn" style="margin-top:20px;">
+            <div class="callout__title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+              실업급여는 이직일이 12월 31일인지로 갈립니다
+            </div>
+            <p>
+              회사가 퇴사일을 <strong>12월 31일자</strong>로 처리하면 2026년 이직자, <strong>1월 1일자</strong>로
+              처리하면 2027년 이직자입니다. 사직서에 쓴 날짜보다 <strong>4대보험 자격상실 신고일</strong>과
+              이직확인서의 이직일이 실제 기준이니, 인사 담당자에게 어떤 날짜로 신고하는지 먼저 확인하세요.
+            </p>
+          </div>
+        </div>
+
+        <!-- 결과 -->
+        <div class="result calc-result">
+          <div class="result__head">
+            <h2>두 이직일 비교</h2>
+            <span class="result__badge" id="daysBadge">270일</span>
+          </div>
+          <div class="result__body" id="resultBody">
+            <div class="verdict" aria-live="polite">
+              <div class="verdict__label" id="verdictLabel">12월 31일 퇴사 · 55세 · 10년 이상</div>
+              <div class="verdict__main" id="verdictMain"><span class="verdict__amount">+656,640원</span> 실업급여</div>
+              <div class="verdict__sub" id="verdictSub"></div>
+            </div>
+
+            <div class="metrics">
+              <div class="metric">
+                <div class="metric__label">2026년 1일 급여</div>
+                <div class="metric__value" id="mDaily2026">-</div>
+              </div>
+              <div class="metric">
+                <div class="metric__label">2027년 1일 급여</div>
+                <div class="metric__value" id="mDaily2027">-</div>
+              </div>
+              <div class="metric">
+                <div class="metric__label">하루 차이</div>
+                <div class="metric__value" id="mGainDay">-</div>
+              </div>
+              <div class="metric">
+                <div class="metric__label">총 차이</div>
+                <div class="metric__value" id="mGainTotal">-</div>
+              </div>
+            </div>
+
+            <div class="table-scroll" style="margin-top:16px;">
+              <table class="data-table data-table--compact">
+                <caption>1일 구직급여액 계산 내역</caption>
+                <thead>
+                  <tr><th scope="col">항목</th><th scope="col">금액·적용</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">기초일액(3개월 평균임금)</th><td id="tBase">-</td></tr>
+                  <tr><th scope="row">2026년 하한액</th><td id="tFloor2026">-</td></tr>
+                  <tr><th scope="row">2027년 하한액</th><td id="tFloor2027">-</td></tr>
+                  <tr><th scope="row">2026년 적용</th><td id="tApplied2026">-</td></tr>
+                  <tr><th scope="row">2027년 적용</th><td id="tApplied2027">-</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="result__note">
+              2026년은 급여기초임금일액 상한 113,500원의 60%인 <strong>68,100원</strong>이 상한, 최저임금
+              10,320원의 80%인 <strong>66,048원</strong>이 하한입니다. 2027년 하한은 최저임금 10,700원의
+              80%인 <strong>68,480원</strong>으로 확정됐지만, 상한액은 시행령 개정안이 공포되지 않아
+              <strong>68,100원(개정 전)~70,568원(개정안)</strong> 범위로 표시했습니다.
+            </p>
+
+            <h3 style="font-size:0.95rem;margin:20px 0 10px;">2027년 1월분 건강보험료</h3>
+            <div class="table-scroll">
+              <table class="data-table data-table--compact">
+                <caption>1월분을 누가 얼마나 내는가</caption>
+                <thead>
+                  <tr><th scope="col">경우</th><th scope="col">1월분 보험료</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">1월 퇴사 — 직장가입자(근로자 부담)</th><td id="hJob">-</td></tr>
+                  <tr><th scope="row">12월 31일 퇴사 — 지역가입자</th><td id="hLoc">-</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="metrics" style="margin-top:12px;">
+              <div class="metric">
+                <div class="metric__label">1월분 차액</div>
+                <div class="metric__value" id="hDiff">-</div>
+              </div>
+              <div class="metric">
+                <div class="metric__label">차액 크기</div>
+                <div class="metric__value" id="locGap">-</div>
+              </div>
+              <div class="metric">
+                <div class="metric__label">임의계속 신청 기한(예상)</div>
+                <div class="metric__value" id="hDeadlineDec">-</div>
+              </div>
+            </div>
+            <p class="result__note">
+              국민건강보험법 제69조제2항에 따라 보험료는 <strong>자격을 잃은 날의 전날이 속하는 달</strong>까지
+              부과됩니다. 12월 31일 퇴사는 자격상실일이 1월 1일이라 1월분부터 지역가입자이고, 1월 1일 퇴사는
+              자격상실일이 1월 2일이라 1월분까지 직장가입자입니다. 임의계속가입을 고르면 1월분은 직장가입자일
+              때의 근로자 부담과 같은 금액이 되므로, 두 경우의 차이는 결국 <strong>1월 한 달을 지역가입자로
+              내느냐(재산 반영)</strong>로 갈립니다. 지역보험료는 세대 단위라 가구 구성에 따라 달라집니다.
+            </p>
+
+            <h3 style="font-size:0.95rem;margin:20px 0 10px;">퇴직소득 — 세액은 같고 귀속연도만 다름</h3>
+            <div class="table-scroll">
+              <table class="data-table data-table--compact">
+                <caption>퇴직소득세와 귀속연도</caption>
+                <thead>
+                  <tr><th scope="col">항목</th><th scope="col">값</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">귀속연도</th><td id="attrYear">-</td></tr>
+                  <tr><th scope="row">퇴직소득세(지방소득세 포함)</th><td id="rTax">-</td></tr>
+                  <tr><th scope="row">실수령액</th><td id="rNet">-</td></tr>
+                  <tr><th scope="row">실효세율</th><td id="rRate">-</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="result__note" id="attrNote"></p>
+
+            <h3 style="font-size:0.95rem;margin:20px 0 10px;">한 표로 보는 차이</h3>
+            <div class="table-scroll">
+              <table class="data-table data-table--compact">
+                <caption>12월 31일 퇴사와 1월 퇴사 비교</caption>
+                <thead>
+                  <tr><th scope="col">항목</th><th scope="col">12월 31일</th><th scope="col">1월 1·2일</th></tr>
+                </thead>
+                <tbody id="cmpBody"></tbody>
+              </table>
+            </div>
+
+            <div class="callout callout--brand" style="margin-top:16px;">
+              <div class="callout__title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 6-7"/><path d="M18 5h3v3"/></svg>
+                1월로 넘겼을 때 순차이
+              </div>
+              <p>
+                실업급여에서 더 받는 금액 minus 1월분 건강보험에서 더 내는 금액 = <strong id="nNet">-</strong>
+              </p>
+              <p class="result__note" id="nNote" style="margin:0;"></p>
+            </div>
+
+            <p class="result__note">
+              수급기간은 이직일 다음 날부터 12개월입니다. 이직일 2026년 12월 31일이면 <strong>2027년 12월 31일</strong>,
+              2027년 1월 1일이면 <strong>2028년 1월 1일</strong>까지입니다. 대기기간 7일은 지급되지 않습니다.
+            </p>
+
+            <p class="result__note">
+              함께 보기 → <a href="calc-unemployment.html">실업급여(구직급여)</a> · <a href="calc-health-insurance.html">퇴직 후 건강보험료 비교</a> · <a href="calc-retirement-tax.html">퇴직소득세·실수령액</a> · <a href="calc-national-pension.html">국민연금 수령 시점</a>
+            </p>
+
+            <div class="result__actions">
+              <button class="btn btn--ghost" type="button" data-copy-target="resultBody">결과 복사</button>
+              <button class="btn btn--ghost" type="button" onclick="window.print()">인쇄</button>
+            </div>
+          </div>
+
+          <div class="result__share" id="shareCard">
+            <h3 class="share-card__title">결과를 한 장으로 공유</h3>
+            <p class="share-card__lead">
+              내 조건의 핵심 수치만 담은 진단 카드입니다. 이름·주민번호 같은 개인정보는 묻지도, 넣지도 않습니다.
+            </p>
+            <div class="share-card__theme" role="group" aria-label="카드 배경">
+              <span class="share-card__theme-label">카드 배경</span>
+              <button class="chip" type="button" id="cardThemeLight" data-card-theme="light" aria-pressed="true">밝게</button>
+              <button class="chip" type="button" id="cardThemeDark" data-card-theme="dark" aria-pressed="false">어둡게</button>
+            </div>
+            <div class="share-card__preview">
+              <div class="share-card__empty" id="shareCardEmpty">계산하면 공유용 카드가 만들어집니다.</div>
+              <img id="shareCardPreview" alt="내 조건으로 만든 결과 요약 카드 미리보기" width="1080" height="1080" hidden>
+            </div>
+            <div class="share-card__actions">
+              <button class="btn" type="button" id="shareCardDownload">내 결과 요약 카드 이미지로 저장(PNG)</button>
+              <button class="btn btn--ghost" type="button" id="shareCardCopy">결과 한 줄 복사</button>
+            </div>
+            <p class="share-card__note" id="shareCardStatus" role="status" aria-live="polite">참고용 시뮬레이션입니다. 실제 결정은 공단·국세청 확인이 필요합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        <div class="callout callout--brand" style="margin-bottom:28px;">
+          <div class="callout__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+            세 줄 결론
+          </div>
+          <p>
+            <strong>1.</strong> 실업급여는 이직일이 2026년 12월 31일인지 2027년 1월 1일인지로 갈립니다.
+            8시간 근무자는 하루 <strong>380~2,432원</strong>(상한액 개정 시 최대 2,468원)이 오르고,
+            270일이면 <strong>10만 2,600원~65만 6,640원</strong> 차이입니다.<br>
+            <strong>2.</strong> 건강보험은 반대 방향입니다. 1월 퇴사는 1월분을 직장가입자로 내고(보수월액
+            400만원이면 월 <strong>162,690원</strong>), 12월 31일 퇴사는 1월분부터 지역가입자입니다.
+            재산 과세표준이 1억원이면 <strong>22,800원</strong>으로 13만원 이상 싸고, 4억원이면
+            <strong>185,760원</strong>으로 2만원 이상 비쌉니다.<br>
+            <strong>3.</strong> 퇴직소득세는 퇴사일과 무관하게 같고 <strong>귀속연도</strong>만 2026년에서
+            2027년으로 바뀝니다. 12월 31일 퇴사가 실업급여에서 손해인 만큼, 재산이 적고 퇴직금이 큰
+            사람은 1월로 넘기는 쪽이, 재산이 많고 실업급여 수급일수가 짧은 사람은 12월 31일이 유리합니다.
+          </p>
+        </div>
+
+        <div class="toc" style="margin-bottom:32px;">
+          <strong style="color:var(--ink);">이 글에서 확인할 것</strong>
+          <ol>
+            <li><a href="#why">하루 차이로 왜 금액이 갈리나</a></li>
+            <li><a href="#cap2027">2027년 상한액은 왜 범위로 계산하나</a></li>
+            <li><a href="#health">1월분 건강보험 — 재산 3억원에서 뒤집힌다</a></li>
+            <li><a href="#tax">퇴직소득 귀속연도와 신고 기한</a></li>
+            <li><a href="#cases">세 사람의 실제 계산</a></li>
+            <li><a href="#checklist">퇴사 전 체크리스트와 마감일</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+            <li><a href="#sources">출처와 기준일</a></li>
+          </ol>
+        </div>
+
+        <h2 id="why">1. 하루 차이로 왜 금액이 갈리나</h2>
+        <p>
+          구직급여일액은 <strong>기초일액(퇴직 전 3개월 평균임금)의 60%</strong>이고, 위아래에 한계가 있습니다.
+          기초일액이 상한(2026년 113,500원)을 넘으면 잘라내고, 60%가 최저구직급여일액보다 낮으면 최저액을
+          줍니다(고용보험법 제46조제1항·제2항). 최저구직급여일액은 <strong>이직일 최저임금 × 1일 소정근로시간
+          × 80%</strong>입니다.
+        </p>
+        <p>
+          여기서 기준이 <strong>이직일</strong>입니다. 신청일이 아닙니다. 2026년 12월 31일 퇴사면 최저임금
+          10,320원이 적용되어 8시간 하한이 66,048원이고, 2027년 1월 1일 퇴사면 10,700원이 적용되어
+          68,480원입니다. 하루 차이로 2,432원, 270일이면 65만 6,640원입니다.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption>이직일 연도별 1일 구직급여액 (2026년 12월 10일 기준)</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">2026년 이직자</th><th scope="col">2027년 이직자</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">최저임금(시급)</th><td>10,320원</td><td>10,700원</td></tr>
+              <tr><th scope="row">하한액(8시간)</th><td>66,048원</td><td>68,480원</td></tr>
+              <tr><th scope="row">하한액(4시간)</th><td>33,024원</td><td>34,240원</td></tr>
+              <tr><th scope="row">상한액</th><td>68,100원</td><td>미확정 (68,100~70,568원)</td></tr>
+              <tr><th scope="row">상한 근거</th><td>기초일액 상한 113,500원 × 60%</td><td>시행령 개정안 117,614원 × 60%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="cap2027">2. 2027년 상한액은 왜 범위로 계산하나</h2>
+        <p>
+          2027년 최저임금은 확정됐습니다. 고용노동부가 2026년 8월 5일 <strong>시급 10,700원</strong>으로
+          고시했고(고용노동부고시 제2026-60호), 2026년 10,320원보다 380원(3.7%) 높습니다. 하한액
+          68,480원도 이 고시와 현행 조문으로 계산되는 확정값입니다.
+        </p>
+        <p>
+          문제는 상한액입니다. 상한액은 시행령에 정액(기초일액 113,500원)으로 묶여 있어 최저임금을 따라오지
+          않습니다. 그래서 2027년에는 <strong>하한 68,480원이 상한 68,100원보다 높아지는 역전</strong>이
+          생깁니다. 이때는 제46조제2항이 이겨서 8시간 근무자는 급여가 많아도 68,480원을 받습니다.
+        </p>
+        <p>
+          정부는 이 역전을 막으려고 2026년 9월 22일 고용보험법 시행령 개정안(공고 제2026-446호)을
+          입법예고했습니다. 기초일액 상한을 <strong>최저임금 × 8시간 × 1,374/1,000</strong>으로 바꿔
+          상한액을 하한액의 103% 수준에 맞추는 내용입니다. 10,700원을 넣으면 기초일액 상한 117,614원,
+          상한액 <strong>70,568원</strong>이 됩니다.
+        </p>
+        <p>
+          2026년 12월 10일 기준 이 개정안은 국무회의 의결·공포 전입니다. 그래서 이 계산기는 한쪽 값만
+          단정하지 않고 <strong>개정 전 68,480원</strong>과 <strong>개정안 70,568원</strong>을 함께
+          보여 줍니다. 어느 쪽이 되든 2027년 이직자가 2026년보다 적게 받는 일은 없습니다.
+        </p>
+
+        <details class="more">
+          <summary>8시간 미만 근무자는 차이가 0일 수 있습니다</summary>
+          <div class="more__body">
+            <p>
+              상한액은 소정근로시간과 무관한 정액입니다. 4시간 근무자는 하한이 34,240원이라 상한 68,100원과
+              역전이 생기지 않습니다. 그래서 상한액이 개정되지 않으면 두 해의 지급액이 같고, 개정되어
+              70,568원이 되어야 차이가 납니다. 8시간 근무자는 하한이 상한을 넘어서 개정 여부와 관계없이
+              최소 380원이 오릅니다.
+            </p>
+          </div>
+        </details>
+
+        <h2 id="health">3. 1월분 건강보험 — 재산 3억원에서 뒤집힌다</h2>
+        <p>
+          보험료는 <strong>자격을 잃은 날의 전날이 속하는 달</strong>까지 부과됩니다(국민건강보험법
+          제69조제2항). 자격상실일은 퇴사일 다음 날이므로, 12월 31일 퇴사는 상실일이 1월 1일이라
+          12월분까지 직장가입자이고 <strong>1월분부터 지역가입자</strong>입니다. 같은 조 제3항 단서도
+          자격이 매월 1일에 변동되면 변동 후 자격을 기준으로 한다고 정하고 있어 결과가 같습니다.
+        </p>
+        <p>
+          1월 1일 퇴사는 상실일이 1월 2일이라 <strong>1월분까지 직장가입자</strong>입니다. 보수월액보험료의
+          절반은 근로자, 절반은 사업주가 부담하므로(같은 법 제76조제1항) 근로자가 내는 1월분은 보수월액
+          400만원 기준 162,690원입니다. 임의계속가입(전액 부담에 경감 50%)과 계산식이 같아 금액도
+          사실상 같습니다.
+        </p>
+        <p>
+          그래서 두 퇴사일의 차이는 결국 <strong>1월 한 달을 지역가입자로 내느냐</strong>입니다. 지역보험료는
+          소득과 재산을 함께 보므로 재산이 적으면 직장 쪽보다 훨씬 싸고, 많으면 비쌉니다.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption>재산 과세표준별 1월분 보험료 (보수월액 400만원, 퇴직 후 소득 0원, 2027년 요율 7.19%)</caption>
+            <thead>
+              <tr><th scope="col">재산 과세표준</th><th scope="col">지역가입자(12/31 퇴사)</th><th scope="col">직장·근로자 부담(1월 퇴사)</th><th scope="col">유리한 쪽</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">1억원 이하</th><td>22,800원</td><td>162,690원</td><td>12월 31일 (139,890원)</td></tr>
+              <tr><th scope="row">2억원</th><td>127,840원</td><td>162,690원</td><td>12월 31일 (34,850원)</td></tr>
+              <tr><th scope="row">3억원</th><td>163,020원</td><td>162,690원</td><td>1월 (330원)</td></tr>
+              <tr><th scope="row">4억원</th><td>185,760원</td><td>162,690원</td><td>1월 (23,070원)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem;color:var(--ink-3);">
+          ※ 지역보험료는 세대 단위이고 소득·재산을 함께 봅니다. 퇴직 직후 첫 고지액은 직전 연도 소득 기준이라
+          위 표와 다를 수 있고, 공적연금·근로소득은 50%, 사업소득은 100%가 반영됩니다. 정확한 금액은
+          <a href="calc-health-insurance.html">건강보험료 비교 계산기</a>에 실제 소득을 넣어 확인하세요.
+        </p>
+
+        <h2 id="tax">4. 퇴직소득 귀속연도와 신고 기한</h2>
+        <p>
+          퇴직소득세는 퇴직급여와 근속연수로만 계산합니다. 퇴사일이 하루 달라진다고 세액이 바뀌지 않습니다.
+          달라지는 것은 <strong>귀속연도</strong>입니다. 소득세법 시행령 제50조제2항이 퇴직소득의 수입시기를
+          <strong>퇴직한 날</strong>로 정하고 있어, 12월 31일 퇴사는 2026년 귀속, 1월 1일 퇴사는 2027년
+          귀속입니다. 국세청도 퇴직일 2019년 12월 31일·퇴직금 지급일 2020년 1월 10일 사례를 2019년
+          귀속으로 안내합니다.
+        </p>
+        <p>
+          실무에서 갈리는 지점은 세 가지입니다. 첫째, 2027년에 퇴직소득 관련 세법이 바뀌면 1월 퇴사자에게
+          새 규정이 적용됩니다. 둘째, 원천징수는 퇴직소득을 <strong>지급할 때</strong> 하고 세액은
+          징수일이 속한 달의 다음 달 10일까지 납부합니다(소득세법 제128조제1항). 셋째, 급여의 근로소득
+          수입시기는 <strong>근로를 제공한 날</strong>이라(같은 법 시행령 제49조제1호) 12월분 급여는
+          1월에 지급되더라도 2026년 귀속이고, 12월분 급여의 원천징수는 다음 연도 2월 말일이 특례입니다.
+        </p>
+
+        <h2 id="cases">5. 세 사람의 실제 계산</h2>
+        <p>
+          같은 조건에서 이름만 바꾼 가상의 사례로 확인해 보겠습니다. 모두 12월 31일 퇴사와 1월 1일 퇴사를
+          비교한 값입니다.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption>가상 사례 3명 — 실업급여 총액 차이</caption>
+            <thead>
+              <tr><th scope="col">조건</th><th scope="col">12월 31일 퇴사</th><th scope="col">1월 1일 퇴사</th><th scope="col">차이</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">A씨 · 55세 · 10년 이상<br>3개월 900만원 · 8시간</th>
+                <td>270일 × 66,048원<br>= 17,832,960원</td>
+                <td>270일 × 68,480원<br>= 18,489,600원</td>
+                <td>+656,640원</td>
+              </tr>
+              <tr>
+                <th scope="row">B씨 · 47세 · 5~10년<br>3개월 2,000만원 · 8시간</th>
+                <td>210일 × 68,100원<br>= 14,301,000원</td>
+                <td>210일 × 68,480~70,568원<br>= 14,380,800~14,819,280원</td>
+                <td>+79,800~518,280원</td>
+              </tr>
+              <tr>
+                <th scope="row">C씨 · 38세 · 1~3년<br>3개월 300만원 · 4시간</th>
+                <td>150일 × 33,024원<br>= 4,953,600원</td>
+                <td>150일 × 34,240원<br>= 5,136,000원</td>
+                <td>+182,400원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          A씨는 월급이 낮아 하한액만 적용되어 차이가 가장 크고, B씨는 상한액 구간이라 개정 여부에 따라
+          차이가 8만원에서 52만원까지 벌어집니다. C씨는 근무시간이 짧아 하한액 자체가 낮지만, 비율로 보면
+          하루 1,216원(3.7%)이 올라 6개월에 18만원이 넘습니다.
+        </p>
+
+        <h2 id="checklist">6. 퇴사 전 체크리스트와 마감일</h2>
+        <p>
+          날짜를 정하기 전에 확인할 것과, 정한 뒤에 지켜야 할 기한을 나눴습니다.
+        </p>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption>퇴사일 결정 전 확인할 것</caption>
+            <thead>
+              <tr><th scope="col">할 일</th><th scope="col">기준·마감</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">이직확인서의 이직일 확인</th><td>회사가 4대보험 자격상실을 신고하는 날. 사직서 날짜와 다르면 그 날짜가 기준</td></tr>
+              <tr><th scope="row">피보험단위기간 180일 확인</th><td>이직 전 18개월 중 보수 지급 기초일수 합계. 부족하면 금액과 무관하게 수급 불가</td></tr>
+              <tr><th scope="row">이직일 현재 만 나이 확인</th><td>생일이 1월 1일이면 하루 차이로 30일(최대 270일)이 갈릴 수 있음</td></tr>
+              <tr><th scope="row">재산세 과세표준 확인</th><td>위택스·고지서에서 확인. 지역보험료가 직장 부담보다 싼지 가르는 값</td></tr>
+              <tr><th scope="row">퇴직급여 지급일 확인</th><td>퇴직소득은 퇴직일 귀속, 원천징수는 지급일에. 지급일이 다음 달이면 납부 시점도 다음 달</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <caption>퇴사 후 마감일 (2026년 12월 31일 퇴사 기준)</caption>
+            <thead>
+              <tr><th scope="col">할 일</th><th scope="col">마감일</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">실업급여 수급자격 신청</th><td>이직일 다음 날부터 12개월 안(2027년 12월 31일까지). 늦으면 남은 일수를 잃음</td></tr>
+              <tr><th scope="row">임의계속가입 신청</th><td>첫 지역보험료 납부기한 + 2개월(1월분 고지 기준 2027년 4월 10일). 1월 퇴사면 2027년 5월 10일</td></tr>
+              <tr><th scope="row">실업크레딧 신청</th><td>수급자격 신청 때 함께, 또는 구직급여 종료일이 속한 달의 다음 달 15일까지</td></tr>
+              <tr><th scope="row">국민연금 임의가입·납부예외</th><td>가입기간을 끊지 않으려면 수급 종료 전에 결정. 소급은 제한됨</td></tr>
+              <tr><th scope="row">퇴직소득세 원천징수 납부</th><td>회사가 퇴직금 지급일이 속한 달의 다음 달 10일까지</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="faq">7. 자주 묻는 질문</h2>
+        <h3>12월 31일 퇴사와 1월 1일 퇴사는 실업급여가 얼마나 다른가요?</h3>
+        <p>
+          이직일이 2026년 12월 31일이면 2026년 기준(하한 66,048원·상한 68,100원)이, 2027년 1월 1일이면
+          2027년 기준(하한 68,480원·상한 미확정)이 적용됩니다. 8시간 근무자는 하루 380~2,432원이 오르고,
+          270일을 받으면 102,600~656,640원 차이입니다. 상한액 개정안(하루 70,568원)이 시행되면 최대
+          666,360원까지 벌어집니다.
+        </p>
+        <h3>2027년 실업급여 상한액은 확정됐나요?</h3>
+        <p>
+          2026년 12월 10일 기준 확정되지 않았습니다. 고용노동부는 2026년 9월 22일 고용보험법 시행령
+          개정안(공고 제2026-446호)을 입법예고했고, 기초일액 상한을 최저임금 × 8시간 × 1,374/1,000으로
+          바꿔 상한액을 하한액의 103% 수준에 맞추는 내용입니다. 2027년 최저임금 10,700원을 넣으면 상한액은
+          70,568원이지만, 국무회의 의결과 공포 전이라 확정 금액이 아닙니다. 개정되지 않으면 상한 68,100원이
+          하한 68,480원보다 낮아져 제46조제2항에 따라 8시간 근무자는 모두 68,480원을 받습니다.
+        </p>
+        <h3>1월에 퇴사하면 건강보험료를 한 달 더 내나요?</h3>
+        <p>
+          한 달치를 더 내는 것이 아니라 1월분을 직장가입자로 내게 됩니다. 국민건강보험법 제69조제2항은
+          보험료를 자격을 잃은 날의 전날이 속하는 달까지 징수하므로, 12월 31일 퇴사는 자격상실일이 1월
+          1일이라 12월분까지 직장가입자이고 1월분부터 지역가입자입니다. 1월 1일 퇴사는 자격상실일이 1월
+          2일이라 1월분까지 직장가입자이고 근로자 부담은 보수월액의 7.19% 중 절반입니다. 이 금액은
+          임의계속가입 월 보험료와 거의 같아, 지역보험료가 그보다 싸면 12월 31일 퇴사가 유리하고 비싸면
+          1월 퇴사가 유리합니다.
+        </p>
+        <h3>12월 31일 퇴사가 항상 유리한가요?</h3>
+        <p>
+          아닙니다. 실업급여만 보면 1월 퇴사가 하루 380~2,468원 많아 270일 기준 10만~66만원 유리합니다.
+          반대로 건강보험 1월분은 재산이 적으면 12월 31일 퇴사가 유리하고 재산이 많으면 1월 퇴사가
+          유리합니다. 보수월액 400만원 기준으로 재산 과세표준 1억원이면 지역보험료 22,800원으로
+          13만 9,890원 싸지만, 4억원이면 185,760원으로 23,070원 비쌉니다. 재산 과세표준 3억원 부근에서
+          방향이 뒤집힙니다.
+        </p>
+        <h3>퇴직소득세도 12월과 1월이 다른가요?</h3>
+        <p>
+          세액 자체는 같습니다. 퇴직소득세는 퇴직급여와 근속연수로 계산하므로 퇴사일이 하루 달라진다고
+          금액이 바뀌지 않습니다. 달라지는 것은 귀속연도입니다. 소득세법 시행령 제50조제2항이 퇴직소득의
+          수입시기를 퇴직한 날로 정하고 있어 12월 31일 퇴사는 2026년 귀속, 1월 1일 퇴사는 2027년
+          귀속이 됩니다. 2027년에 세법이 바뀌면 1월 퇴사자에게 새 규정이 적용되고, 원천징수세액은
+          지급일이 속한 달의 다음 달 10일까지 납부합니다.
+        </p>
+        <h3>1월 1일과 1월 2일 퇴사는 무엇이 다른가요?</h3>
+        <p>
+          실업급여와 건강보험에서는 같습니다. 둘 다 이직일이 2027년이라 2027년 기준이 적용되고,
+          자격상실일이 1월 2일과 1월 3일로 모두 1월분 직장가입자 보험료가 부과됩니다. 차이는 근로계약과
+          급여 계산입니다. 1월 1일은 근로기준법상 공휴일이 아니라 회사 규정에 따라 유급·무급이 갈리고,
+          1월 2일 퇴사는 하루치 임금과 연차 정산이 붙습니다.
+        </p>
+        <h3>2027년 최저임금이 오르면 하한액은 얼마인가요?</h3>
+        <p>
+          2027년 최저임금은 시급 10,700원으로 2026년 8월 5일 고시됐습니다(고용노동부고시 제2026-60호).
+          최저구직급여일액은 최저임금의 80%에 1일 소정근로시간을 곱하므로 8시간 기준 68,480원이고,
+          2026년 66,048원보다 2,432원 많습니다. 4시간 근무자는 34,240원, 6시간은 51,360원입니다.
+        </p>
+
+        <div class="callout callout--warn" style="margin-top:2rem;">
+          <div class="callout__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            퇴사일을 조정하는 것보다 먼저 볼 것
+          </div>
+          <p>
+            퇴사일을 하루 늘리려고 회사와 다투는 것이 늘 이득은 아닙니다. 2027년 1월 1일 이후 이직자는
+            고용보험 적용 기준이 소정근로시간에서 보수로 바뀌고(2027년 1월 1일 시행), 2028년 1월 1일
+            이후 이직자부터는 기초일액이 3개월 평균임금이 아니라 1년간 보수로 계산됩니다. 또한 수급자격은
+            금액보다 이직 사유와 피보험단위기간 180일에서 먼저 갈립니다. 날짜를 정하기 전에
+            고용노동부 고객상담센터(1350)나 관할 고용센터에서 본인 조건을 확인하세요.
+          </p>
+        </div>
+
+        <h2 id="sources">8. 출처와 기준일</h2>
+        <div class="sources">
+          <ul>
+            <li>고용보험법 제45조(기초일액), 제46조(구직급여일액 — 기초일액의 60%, 최저구직급여일액 우선), 제48조(수급기간 12개월), 제50조 및 별표 1(소정급여일수) — 국가법령정보센터 현행본(시행 2026. 11. 27., 법률 제21699호)</li>
+            <li>고용보험법 시행령 제68조제1항(급여기초임금일액 상한 113,500원, 2025. 12. 23. 개정, 2026. 1. 1. 이후 이직자 적용) — 시행 2026. 9. 18., 대통령령 제36588호</li>
+            <li>고용보험법 시행령 일부개정령안 입법예고(고용노동부 공고 제2026-446호, 2026. 9. 22., 의견 제출 2026. 11. 2.) — 기초일액 상한을 최저임금 × 8시간 × 1,374/1,000으로 변경, 상한액을 하한액의 103% 수준으로. 2026년 12월 10일 기준 공포 전</li>
+            <li>2027년 적용 최저임금 고시 — 고용노동부고시 제2026-60호(2026. 8. 5., 시행 2027. 1. 1.), 시간급 10,700원·월 환산액 2,236,300원(209시간)</li>
+            <li>2026년 최저임금 시급 10,320원 — 최저임금위원회 연도별 결정현황·고용노동부 고시 (최저구직급여일액 8시간 66,048원의 산정 기준)</li>
+            <li>국민건강보험법 제69조(보험료 — 자격을 잃은 날의 전날이 속하는 달까지, 매월 1일 자격 변동 시 변동 후 자격 기준), 제76조제1항(보수월액보험료 50% 근로자·50% 사업주), 시행령 제44조(보험료율 7.19%), 보험료 경감고시 제9조(임의계속가입 50% 경감) — 시행 2026. 11. 27., 법률 제21687호</li>
+            <li>2027년도 건강보험료율 7.19% 동결·지역가입자 재산보험료부과점수당 211.5원 유지 — 보건복지부 2026년 제15차 건강보험정책심의위원회 의결(2026. 9. 8.)</li>
+            <li>소득세법 제22조(퇴직소득), 제128조제1항(원천징수세액 납부기한), 제135조(원천징수시기 특례), 시행령 제49조(근로소득 수입시기 — 급여는 근로를 제공한 날), 제50조제2항(퇴직소득 수입시기 — 퇴직한 날), 제192조(원천징수시기 특례) — 시행 2026. 12. 3., 대통령령 제36878호</li>
+            <li>국세청 「근로소득 — 퇴직소득 수입시기」 안내(퇴직일 2019. 12. 31.·지급일 2020. 1. 10. 사례 → 2019년 귀속)</li>
+            <li>국민연금법 제17조제1항(가입기간 — 자격을 상실한 날의 전날이 속하는 달까지), 제12조(자격 상실 시기 — 상실사유 발생일의 다음 날)</li>
+            <li>문의: 고용노동부 고객상담센터 1350 · 국민건강보험공단 1577-1000 · 국세상담센터 126</li>
+          </ul>
+          <p style="margin-top:12px;">
+            확인일 2026년 12월 10일. 2027년 실업급여 상한액은 시행령 개정안이 공포되지 않아 확정값이 아니며,
+            개정 결과에 따라 계산 결과가 달라집니다. 실제 수급자격과 금액은 관할 고용센터의 결정이 기준입니다.
+          </p>
+        </div>
+
+        <div class="callout callout--warn" style="margin-top:2rem;">
+          <div class="callout__title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            참고용 모의 계산입니다
+          </div>
+          <p>
+            이 계산기는 공개된 법령과 기관 자료를 바탕으로 한 참고용입니다. 실제 구직급여는 이직확인서의
+            임금·피보험단위기간과 고용센터의 결정으로 정해지고, 건강보험료는 세대 구성·소득·재산에 따라
+            달라지며, 퇴직소득세는 회사의 원천징수 정산으로 확정됩니다. 신청 전에 고용노동부(1350),
+            국민건강보험공단(1577-1000), 국세청(126)에서 본인 기준 금액을 확인하세요.
+            <a href="disclaimer.html">면책조항 전문</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>함께 확인하면 좋은 계산기</h2>
+        <p>퇴사일을 정한 뒤에는 받을 돈과 낼 돈을 같은 조건으로 확인하세요.</p>
+      </div>
+      <div class="card-grid card-grid--2">
+        <a class="tool-card" href="calc-unemployment.html">
+          <span class="tool-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg>
+          </span>
+          <h3>실업급여(구직급여)</h3>
+          <p>가입기간·나이·3개월 급여로 소정급여일수와 총 수급액, 실업크레딧까지 계산합니다.</p>
+          <span class="tool-card__foot">
+            계산해 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <a class="tool-card" href="calc-health-insurance.html">
+          <span class="tool-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 21 11c0 5.4-7 10-7 10Z"/><path d="M9 12h2l1-2 1.5 4 1-2h1.5"/></svg>
+          </span>
+          <h3>퇴직 후 건강보험료 비교</h3>
+          <p>임의계속가입과 지역가입자를 36개월 누적으로 비교합니다. 재산이 많으면 결과가 뒤집힙니다.</p>
+          <span class="tool-card__foot">
+            계산해 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand site-footer__brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+          </span>
+          <span>머니노트 랩</span>
+        </a>
+        <p style="max-width:34ch;font-size:0.86rem;">
+          퇴직·절세·생활금융을 숫자로 확인하는 실용 계산기 모음입니다.
+          모든 계산은 공개된 법령과 기관 자료를 기준으로 하며, 참고용입니다.
+        </p>
+      </div>
+      <div>
+        <h2>계산기</h2>
+        <ul>
+          <li><a href="calc-health-insurance.html">퇴직 후 건강보험료</a></li>
+          <li><a href="calc-dependent.html">건강보험 피부양자 체크</a></li>
+          <li><a href="calc-unemployment.html">실업급여(구직급여)</a></li>
+          <li><a href="calc-dec-vs-jan.html">12월 퇴사 vs 1월 퇴사</a></li>
+          <li><a href="calc-irp-tax.html">연금저축·IRP 세액공제</a></li>
+          <li><a href="calc-national-pension.html">국민연금 수령 시점</a></li>
+          <li><a href="calc-retirement-tax.html">퇴직소득세·실수령액</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>사이트</h2>
+        <ul>
+          <li><a href="guide-crisis-support.html">경제위기가정 지원 가이드</a></li>
+          <li><a href="dashboard.html">오늘의 금융지표</a></li>
+          <li><a href="tool-geo-kit.html">AI 검색(GEO) 도구</a></li>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="disclaimer.html">면책조항</a></li>
+          <li><a href="https://docs.google.com/forms/d/e/1FAIpQLScHrNZK1Das-Mj2T29NzDEaAecc5hcGCGOgTWqHPdeyY2LuKg/viewform" target="_blank" rel="noopener noreferrer">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__disc">
+      <p>
+        본 사이트는 정보 제공을 목적으로 하며, 특정 금융상품의 가입이나 투자·절세 상품을 권유하지 않습니다.
+        게시된 계산식과 기준값은 작성 시점의 법령·기관 안내에 따르며, 이후 개정으로 달라질 수 있습니다.
+        계산 결과의 최종 확인과 판단은 이용자 본인과 고용노동부·국민건강보험공단·국세청 등 공적 기관에서 하시기 바랍니다.
+      </p>
+      <p class="site-footer__copy">© <span data-current-year>2026</span> 머니노트 랩. 본 사이트의 글과 계산기는 생성형 AI의 도움을 받아 제작·검수합니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js?v=20261203-5" defer></script>
+<script src="assets/js/share-card.js?v=20261210-1" defer></script>
+<script src="assets/js/calc-health.js?v=20261209-3" defer></script>
+<script src="assets/js/calc-retirement.js?v=20261209-1" defer></script>
+<script src="assets/js/calc-dec-vs-jan.js?v=20261210-1" defer></script>
+</body>
+</html>
