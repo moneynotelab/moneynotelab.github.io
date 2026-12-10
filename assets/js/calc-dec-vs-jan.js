@@ -24,6 +24,11 @@
      시행령 제44조(보험료율 7.19%), 보험료 경감고시 제9조(임의계속가입 50% 경감)
      → 2027년 보험료율도 7.19% 동결, 재산 부과점수당 211.5원 유지
        (2026.9.8. 건강보험정책심의위원회 의결)
+   - 2027년 장기요양보험료율 0.9994%(소득 대비) = 건강보험료의 13.90%
+     (보건복지부 2026년 제5차 장기요양위원회 의결, 2026.10.30. / 2026년 0.9448%에서 5.78% 인상)
+     → 2027년 1월분 장기요양보험료 = 건강보험료 × (0.009994 ÷ 0.0719).
+       2026년 요율(0.9448%)로 계산하는 HealthCalc.localPremium()의 건강보험료를 받아
+       장기요양보험료만 2027년 요율로 다시 계산한다(calc-health.js 는 2026년 기준 그대로).
    - 소득세법 제22조① (퇴직소득), 시행령 제50조② (퇴직소득 수입시기 = 퇴직한 날),
      시행령 제49조①1호 (급여의 근로소득 수입시기 = 근로를 제공한 날),
      제128조① (원천징수세액 납부기한 = 징수일이 속한 달의 다음 달 10일)
@@ -62,11 +67,13 @@ var DecJanCalc = (function () {
     },
     minRate: 0.8,
     healthRate: 0.0719,
-    ltcRate: 0.009448,
+    ltcRate: 0.009448,         // 2026년 장기요양보험료율(참고값)
+    ltcRate2027: 0.009994,     // 2027년 장기요양보험료율(소득 대비) = 건강보험료의 13.90%
     startMonthDec: 1,          // 12/31 퇴사 → 2027년 1월분부터 지역
     startMonthJan: 2           // 1/1 이후 퇴사 → 2027년 2월분부터 지역
   };
-  BASE.ltcRatio = BASE.ltcRate / BASE.healthRate;
+  BASE.ltcRatio = BASE.ltcRate / BASE.healthRate;                 // 2026년: 13.14%
+  BASE.ltcRatio2027 = BASE.ltcRate2027 / BASE.healthRate;         // 2027년: 13.90%
 
   var PERIODS = {
     lt1: { label: "1년 미만", under: 120, over: 120 },
@@ -153,25 +160,26 @@ var DecJanCalc = (function () {
     };
   }
 
-  /* 직장가입자 1월분 근로자 부담 = 임의계속가입 월 보험료와 같은 계산식 */
+  /* 직장가입자 1월분 근로자 부담 = 임의계속가입 월 보험료와 같은 계산식 (2027년 요율) */
   function jobJanuary(wage) {
     var w = num(wage);
     var health = floor10(w * BASE.healthRate * 0.5);
-    var ltc = floor10(health * BASE.ltcRatio);
+    var ltc = floor10(health * BASE.ltcRatio2027);
     return { wage: w, health: health, ltc: ltc, total: health + ltc };
   }
 
-  /* 지역가입자 1월분 — HealthCalc 가 있으면 그 계산을 그대로 쓴다 */
+  /* 지역가입자 1월분 — 건강보험료는 HealthCalc(2026년 요율)를 쓰고, 장기요양은 2027년 요율로 다시 계산한다 */
   function localJanuary(income, property) {
     if (typeof HealthCalc === "undefined" || !HealthCalc.localPremium) return null;
     var r = HealthCalc.localPremium({
       salary: num(income),
       propertyTaxBase: num(property)
     });
+    var ltc = floor10(r.health * BASE.ltcRatio2027);
     return {
       health: r.health,
-      ltc: r.ltc,
-      total: r.total,
+      ltc: ltc,
+      total: r.health + ltc,
       points: r.points,
       grade: r.grade,
       incomePremium: r.incomePremium,
