@@ -41,6 +41,29 @@ var ShareCard = (function () {
     surface: "#ffffff"
   };
 
+  /* 카드 다크 테마 (2026-12-10) — 단톡방·커뮤니티 다크 화면에서 잘 보이도록 */
+  var DARK = {
+    ink: "#eaf1f6",
+    ink2: "#c2cfda",
+    ink3: "#93a5b4",
+    faint: "#7c8d9a",
+    brand: "#3ed3a6",
+    brand2: "#2fbd92",
+    brandSoft: "#14332b",
+    line: "#24313d",
+    surface: "#0f1a22"
+  };
+
+  var THEME_KEY = "mnl-card-theme";
+
+  function normalizeTheme(theme) {
+    return theme === "dark" ? "dark" : "light";
+  }
+
+  function palette(theme) {
+    return normalizeTheme(theme) === "dark" ? DARK : C;
+  }
+
   var FONT =
     '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", ' +
     '"Malgun Gothic", system-ui, sans-serif';
@@ -160,12 +183,13 @@ var ShareCard = (function () {
     return min;
   }
 
-  function drawCard(canvas, model) {
+  function drawCard(canvas, model, theme) {
     var m = buildModel(model);
     if (!canvas || !m) return false;
     if (typeof canvas.getContext !== "function") return false;
     var ctx = canvas.getContext("2d");
     if (!ctx) return false;
+    var C = palette(theme || state.theme);
 
     var W = 1080;
     var H = 1080;
@@ -317,7 +341,7 @@ var ShareCard = (function () {
   }
 
   /* --- 화면 연결 --------------------------------------------------------- */
-  var state = { model: null, timer: null, noteTimer: null, url: null };
+  var state = { model: null, timer: null, noteTimer: null, url: null, theme: "light" };
 
   function $(id) {
     return typeof document === "undefined" ? null : document.getElementById(id);
@@ -367,7 +391,7 @@ var ShareCard = (function () {
     var img = $("shareCardPreview");
     if (!img || !state.model) return;
     var canvas = makeCanvas();
-    if (!canvas || !drawCard(canvas, state.model)) return;
+    if (!canvas || !drawCard(canvas, state.model, state.theme)) return;
     if (typeof canvas.toDataURL !== "function") return;
     var url;
     try {
@@ -446,7 +470,7 @@ var ShareCard = (function () {
       return false;
     }
     var canvas = makeCanvas();
-    if (!canvas || !drawCard(canvas, state.model)) {
+    if (!canvas || !drawCard(canvas, state.model, state.theme)) {
       status("이 브라우저에서는 카드 이미지를 만들 수 없습니다. ‘결과 한 줄 복사’를 이용해 주세요.");
       return false;
     }
@@ -523,6 +547,40 @@ var ShareCard = (function () {
     return true;
   }
 
+  /* 카드 배경 테마 — 페이지에 #cardThemeLight / #cardThemeDark 버튼이 있으면 연결 */
+  function applyThemeButtons() {
+    var light = $("cardThemeLight");
+    var dark = $("cardThemeDark");
+    if (light) light.setAttribute("aria-pressed", state.theme === "light" ? "true" : "false");
+    if (dark) dark.setAttribute("aria-pressed", state.theme === "dark" ? "true" : "false");
+  }
+
+  function setTheme(theme) {
+    state.theme = normalizeTheme(theme);
+    applyThemeButtons();
+    try {
+      if (typeof localStorage !== "undefined" && localStorage.setItem) {
+        localStorage.setItem(THEME_KEY, state.theme);
+      }
+    } catch (e) {
+      /* 저장이 막힌 브라우저에서는 이번 화면에만 적용 */
+    }
+    if (state.model) renderPreview();
+    return state.theme;
+  }
+
+  function loadTheme() {
+    var saved = "";
+    try {
+      if (typeof localStorage !== "undefined" && localStorage.getItem) {
+        saved = localStorage.getItem(THEME_KEY) || "";
+      }
+    } catch (e) {
+      saved = "";
+    }
+    return normalizeTheme(saved);
+  }
+
   /* 계산기 스크립트가 render() 끝에서 부른다 */
   function update(data) {
     state.model = buildModel(data);
@@ -538,6 +596,22 @@ var ShareCard = (function () {
 
   function boot() {
     if (typeof document === "undefined" || !$("shareCard")) return;
+    state.theme = loadTheme();
+    applyThemeButtons();
+    var light = $("cardThemeLight");
+    var dark = $("cardThemeDark");
+    if (light && light.addEventListener) {
+      light.addEventListener("click", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        setTheme("light");
+      });
+    }
+    if (dark && dark.addEventListener) {
+      dark.addEventListener("click", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        setTheme("dark");
+      });
+    }
     var dl = $("shareCardDownload");
     var cp = $("shareCardCopy");
     if (dl && dl.addEventListener) {
@@ -570,6 +644,11 @@ var ShareCard = (function () {
     buildModel: buildModel,
     buildText: buildText,
     drawCard: drawCard,
+    normalizeTheme: normalizeTheme,
+    setTheme: setTheme,
+    theme: function () {
+      return state.theme;
+    },
     update: update,
     clear: clear,
     download: download,

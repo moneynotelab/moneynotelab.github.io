@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#f4f7f9">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/style.css?v=20261209-1">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210-1">
 <script>(function(){try{var t=localStorage.getItem("mnl-theme");if(!t){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 </head>
 <body>
@@ -34,9 +34,10 @@
     </a>
     <nav class="nav" data-nav aria-label="주요 메뉴">
       <a href="calc-health-insurance.html">건강보험료</a>
+      <a href="calc-dependent.html">피부양자</a>
       <a href="calc-unemployment.html">실업급여</a>
-      <a href="calc-irp-tax.html">연금·IRP 세액공제</a>
-      <a href="calc-national-pension.html">국민연금 수령시점</a>
+      <a href="calc-irp-tax.html">연금·IRP</a>
+      <a href="calc-national-pension.html">국민연금</a>
       <a href="calc-retirement-tax.html">퇴직소득세</a>
       <a href="dashboard.html">오늘의 지표</a>
       <a href="about.html" aria-current="page">사이트 소개</a>
@@ -150,6 +151,12 @@
 
           <h2>업데이트 이력</h2>
           <ul>
+            <li><strong>2026년 12월 10일</strong> — <strong>건강보험 피부양자 자격·탈락 위험 셀프 체크</strong>를 열었습니다.
+              소득 합계 2,000만원, 사업소득(등록 사업자 0원·미등록 500만원), 재산세 과세표준 5억 4,000만원·9억원,
+              형제·자매 1억 8,000만원, 부부 동반 판정을 2026년 12월 기준으로 확인하고, 탈락하면 내는
+              <strong>지역가입자 예상 보험료</strong>까지 같은 화면에서 계산합니다. 매년 11월에 소득·재산 자료가 바뀌는 시점과
+              소득 조정 신청 후 90일 취득 신고 기한도 본문에 정리했습니다.
+              <a href="calc-dependent.html">계산기 보기</a> · 같은 날 결과 카드에 <strong>카드 배경(밝게/어둡게)</strong> 선택을 더했습니다.</li>
             <li><strong>2026년 12월 9일</strong> — 계산기 5종에 <strong>결과 진단 카드</strong>를 붙였습니다.
               계산을 마치면 내 조건의 핵심 수치만 담은 <strong>1장짜리 카드(PNG, 1080×1080)</strong>를 이미지로 저장하거나
               <strong>한 줄 요약</strong>으로 복사해 단톡방·커뮤니티에 붙일 수 있습니다. 카드에는 입력 조건·핵심 수치·
@@ -223,6 +230,7 @@
         <h2>계산기</h2>
         <ul>
           <li><a href="calc-health-insurance.html">퇴직 후 건강보험료</a></li>
+          <li><a href="calc-dependent.html">건강보험 피부양자 체크</a></li>
           <li><a href="calc-unemployment.html">실업급여(구직급여)</a></li>
           <li><a href="calc-irp-tax.html">연금저축·IRP 세액공제</a></li>
           <li><a href="calc-national-pension.html">국민연금 수령 시점</a></li>
