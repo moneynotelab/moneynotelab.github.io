@@ -554,6 +554,12 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 }
 .page-head__meta .dot { color: var(--line-strong); }
 
+/* 좁은 화면에서는 구분점이 혼자 줄을 차지하지 않도록 감추고 간격으로 나눈다 */
+@media (max-width: 600px) {
+  .page-head__meta { gap: 4px 10px; }
+  .page-head__meta .dot { display: none; }
+}
+
 .calc-layout {
   display: grid;
   gap: 20px;
