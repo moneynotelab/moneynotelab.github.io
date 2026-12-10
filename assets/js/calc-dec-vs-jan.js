@@ -524,7 +524,7 @@ var DecJanCalc = (function () {
       } else {
         nNote.textContent =
           "실업급여 차이 " + rangeText(r.gainLow, r.gainHigh) + "에서 1월분 건강보험 차이 " +
-          wonText(r.healthDiffLocal) + "를 뺀 값입니다. 임의계속가입을 고르면 1월분은 직장가입자와 같은 금액이라 " +
+          wonText(r.healthDiffLocal) + "을 뺀 값입니다. 임의계속가입을 고르면 1월분은 직장가입자와 같은 금액이라 " +
           "건강보험 차이가 0원이 됩니다.";
       }
     }
