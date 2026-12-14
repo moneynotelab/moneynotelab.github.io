@@ -145,6 +145,49 @@ var HealthCalc = (function () {
     };
   }
 
+  /* --- 신청 마감일: 첫 지역보험료 납부기한 + 2개월 (2026-12-14) ---------- */
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function isLeap(y) {
+    return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  }
+
+  function daysInMonth(y, m) {
+    var d = [31, isLeap(y) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    return d[m - 1] || 0;
+  }
+
+  function weekday(y, m, d) {
+    var t = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4];
+    var yy = m < 3 ? y - 1 : y;
+    var w = (yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) + t[m - 1] + d) % 7;
+    return WEEK[w];
+  }
+
+  function deadlineFor(text) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(text === null || text === undefined ? "" : text).trim());
+    if (!m) return null;
+    var y = Number(m[1]);
+    var mo = Number(m[2]);
+    var d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1 || d > daysInMonth(y, mo)) return null;
+    var ny = y;
+    var nm = mo + 2;
+    if (nm > 12) {
+      ny += 1;
+      nm -= 12;
+    }
+    var nd = Math.min(d, daysInMonth(ny, nm));
+    var w = weekday(ny, nm, nd);
+    return {
+      y: ny,
+      m: nm,
+      d: nd,
+      weekday: w,
+      text: ny + "년 " + nm + "월 " + nd + "일 (" + w + ")"
+    };
+  }
+
   var api = {
     BASE: BASE,
     PROPERTY_GRADES: PROPERTY_GRADES,
@@ -153,6 +196,8 @@ var HealthCalc = (function () {
     arbitraryPremium: arbitraryPremium,
     localPremium: localPremium,
     compare: compare,
+    deadlineFor: deadlineFor,
+    weekday: weekday,
     floor10: floor10,
     num: num
   };
@@ -268,7 +313,21 @@ var HealthCalc = (function () {
     });
   }
 
+  function renderDeadline() {
+    var el = $("billDue");
+    var out = $("deadlineOut");
+    if (!out || !el) return;
+    var r = HealthCalc.deadlineFor(el.value);
+    if (!r) {
+      out.textContent = "고지서의 납부기한을 넣으면 신청 마감일을 계산합니다.";
+      return;
+    }
+    out.textContent =
+      "신청 마감 " + r.text + " — 이 날까지 공단에 임의계속가입을 신청해야 합니다.";
+  }
+
   function render() {
+    renderDeadline();
     var body = $("resultBody");
     if (!body) return;
 
@@ -398,6 +457,8 @@ var HealthCalc = (function () {
   function init() {
     var form = $("calcForm");
     if (!form) return;
+
+    renderDeadline();
 
     var inputs = form.querySelectorAll("input");
     for (var i = 0; i < inputs.length; i++) {

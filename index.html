@@ -57,10 +57,10 @@
       <a href="calc-dec-vs-jan.html">12월 vs 1월</a>
       <a href="calc-irp-tax.html">연금·IRP</a>
       <a href="calc-national-pension.html">국민연금</a>
+      <a href="calc-pension-base.html">기본연금</a>
       <a href="calc-retirement-tax.html">퇴직소득세</a>
       <a href="dashboard.html">오늘의 지표</a>
       <a href="about.html">사이트 소개</a>
-      <a href="disclaimer.html">면책조항</a>
     </nav>
 
     <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="어두운 화면으로 전환">
@@ -100,7 +100,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
           서버로 전송되는 개인정보 없음
         </span>
-        <span>기준일 <time datetime="2026-12-10">2026년 12월 10일</time></span>
+        <span>기준일 <time datetime="2026-12-14">2026년 12월 14일</time></span>
       </div>
     </div>
   </section>
@@ -247,6 +247,25 @@
           </span>
         </a>
 
+        <a class="tool-card" href="calc-pension-base.html">
+          <span class="tool-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M22 20H2"/><path d="M3 7l5-4 4 3 6-4"/></svg>
+          </span>
+          <h3>국민연금 예상 수령액</h3>
+          <p>
+            가입기간과 가입기간 평균 소득(B값)으로 노령연금 월액을 계산합니다.
+            1년을 더 채우면 얼마가 늘어나는지, 20년을 못 채우면 어떻게 되는지까지 확인합니다.
+          </p>
+          <div class="chips">
+            <span class="chip">2026년 A값 3,193,511원</span>
+            <span class="chip">20년 가입 665,800원</span>
+            <span class="chip chip--accent">1년 더 = +33,290원</span>
+          </div>
+          <span class="tool-card__foot">
+            계산해 보기
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
         <a class="tool-card" href="calc-national-pension.html">
           <span class="tool-card__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -297,8 +316,9 @@
           <a href="calc-unemployment.html">① 실업급여</a>로 당장 들어올 돈과 수급 기간을 확인하고,
           <a href="calc-retirement-tax.html">② 퇴직소득세·실수령액</a>으로 세금과 IRP 이체 여부를 정한 뒤,
           <a href="calc-health-insurance.html">③ 건강보험료</a>로 매달 나가는 돈을 확인하고,
-          <a href="calc-national-pension.html">④ 국민연금 수령 시점</a>으로 소득이 잡히는 때를 정하면 순서가 맞습니다.
-          <a href="calc-irp-tax.html">⑤ 연금계좌 세액공제</a>는 12월 31일 전에 넣을 금액으로 마무리합니다.
+          <a href="calc-pension-base.html">④ 국민연금 예상 수령액</a>으로 월 얼마가 나오는지 계산하고,
+          <a href="calc-national-pension.html">⑤ 국민연금 수령 시점</a>으로 소득이 잡히는 때를 정하면 순서가 맞습니다.
+          <a href="calc-irp-tax.html">⑥ 연금계좌 세액공제</a>는 12월 31일 전에 넣을 금액으로 마무리합니다.
           부모님·배우자를 <a href="calc-dependent.html">피부양자</a>로 올려 두었다면 ③ 전에 자격부터 확인하세요.
         </p>
       </div>
@@ -391,6 +411,7 @@
           <li><a href="calc-dec-vs-jan.html">12월 퇴사 vs 1월 퇴사</a></li>
           <li><a href="calc-irp-tax.html">연금저축·IRP 세액공제</a></li>
           <li><a href="calc-national-pension.html">국민연금 수령 시점</a></li>
+          <li><a href="calc-pension-base.html">국민연금 예상 수령액</a></li>
           <li><a href="calc-retirement-tax.html">퇴직소득세·실수령액</a></li>
           <li><a href="index.html#soon">준비 중인 도구</a></li>
         </ul>

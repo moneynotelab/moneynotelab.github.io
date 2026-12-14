@@ -296,6 +296,55 @@ var PensionCalc = (function () {
     });
   }
 
+  /* 다른 계산기에서 넘겨온 금액 받기 (2026-12-14)
+     기본연금 계산기가 calc-national-pension.html?monthly=&family=&birth= 로 넘긴다. */
+  function carryFromUrl() {
+    try {
+      if (typeof location === "undefined" || !location || !location.search) return null;
+      var q = location.search;
+      function val(key) {
+        var m = new RegExp("[?&]" + key + "=([^&]*)").exec(q);
+        return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+      }
+      var monthly = Number(digits(val("monthly")));
+      if (!monthly) return null;
+      return {
+        monthly: monthly,
+        family: Number(digits(val("family"))) || 0,
+        birth: digits(val("birth")),
+        from: val("from")
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function applyCarry() {
+    var carry = carryFromUrl();
+    if (!carry) return null;
+    var mEl = $("monthly");
+    if (mEl) mEl.value = carry.monthly.toLocaleString("ko-KR");
+    var fEl = $("family");
+    if (fEl) fEl.value = carry.family ? carry.family.toLocaleString("ko-KR") : "";
+    var bEl = $("birthYear");
+    if (bEl && carry.birth) {
+      bEl.value = carry.birth;
+      if (bEl.value !== carry.birth) {
+        bEl.value = Number(carry.birth) >= 1969 ? "1969" : bEl.value;
+      }
+    }
+    var note = $("carryNote");
+    var text = $("carryNoteText");
+    if (note) note.hidden = false;
+    if (text) {
+      text.textContent =
+        "정상 수령 월 " + wonText(carry.monthly) +
+        (carry.family > 0 ? " (부양가족연금 " + wonText(carry.family) + " 포함)" : "") +
+        "을 기본연금 계산기에서 가져왔습니다. 금액을 고쳐도 됩니다.";
+    }
+    return carry;
+  }
+
   function render() {
     var body = $("resultBody");
     if (!body) return;
@@ -409,6 +458,8 @@ var PensionCalc = (function () {
   function init() {
     var form = $("calcForm");
     if (!form) return;
+
+    applyCarry();
 
     var inputs = form.querySelectorAll("input, select");
     for (var i = 0; i < inputs.length; i++) {
