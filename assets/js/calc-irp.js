@@ -198,6 +198,70 @@ var IrpCalc = (function () {
     });
   }
 
+  /* 소득 종류 선택에 따라 라벨·힌트를 바꾼다 */
+  function syncIncomeTypeLabel() {
+    var typeSel = $("incomeType");
+    var isIncome = typeSel && typeSel.value === "income";
+    var label = $("incomeLabel");
+    var hint = $("incomeHint");
+    if (label) label.textContent = isIncome ? "종합소득금액 (연)" : "총급여 (연)";
+    if (hint)
+      hint.textContent = isIncome
+        ? "사업·기타소득이 있다면 종합소득금액을 넣으세요. 4,500만원 이하면 16.5% 구간입니다."
+        : "회사에서 받은 총급여(비과세 제외)를 넣으세요. 5,500만원 이하면 16.5% 구간입니다. 비우면 13.2% 구간으로 계산합니다.";
+  }
+
+  /* ISA 만기 전환 계산기에서 넘어온 값 (?isa=&income=&type=&from=isa) */
+  function carryFromUrl() {
+    try {
+      if (typeof location === "undefined" || !location || !location.search) return null;
+      var q = location.search;
+      function val(key) {
+        var m = new RegExp("[?&]" + key + "=([^&]*)").exec(q);
+        return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+      }
+      var hasIsa = /[?&]isa=([^&]*)/.test(q);
+      var hasIncome = /[?&]income=([^&]*)/.test(q);
+      if (!hasIsa && !hasIncome) return null;
+      return {
+        isa: Number(digits(val("isa"))) || 0,
+        income: Number(digits(val("income"))) || 0,
+        type: val("type") === "income" ? "income" : "salary",
+        hasIsa: hasIsa,
+        hasIncome: hasIncome
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function applyCarry() {
+    var carry = carryFromUrl();
+    if (!carry) return null;
+    if (carry.hasIsa && $("isa")) {
+      $("isa").value = carry.isa ? carry.isa.toLocaleString("ko-KR") : "";
+      if ($("isa").closest) {
+        var box = $("isa").closest("details");
+        if (box) box.open = true;
+      }
+    }
+    if (carry.hasIncome && $("income")) $("income").value = carry.income ? carry.income.toLocaleString("ko-KR") : "";
+    if ($("incomeType")) $("incomeType").value = carry.type;
+    syncIncomeTypeLabel();
+    var note = $("carryNote");
+    var text = $("carryNoteText");
+    if (note) note.hidden = false;
+    if (text) {
+      text.textContent =
+        "ISA 만기 전환 계산기에서 " +
+        (carry.hasIsa ? "전환금액 " + money(carry.isa) + "원" : "") +
+        (carry.hasIsa && carry.hasIncome ? ", " : "") +
+        (carry.hasIncome ? (carry.type === "income" ? "종합소득금액 " : "총급여 ") + money(carry.income) + "원" : "") +
+        "을 가져왔습니다. ‘더 정확하게 계산하기’ 안에 전환금액이 들어 있습니다.";
+    }
+    return carry;
+  }
+
   function render() {
     var body = $("resultBody");
     if (!body) return;
@@ -310,6 +374,14 @@ var IrpCalc = (function () {
         " · 공제 대상 " + money(r.recognized) + "원";
     }
 
+    /* ISA 만기 전환 계산기로 공제 대상 납입액·소득 넘기기 */
+    var toIsa = $("toIsa");
+    if (toIsa) {
+      toIsa.href =
+        "calc-isa-transfer.html?paid=" + r.recognized + "&income=" + r.income +
+        "&type=" + r.type + "&from=irp";
+    }
+
     publishShare(r);
   }
 
@@ -337,14 +409,7 @@ var IrpCalc = (function () {
     var typeSel = $("incomeType");
     if (typeSel) {
       typeSel.addEventListener("change", function () {
-        var isIncome = this.value === "income";
-        var label = $("incomeLabel");
-        var hint = $("incomeHint");
-        if (label) label.textContent = isIncome ? "종합소득금액 (연)" : "총급여 (연)";
-        if (hint)
-          hint.textContent = isIncome
-            ? "사업·기타소득이 있다면 종합소득금액을 넣으세요. 4,500만원 이하면 16.5% 구간입니다."
-            : "회사에서 받은 총급여(비과세 제외)를 넣으세요. 5,500만원 이하면 16.5% 구간입니다.";
+        syncIncomeTypeLabel();
         render();
       });
     }
@@ -354,17 +419,12 @@ var IrpCalc = (function () {
       reset.addEventListener("click", function (e) {
         e.preventDefault();
         form.reset();
-        var isIncome = false;
-        var label = $("incomeLabel");
-        var hint = $("incomeHint");
-        if (label) label.textContent = "총급여 (연)";
-        if (hint)
-          hint.textContent =
-            "회사에서 받은 총급여(비과세 제외)를 넣으세요. 5,500만원 이하면 16.5% 구간입니다. 비우면 13.2% 구간으로 계산합니다.";
+        syncIncomeTypeLabel();
         render();
       });
     }
 
+    applyCarry();
     render();
   }
 
