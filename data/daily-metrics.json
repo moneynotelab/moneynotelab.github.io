@@ -3,8 +3,8 @@
   "site": "머니노트 랩",
   "page": "https://moneynotelab.github.io/dashboard.html",
   "schedule": "매일 07:10 (한국시간)",
-  "generated_at": "2026-12-18T07:11:39+09:00",
-  "generated_at_utc": "2026-12-17T22:11:39+00:00",
+  "generated_at": "2026-12-19T07:14:56+09:00",
+  "generated_at_utc": "2026-12-18T22:14:56+00:00",
   "run": {
     "status": "ok",
     "refreshed": 6,
@@ -21,16 +21,16 @@
       "decimals": 2,
       "source_id": "ecb",
       "note": "ECB 기준환율을 원화로 환산한 참고값",
-      "value": 1344.58,
-      "as_of": "2026-12-17",
-      "prev": 1351.5,
+      "value": 1345.05,
+      "as_of": "2026-12-18",
+      "prev": 1344.58,
       "status": "ok",
-      "updated_at": "2026-12-18T07:11:39+09:00",
-      "change": -6.92,
-      "change_pct": -0.51,
+      "updated_at": "2026-12-19T07:14:56+09:00",
+      "change": 0.47,
+      "change_pct": 0.03,
       "change_unit": "원",
-      "prev_as_of": "2026-12-16",
-      "display": "1,344.58원"
+      "prev_as_of": "2026-12-17",
+      "display": "1,345.05원"
     },
     {
       "id": "jpy100_krw",
@@ -40,16 +40,16 @@
       "decimals": 2,
       "source_id": "ecb",
       "note": "ECB 교차환율로 계산",
-      "value": 834.16,
-      "as_of": "2026-12-17",
-      "prev": 834.21,
+      "value": 832.85,
+      "as_of": "2026-12-18",
+      "prev": 834.16,
       "status": "ok",
-      "updated_at": "2026-12-18T07:11:39+09:00",
-      "change": -0.05,
-      "change_pct": -0.01,
+      "updated_at": "2026-12-19T07:14:56+09:00",
+      "change": -1.31,
+      "change_pct": -0.16,
       "change_unit": "원",
-      "prev_as_of": "2026-12-16",
-      "display": "834.16원"
+      "prev_as_of": "2026-12-17",
+      "display": "832.85원"
     },
     {
       "id": "eur_krw",
@@ -59,16 +59,16 @@
       "decimals": 2,
       "source_id": "ecb",
       "note": "ECB 교차환율로 계산",
-      "value": 1440.18,
-      "as_of": "2026-12-17",
-      "prev": 1446.65,
+      "value": 1439.74,
+      "as_of": "2026-12-18",
+      "prev": 1440.18,
       "status": "ok",
-      "updated_at": "2026-12-18T07:11:39+09:00",
-      "change": -6.47,
-      "change_pct": -0.45,
+      "updated_at": "2026-12-19T07:14:56+09:00",
+      "change": -0.44,
+      "change_pct": -0.03,
       "change_unit": "원",
-      "prev_as_of": "2026-12-16",
-      "display": "1,440.18원"
+      "prev_as_of": "2026-12-17",
+      "display": "1,439.74원"
     },
     {
       "id": "cny_krw",
@@ -78,16 +78,16 @@
       "decimals": 2,
       "source_id": "ecb",
       "note": "ECB 교차환율로 계산",
-      "value": 200.53,
-      "as_of": "2026-12-17",
-      "prev": 201.36,
+      "value": 200.64,
+      "as_of": "2026-12-18",
+      "prev": 200.53,
       "status": "ok",
-      "updated_at": "2026-12-18T07:11:39+09:00",
-      "change": -0.83,
-      "change_pct": -0.41,
+      "updated_at": "2026-12-19T07:14:56+09:00",
+      "change": 0.11,
+      "change_pct": 0.05,
       "change_unit": "원",
-      "prev_as_of": "2026-12-16",
-      "display": "200.53원"
+      "prev_as_of": "2026-12-17",
+      "display": "200.64원"
     },
     {
       "id": "bok_base_rate",
@@ -101,7 +101,7 @@
       "as_of": "2026-11",
       "prev": 3.0,
       "status": "ok",
-      "updated_at": "2026-12-18T07:11:39+09:00",
+      "updated_at": "2026-12-19T07:14:56+09:00",
       "change": 0.25,
       "change_pct": null,
       "change_unit": "%p",
@@ -120,7 +120,7 @@
       "as_of": "2026-10",
       "prev": 2.878866,
       "status": "ok",
-      "updated_at": "2026-12-18T07:11:39+09:00",
+      "updated_at": "2026-12-19T07:14:56+09:00",
       "change": -0.1,
       "change_pct": null,
       "change_unit": "%p",
@@ -130,10 +130,6 @@
   ],
   "history": {
     "usd_krw": [
-      {
-        "d": "2026-09-25",
-        "v": 1355.05
-      },
       {
         "d": "2026-09-28",
         "v": 1357.93
@@ -369,6 +365,10 @@
       {
         "d": "2026-12-17",
         "v": 1344.58
+      },
+      {
+        "d": "2026-12-18",
+        "v": 1345.05
       }
     ]
   },
@@ -380,7 +380,7 @@
       "homepage": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "license": "공개 API, 키 불필요",
       "status": "ok",
-      "elapsed_ms": 256
+      "elapsed_ms": 26941
     },
     {
       "id": "fred",
@@ -398,7 +398,7 @@
       "homepage": "https://stats.bis.org/",
       "license": "공개 API, 키 불필요",
       "status": "ok",
-      "elapsed_ms": 523
+      "elapsed_ms": 509
     },
     {
       "id": "bis_cpi",
@@ -407,7 +407,7 @@
       "homepage": "https://stats.bis.org/",
       "license": "공개 API, 키 불필요",
       "status": "ok",
-      "elapsed_ms": 511
+      "elapsed_ms": 1552
     }
   ],
   "disclaimer": "공개 기관·국제기구 고시 값을 그대로 옮긴 참고용 지표입니다. 국내 은행 고시 환율·실제 적용 금리와는 차이가 있을 수 있습니다."
