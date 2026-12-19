@@ -3,8 +3,8 @@
   "site": "머니노트 랩",
   "page": "https://moneynotelab.github.io/dashboard.html",
   "schedule": "매일 07:10 (한국시간)",
-  "generated_at": "2026-12-19T07:14:56+09:00",
-  "generated_at_utc": "2026-12-18T22:14:56+00:00",
+  "generated_at": "2026-12-20T07:15:53+09:00",
+  "generated_at_utc": "2026-12-19T22:15:53+00:00",
   "run": {
     "status": "ok",
     "refreshed": 6,
@@ -25,7 +25,7 @@
       "as_of": "2026-12-18",
       "prev": 1344.58,
       "status": "ok",
-      "updated_at": "2026-12-19T07:14:56+09:00",
+      "updated_at": "2026-12-20T07:15:53+09:00",
       "change": 0.47,
       "change_pct": 0.03,
       "change_unit": "원",
@@ -44,7 +44,7 @@
       "as_of": "2026-12-18",
       "prev": 834.16,
       "status": "ok",
-      "updated_at": "2026-12-19T07:14:56+09:00",
+      "updated_at": "2026-12-20T07:15:53+09:00",
       "change": -1.31,
       "change_pct": -0.16,
       "change_unit": "원",
@@ -63,7 +63,7 @@
       "as_of": "2026-12-18",
       "prev": 1440.18,
       "status": "ok",
-      "updated_at": "2026-12-19T07:14:56+09:00",
+      "updated_at": "2026-12-20T07:15:53+09:00",
       "change": -0.44,
       "change_pct": -0.03,
       "change_unit": "원",
@@ -82,7 +82,7 @@
       "as_of": "2026-12-18",
       "prev": 200.53,
       "status": "ok",
-      "updated_at": "2026-12-19T07:14:56+09:00",
+      "updated_at": "2026-12-20T07:15:53+09:00",
       "change": 0.11,
       "change_pct": 0.05,
       "change_unit": "원",
@@ -101,7 +101,7 @@
       "as_of": "2026-11",
       "prev": 3.0,
       "status": "ok",
-      "updated_at": "2026-12-19T07:14:56+09:00",
+      "updated_at": "2026-12-20T07:15:53+09:00",
       "change": 0.25,
       "change_pct": null,
       "change_unit": "%p",
@@ -120,7 +120,7 @@
       "as_of": "2026-10",
       "prev": 2.878866,
       "status": "ok",
-      "updated_at": "2026-12-19T07:14:56+09:00",
+      "updated_at": "2026-12-20T07:15:53+09:00",
       "change": -0.1,
       "change_pct": null,
       "change_unit": "%p",
@@ -380,7 +380,7 @@
       "homepage": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "license": "공개 API, 키 불필요",
       "status": "ok",
-      "elapsed_ms": 26941
+      "elapsed_ms": 266
     },
     {
       "id": "fred",
@@ -398,7 +398,7 @@
       "homepage": "https://stats.bis.org/",
       "license": "공개 API, 키 불필요",
       "status": "ok",
-      "elapsed_ms": 509
+      "elapsed_ms": 526
     },
     {
       "id": "bis_cpi",
@@ -407,7 +407,7 @@
       "homepage": "https://stats.bis.org/",
       "license": "공개 API, 키 불필요",
       "status": "ok",
-      "elapsed_ms": 1552
+      "elapsed_ms": 503
     }
   ],
   "disclaimer": "공개 기관·국제기구 고시 값을 그대로 옮긴 참고용 지표입니다. 국내 은행 고시 환율·실제 적용 금리와는 차이가 있을 수 있습니다."
