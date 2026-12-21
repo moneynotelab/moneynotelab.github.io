@@ -105,15 +105,40 @@ var PensionWithdrawCalc = (function () {
     return Math.min(d, BASE.pensionDeductionCap);
   }
 
+  /* 소득세법 제55조 기본세율 — calc-retirement.js(RetireCalc.bracketFor)가 없을 때의 예비 구현 */
+  var FALLBACK_BRACKETS = [
+    { limit: 14000000, pct: 6, progressive: 0 },
+    { limit: 50000000, pct: 15, progressive: 1260000 },
+    { limit: 88000000, pct: 24, progressive: 5760000 },
+    { limit: 150000000, pct: 35, progressive: 15440000 },
+    { limit: 300000000, pct: 38, progressive: 19940000 },
+    { limit: 500000000, pct: 40, progressive: 25940000 },
+    { limit: 1000000000, pct: 42, progressive: 35940000 },
+    { limit: null, pct: 45, progressive: 65940000 }
+  ];
+  function ownBracket(taxBase) {
+    for (var i = 0; i < FALLBACK_BRACKETS.length; i++) {
+      var b = FALLBACK_BRACKETS[i];
+      if (b.limit === null || taxBase <= b.limit) {
+        return { pct: b.pct, tax: Math.max(0, Math.floor((taxBase * b.pct) / 100) - b.progressive) };
+      }
+    }
+    return { pct: 0, tax: 0 };
+  }
+
   /* 종합과세 참고 세액 — 다른 종합소득 없이 본인 기본공제 150만원만 반영 */
   function comprehensive(eligible) {
     var e = num(eligible);
     var ded = pensionDeduction(e);
     var income = Math.max(0, e - ded);
     var taxBase = Math.max(0, income - BASE.basicDeduction);
-    var bracket = { pct: 0, tax: 0 };
-    if (taxBase > 0 && typeof RetireCalc !== "undefined" && RetireCalc.bracketFor) {
+    var bracket;
+    if (taxBase <= 0) {
+      bracket = { pct: 0, tax: 0 };
+    } else if (typeof RetireCalc !== "undefined" && RetireCalc.bracketFor) {
       bracket = RetireCalc.bracketFor(taxBase);
+    } else {
+      bracket = ownBracket(taxBase);
     }
     var incomeTax = bracket.tax;
     var localTax = Math.floor((incomeTax * BASE.localTaxPct) / 100);
