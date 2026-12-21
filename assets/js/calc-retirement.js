@@ -311,6 +311,18 @@ var RetireCalc = (function () {
     setHTML("irp20", wonText(p20) + (lump > 0 ? '<small>−' + money(r.pensionSaved[1]) + "원</small>" : ""));
     setHTML("irp30", wonText(p30) + (lump > 0 ? '<small>−' + money(r.pensionSaved[2]) + "원</small>" : ""));
 
+    /* 연금 수령 한도·세금 계산기로 퇴직급여·퇴직소득세 넘기기 (2026-12-21) */
+    var toWithdraw = $("toWithdraw");
+    if (toWithdraw) {
+      if (r.amount > 0) {
+        toWithdraw.href = "calc-pension-withdraw.html?value=" + r.amount + "&rTax=" + r.totalTax + "&from=retire";
+        toWithdraw.textContent = "이 퇴직소득세로 연금 수령 한도·세금 계산하기 →";
+      } else {
+        toWithdraw.href = "calc-pension-withdraw.html";
+        toWithdraw.textContent = "연금 수령 한도·세금 계산기로 가기 →";
+      }
+    }
+
     var bars = { barLump: 100, bar10: 70, bar20: 60, bar30: 50 };
     for (var key in bars) {
       var bar = $(key);

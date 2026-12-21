@@ -222,10 +222,10 @@ main { display: block; }
 }
 .nav a {
   display: inline-block;
-  padding: 8px 5px;
+  padding: 8px 4px;
   border-radius: 9px;
   color: var(--ink-2);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1440,7 +1440,7 @@ legend {
 [data-error] { margin-top: 14px; }
 
 @media (min-width: 1001px) and (max-width: 1180px) {
-  .nav a { font-size: 0.78rem; padding: 6px 4px; }
+  .nav a { font-size: 0.76rem; padding: 6px 3px; }
   .brand__sub { display: none; }
 }
 
