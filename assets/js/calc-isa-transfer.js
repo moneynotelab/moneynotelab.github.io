@@ -6,7 +6,7 @@
    - 지금 소득 구간에서 실제로 얼마를 더 돌려받는가
    - 만기일부터 60일 마감일은 언제이고, 올해 공제를 받으려면 언제까지 넣어야 하는가
 
-   근거 (1차 출처, 확인일 2026-12-17)
+   근거 (1차 출처, 확인일 2026-12-24)
    - 소득세법 제59조의3 제1항: 연금계좌 납입액의 12%(종합소득금액 4,500만원 이하 또는
      근로소득만 있는 경우 총급여 5,500만원 이하 15%) 세액공제. 연금저축 600만원,
      연금저축+퇴직연금 합산 900만원 한도.
@@ -15,12 +15,20 @@
    - 소득세법 제59조의3 제4항: 전환금액이 있으면 전환금액의 100분의 10 또는 300만원
      (직전 과세기간과 해당 과세기간에 걸쳐 납입한 경우 300만원에서 직전 과세기간에
      적용된 금액을 차감) 중 적은 금액을 기본 한도에 더한 금액까지 인정.
+     ※ 2027. 1. 1. 시행(법률 제22151호, 2026. 12. 22. 공포)부터는 전환 대상에 생산적금융 ISA가
+       더해지고, 300만원에서 '직전 2개 과세기간'에 이 항목으로 적용받은 금액 합계를 뺀다.
+       부칙 제10조 제2항에 따라 2027. 1. 1. 이후 연금계좌에 납입하는 분부터 적용(2026년 계산 유지).
    - 소득세법 시행령 제118조의2 제3항: 계약기간이 만료된 날부터 60일 이내 납입.
    - 소득세법 시행령 제40조의2 제2항: 전환금액은 연간 1,800만원 한도와 별도
      (연금계좌 누적 납입 1억원 한도에는 포함, ISA 만기일 기준 잔액이 한도).
    - 조세특례제한법 제91조의18: ISA 비과세 한도 일반형 200만원·서민·농어민형 400만원,
      초과분 9% 분리과세(지방소득세 포함 9.9%), 계약기간 3년 이상, 3년 전 중도해지 추징,
-     3년 경과 후 연금계좌 납입 시 계약기간 만료로 봄(제11항).
+     3년 경과 후 연금계좌 납입 시 계약기간 만료로 봄(제11항 — 2027. 1. 1. 시행본은 제12항).
+   - 조세특례제한법 제91조의29(2027. 1. 1. 시행, 법률 제22152호, 2026. 12. 22. 공포):
+     생산적금융 ISA — 이자·배당 전액 비과세(금액 한도 없음), 총납입한도 2억원,
+     연간 납입한도 = 2,000만원 × (1 + 가입 후 경과연수, 최대 9년) − 누적 납입금액,
+     계약기간 3년 이상, 청년은 납입금 10%(연 200만원 한도) 소득공제.
+     → productionLimit() 이 이 연간 한도만 계산한다(2027년 가입분부터 적용, 계산기 본체는 2026년 기준).
 
    계산 가정 (화면에도 같은 내용을 적는다)
    - 만기 수령(예정) 금액은 ISA 해지로 원천징수되기 전 잔액(원금+운용수익)이다.
@@ -46,7 +54,11 @@ var IsaTransferCalc = (function () {
     isaFreeSeomin: 4000000,    // ISA 서민·농어민형 비과세 한도
     isaTaxPer1000: 99,         // 9% + 지방소득세 10% = 9.9% (1000분의 99)
     isaMinYears: 3,            // 의무가입 3년
-    yearEnd: { y: 2026, m: 12, d: 31 }
+    yearEnd: { y: 2026, m: 12, d: 31 },
+    // 2027. 1. 1. 시행 조세특례제한법 제91조의29 (생산적금융 ISA) — 연간 한도 계산용
+    pfAnnual: 20000000,        // 연간 기준 2,000만원
+    pfTotal: 200000000,        // 총납입한도 2억원
+    pfMaxYears: 9              // 연간 한도에 반영하는 경과연수 상한(9년 이상은 9년)
   };
 
   var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
@@ -115,6 +127,42 @@ var IsaTransferCalc = (function () {
       text: y + "년 " + m + "월 " + d + "일 (" + w + ")",
       iso: y + "-" + (m < 10 ? "0" + m : m) + "-" + (d < 10 ? "0" + d : d)
     };
+  }
+
+  /* 2027년 1월 1일 시행 조세특례제한법 제91조의29 제2항 제4호 — 생산적금융 ISA 연간 납입한도
+     연간 한도 = 2,000만원 × (1 + 가입 후 경과연수, 9년 이상은 9년) − 누적 납입금액
+     총납입한도 2억원이 별도 상한이다. yearsElapsed 0 = 가입 첫해. */
+  function productionLimit(yearsElapsed, cumulativePaid) {
+    var ys = String(yearsElapsed === null || yearsElapsed === undefined ? "" : yearsElapsed);
+    var neg = ys.indexOf("-") >= 0;
+    var raw = ys.replace(/[^0-9]/g, "");
+    var years = raw === "" ? 0 : parseInt(raw, 10);
+    if (neg || !isFinite(years) || years < 0) years = 0;
+    var paid = num(cumulativePaid);
+    var counted = Math.min(years, BASE.pfMaxYears);
+    var cap = Math.min(BASE.pfAnnual * (1 + counted), BASE.pfTotal);
+    var remaining = Math.max(0, BASE.pfTotal - paid);
+    var available = Math.max(0, cap - paid);
+    if (available > remaining) available = remaining;
+    return {
+      years: years,
+      countedYears: counted,
+      cumulativePaid: paid,
+      annualCap: cap,
+      totalLimit: BASE.pfTotal,
+      remainingTotal: remaining,
+      available: available,
+      empty: paid >= BASE.pfTotal
+    };
+  }
+
+  /* 2027년 1월 1일 이후 연금계좌 납입분 — 소득세법 제59조의3 제4항 개정
+     추가 한도 = min(전환금액 합계 × 10%, 300만원 − 직전 2개 과세기간에 적용받은 금액 합계) */
+  function transferAdd2027(transferTotal, usedPrev2Years) {
+    var a = num(transferTotal);
+    var used = num(usedPrev2Years);
+    var cap = Math.max(0, BASE.transferMax - used);
+    return Math.min(Math.floor(a / 10), cap);
   }
 
   /* 전환금액 하나에 대한 한도·공제 계산 */
@@ -231,6 +279,8 @@ var IsaTransferCalc = (function () {
     afterDays: afterDays,
     optionFor: optionFor,
     buildSim: buildSim,
+    productionLimit: productionLimit,
+    transferAdd2027: transferAdd2027,
     calc: calc
   };
 
@@ -285,6 +335,25 @@ var IsaTransferCalc = (function () {
       gain: Number(digits($("gain") ? $("gain").value : "")) || 0,
       maturityDate: $("maturityDate") ? $("maturityDate").value : ""
     };
+  }
+
+  /* 2027년 생산적금융 ISA 연간 납입한도 미니 계산 */
+  function renderPf() {
+    var out = $("pfOut");
+    if (!out) return;
+    var yearsEl = $("pfYears");
+    var paidEl = $("pfPaid");
+    var r = IsaTransferCalc.productionLimit(yearsEl ? yearsEl.value : "0", paidEl ? paidEl.value : "0");
+    var head = (r.years === 0 ? "가입 첫해" : (r.years + 1) + "년차") + " · 누적 납입 " + wonText(r.cumulativePaid) + " → ";
+    var body;
+    if (r.empty) {
+      body = "<strong>총납입한도 2억원을 다 채웠습니다.</strong> 더 넣을 수 없습니다.";
+    } else {
+      body = "올해 납입 가능 <strong>" + wonText(r.available) + "</strong> (총 2억원 중 " +
+        wonText(r.remainingTotal) + " 남음 · 연간 한도 " + wonText(r.annualCap) +
+        (r.years > r.countedYears ? " · 경과연수는 9년으로 계산" : "") + ")";
+    }
+    out.innerHTML = head + body;
   }
 
   function syncIncomeLabels() {
@@ -399,7 +468,7 @@ var IsaTransferCalc = (function () {
         deadlineNote.innerHTML =
           "<strong>60일 마감은 " + r.deadline.text + "이지만, 전환금액은 입금한 날이 속한 과세기간에만 공제됩니다.</strong> " +
           "2026년 연말정산에 반영하려면 12월 31일 (목)까지 입금해야 하고, 금융회사 처리 시각을 감안해 12월 26~30일에 옮기세요. " +
-          "1월에 옮기면 2027년 연말정산으로 넘어가고 추가 한도는 300만원을 두 해에 합쳐 씁니다.";
+          "1월에 옮기면 2027년 연말정산으로 넘어가고, 2027년 1월 1일 이후 납입분부터는 300만원에서 직전 2개 과세기간에 적용받은 추가 한도 합계를 뺍니다.";
       } else {
         deadlineNote.innerHTML =
           "60일 마감 " + r.deadline.text + " 안에 입금하면 2026년 연말정산에 반영됩니다. " +
@@ -578,6 +647,22 @@ var IsaTransferCalc = (function () {
         render();
       });
     }
+
+    /* 2027년 생산적금융 ISA 연간 납입한도 미니 계산 (폼 밖) */
+    var pfIds = ["pfYears", "pfPaid"];
+    for (var j = 0; j < pfIds.length; j++) {
+      var pfEl = $(pfIds[j]);
+      if (!pfEl) continue;
+      pfEl.addEventListener("input", function () {
+        if (this.id === "pfPaid") formatInput(this);
+        renderPf();
+      });
+      pfEl.addEventListener("blur", function () {
+        if (this.id === "pfPaid") formatInput(this);
+        renderPf();
+      });
+    }
+    renderPf();
 
     render();
   }
