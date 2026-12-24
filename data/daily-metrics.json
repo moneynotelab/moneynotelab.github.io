@@ -3,8 +3,8 @@
   "site": "머니노트 랩",
   "page": "https://moneynotelab.github.io/dashboard.html",
   "schedule": "매일 07:10 (한국시간)",
-  "generated_at": "2026-12-24T07:15:28+09:00",
-  "generated_at_utc": "2026-12-23T22:15:28+00:00",
+  "generated_at": "2026-12-25T07:17:54+09:00",
+  "generated_at_utc": "2026-12-24T22:17:54+00:00",
   "run": {
     "status": "partial",
     "refreshed": 4,
@@ -24,16 +24,16 @@
       "decimals": 2,
       "source_id": "ecb",
       "note": "ECB 기준환율을 원화로 환산한 참고값",
-      "value": 1338.7,
-      "as_of": "2026-12-23",
-      "prev": 1338.88,
+      "value": 1334.75,
+      "as_of": "2026-12-24",
+      "prev": 1338.7,
       "status": "ok",
-      "updated_at": "2026-12-24T07:15:28+09:00",
-      "change": -0.18,
-      "change_pct": -0.01,
+      "updated_at": "2026-12-25T07:17:54+09:00",
+      "change": -3.95,
+      "change_pct": -0.3,
       "change_unit": "원",
-      "prev_as_of": "2026-12-22",
-      "display": "1,338.70원"
+      "prev_as_of": "2026-12-23",
+      "display": "1,334.75원"
     },
     {
       "id": "jpy100_krw",
@@ -43,16 +43,16 @@
       "decimals": 2,
       "source_id": "ecb",
       "note": "ECB 교차환율로 계산",
-      "value": 827.58,
-      "as_of": "2026-12-23",
-      "prev": 828.1,
+      "value": 824.17,
+      "as_of": "2026-12-24",
+      "prev": 827.58,
       "status": "ok",
-      "updated_at": "2026-12-24T07:15:28+09:00",
-      "change": -0.52,
-      "change_pct": -0.06,
+      "updated_at": "2026-12-25T07:17:54+09:00",
+      "change": -3.41,
+      "change_pct": -0.41,
       "change_unit": "원",
-      "prev_as_of": "2026-12-22",
-      "display": "827.58원"
+      "prev_as_of": "2026-12-23",
+      "display": "824.17원"
     },
     {
       "id": "eur_krw",
@@ -62,16 +62,16 @@
       "decimals": 2,
       "source_id": "ecb",
       "note": "ECB 교차환율로 계산",
-      "value": 1429.47,
-      "as_of": "2026-12-23",
-      "prev": 1431.27,
+      "value": 1427.51,
+      "as_of": "2026-12-24",
+      "prev": 1429.47,
       "status": "ok",
-      "updated_at": "2026-12-24T07:15:28+09:00",
-      "change": -1.8,
-      "change_pct": -0.13,
+      "updated_at": "2026-12-25T07:17:54+09:00",
+      "change": -1.96,
+      "change_pct": -0.14,
       "change_unit": "원",
-      "prev_as_of": "2026-12-22",
-      "display": "1,429.47원"
+      "prev_as_of": "2026-12-23",
+      "display": "1,427.51원"
     },
     {
       "id": "cny_krw",
@@ -81,16 +81,16 @@
       "decimals": 2,
       "source_id": "ecb",
       "note": "ECB 교차환율로 계산",
-      "value": 199.72,
-      "as_of": "2026-12-23",
-      "prev": 199.64,
+      "value": 199.84,
+      "as_of": "2026-12-24",
+      "prev": 199.72,
       "status": "ok",
-      "updated_at": "2026-12-24T07:15:28+09:00",
-      "change": 0.08,
-      "change_pct": 0.04,
+      "updated_at": "2026-12-25T07:17:54+09:00",
+      "change": 0.12,
+      "change_pct": 0.06,
       "change_unit": "원",
-      "prev_as_of": "2026-12-22",
-      "display": "199.72원"
+      "prev_as_of": "2026-12-23",
+      "display": "199.84원"
     },
     {
       "id": "bok_base_rate",
@@ -133,10 +133,6 @@
   ],
   "history": {
     "usd_krw": [
-      {
-        "d": "2026-10-01",
-        "v": 1361.27
-      },
       {
         "d": "2026-10-02",
         "v": 1348.28
@@ -372,6 +368,10 @@
       {
         "d": "2026-12-23",
         "v": 1338.7
+      },
+      {
+        "d": "2026-12-24",
+        "v": 1334.75
       }
     ]
   },
@@ -383,7 +383,7 @@
       "homepage": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "license": "공개 API, 키 불필요",
       "status": "ok",
-      "elapsed_ms": 251
+      "elapsed_ms": 264
     },
     {
       "id": "fred",
@@ -401,7 +401,7 @@
       "homepage": "https://stats.bis.org/",
       "license": "공개 API, 키 불필요",
       "status": "failed",
-      "elapsed_ms": 7523,
+      "elapsed_ms": 9205,
       "error": "https://stats.bis.org/api/v1/data/WS_CBPOL/M.KR?format=csv&startPeriod=2025-11 요청 실패: HTTP Error 503: Service Unavailable"
     },
     {
@@ -411,7 +411,7 @@
       "homepage": "https://stats.bis.org/",
       "license": "공개 API, 키 불필요",
       "status": "failed",
-      "elapsed_ms": 9356,
+      "elapsed_ms": 7529,
       "error": "https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.KR?format=csv&startPeriod=2024-10 요청 실패: HTTP Error 503: Service Unavailable"
     }
   ],
