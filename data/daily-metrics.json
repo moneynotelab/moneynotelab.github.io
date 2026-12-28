@@ -3,13 +3,17 @@
   "site": "머니노트 랩",
   "page": "https://moneynotelab.github.io/dashboard.html",
   "schedule": "매일 07:10 (한국시간)",
-  "generated_at": "2026-12-28T07:19:58+09:00",
-  "generated_at_utc": "2026-12-27T22:19:58+00:00",
+  "generated_at": "2026-12-28T10:46:25+09:00",
+  "generated_at_utc": "2026-12-28T01:46:25+00:00",
   "run": {
-    "status": "partial",
-    "refreshed": 4,
-    "stale": 2,
+    "status": "ok",
+    "refreshed": 6,
+    "stale": 0,
     "total": 6,
+    "fallbacks": [
+      "bok_base_rate",
+      "oecd_cpi"
+    ],
     "errors": [
       "bis_cbpol: https://stats.bis.org/api/v1/data/WS_CBPOL/M.KR?format=csv&startPeriod=2025-11 요청 실패: HTTP Error 503: Service Unavailable",
       "bis_cpi: https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.KR?format=csv&startPeriod=2024-10 요청 실패: HTTP Error 503: Service Unavailable"
@@ -28,7 +32,7 @@
       "as_of": "2026-12-24",
       "prev": 1338.7,
       "status": "ok",
-      "updated_at": "2026-12-28T07:19:58+09:00",
+      "updated_at": "2026-12-28T10:46:25+09:00",
       "change": -3.95,
       "change_pct": -0.3,
       "change_unit": "원",
@@ -47,7 +51,7 @@
       "as_of": "2026-12-24",
       "prev": 827.58,
       "status": "ok",
-      "updated_at": "2026-12-28T07:19:58+09:00",
+      "updated_at": "2026-12-28T10:46:25+09:00",
       "change": -3.41,
       "change_pct": -0.41,
       "change_unit": "원",
@@ -66,7 +70,7 @@
       "as_of": "2026-12-24",
       "prev": 1429.47,
       "status": "ok",
-      "updated_at": "2026-12-28T07:19:58+09:00",
+      "updated_at": "2026-12-28T10:46:25+09:00",
       "change": -1.96,
       "change_pct": -0.14,
       "change_unit": "원",
@@ -85,7 +89,7 @@
       "as_of": "2026-12-24",
       "prev": 199.72,
       "status": "ok",
-      "updated_at": "2026-12-28T07:19:58+09:00",
+      "updated_at": "2026-12-28T10:46:25+09:00",
       "change": 0.12,
       "change_pct": 0.06,
       "change_unit": "원",
@@ -98,17 +102,17 @@
       "label": "한국은행 기준금리",
       "unit": "%",
       "decimals": 2,
-      "source_id": "bis_cbpol",
-      "note": "월말 기준, 국제결제은행 집계",
+      "source_id": "bok_base_rate",
+      "note": "월말 기준, 한국은행 공개 기준금리 추이",
       "value": 3.25,
       "as_of": "2026-11",
       "prev": 3.0,
-      "status": "stale",
-      "stale_since": "2026-12-23T07:14:26+09:00",
-      "updated_at": "2026-12-23T07:14:26+09:00",
+      "status": "ok",
+      "updated_at": "2026-12-28T10:46:25+09:00",
       "change": 0.25,
       "change_pct": null,
       "change_unit": "%p",
+      "prev_as_of": "2026-10",
       "display": "3.25%"
     },
     {
@@ -117,18 +121,18 @@
       "label": "소비자물가 상승률",
       "unit": "%",
       "decimals": 1,
-      "source_id": "bis_cpi",
-      "note": "전년동월비, 국제결제은행 집계",
-      "value": 2.8,
-      "as_of": "2026-10",
-      "prev": 2.878866,
-      "status": "stale",
-      "stale_since": "2026-12-23T07:14:26+09:00",
-      "updated_at": "2026-12-23T07:14:26+09:00",
+      "source_id": "oecd_cpi",
+      "note": "전년동월비, OECD SDMX 집계",
+      "value": 2.7,
+      "as_of": "2026-11",
+      "prev": 2.818941,
+      "status": "ok",
+      "updated_at": "2026-12-28T10:46:25+09:00",
       "change": -0.1,
       "change_pct": null,
       "change_unit": "%p",
-      "display": "2.8%"
+      "prev_as_of": "2026-10",
+      "display": "2.7%"
     }
   ],
   "history": {
@@ -383,7 +387,7 @@
       "homepage": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
       "license": "공개 API, 키 불필요",
       "status": "ok",
-      "elapsed_ms": 241
+      "elapsed_ms": 43
     },
     {
       "id": "fred",
@@ -401,8 +405,17 @@
       "homepage": "https://stats.bis.org/",
       "license": "공개 API, 키 불필요",
       "status": "failed",
-      "elapsed_ms": 7999,
+      "elapsed_ms": 7498,
       "error": "https://stats.bis.org/api/v1/data/WS_CBPOL/M.KR?format=csv&startPeriod=2025-11 요청 실패: HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": "bok_base_rate",
+      "name": "한국은행 기준금리 추이 · 한국은행 공개 페이지 (BIS 실패 시 대체)",
+      "url": "https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643",
+      "homepage": "https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643",
+      "license": "공개 페이지, 키 불필요",
+      "status": "ok",
+      "elapsed_ms": 1432
     },
     {
       "id": "bis_cpi",
@@ -411,8 +424,17 @@
       "homepage": "https://stats.bis.org/",
       "license": "공개 API, 키 불필요",
       "status": "failed",
-      "elapsed_ms": 7514,
+      "elapsed_ms": 7496,
       "error": "https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.KR?format=csv&startPeriod=2024-10 요청 실패: HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": "oecd_cpi",
+      "name": "OECD 소비자물가 · 한국 전년동월비 (BIS 실패 시 대체)",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/KOR.M.N.CPI.PA._T.N.GY",
+      "homepage": "https://data-explorer.oecd.org/",
+      "license": "공개 API, 키 불필요",
+      "status": "ok",
+      "elapsed_ms": 40
     }
   ],
   "disclaimer": "공개 기관·국제기구 고시 값을 그대로 옮긴 참고용 지표입니다. 국내 은행 고시 환율·실제 적용 금리와는 차이가 있을 수 있습니다."

@@ -14,6 +14,11 @@
          · WS_LONG_CPI: 한국 소비자물가 전년동월비(월)
     3) FRED CSV (미국 세인트루이스 연준, 키 없음)  https://fred.stlouisfed.org/graph/fredgraph.csv
          · DEXKOUS : 원/달러 (미 연준 H.10 고시) — 1)이 실패할 때만 쓰는 대체 소스
+    4) 한국은행 공개 페이지 (키 없음)  https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643
+         · 한국은행 「기준금리 추이」 표 — 2)의 WS_CBPOL 이 실패할 때만 쓰는 기준금리 대체 소스
+    5) OECD SDMX API (키 없음)  https://sdmx.oecd.org/public/rest/data/
+         · OECD.SDD.TPS DSD_PRICES@DF_PRICES_ALL 「KOR.M.N.CPI.PA._T.N.GY」
+           — 2)의 WS_LONG_CPI 가 실패할 때만 쓰는 소비자물가 전년동월비 대체 소스
 
 안전장치 (fail-safe)
     · 소스 하나가 실패해도 나머지 지표는 갱신한다(부분 성공).
@@ -32,6 +37,7 @@ import csv
 import io
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -170,7 +176,7 @@ def _bis_series(flow: str, start_period: str, unit: str) -> list:
     return out
 
 
-def fetch_bok_base_rate(now: datetime) -> dict:
+def fetch_bis_base_rate(now: datetime) -> dict:
     """BIS WS_CBPOL — 한국은행 기준금리(월말 기준, %)."""
     start = (now.date() - timedelta(days=400)).strftime("%Y-%m")
     series = _bis_series("WS_CBPOL", start, "368")
@@ -181,7 +187,7 @@ def fetch_bok_base_rate(now: datetime) -> dict:
             "history": series[-24:]}
 
 
-def fetch_cpi(now: datetime) -> dict:
+def fetch_bis_cpi(now: datetime) -> dict:
     """BIS WS_LONG_CPI — 한국 소비자물가 전년동월비(%)."""
     start = (now.date() - timedelta(days=800)).strftime("%Y-%m")
     series = _bis_series("WS_LONG_CPI", start, "771")
@@ -190,6 +196,105 @@ def fetch_cpi(now: datetime) -> dict:
     return {"as_of": series[-1]["d"], "value": rnd(series[-1]["v"], 1),
             "prev": series[-2] if len(series) >= 2 else None,
             "history": series[-24:]}
+
+
+# --- BIS 장애(2026-12-24~ HTTP 503) 때 쓰는 공식 대체 소스 -------------------
+BOK_BASE_RATE_URL = (
+    "https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643"
+)
+OECD_CPI_URL = (
+    "https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/"
+    "KOR.M.N.CPI.PA._T.N.GY?startPeriod={start}&format=csvfilewithlabels"
+)
+
+
+def _bok_base_rate_changes() -> list:
+    """한국은행 「기준금리 추이」 공개 표 → 변경 이력 [{'d': 'YYYY-MM-DD', 'v': 3.25}], 오래된 순."""
+    text = fetch_text(BOK_BASE_RATE_URL, timeout=45)
+    found = {}
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", text, flags=re.S | re.I):
+        cells = [
+            re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip()
+            for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, flags=re.S | re.I)
+        ]
+        if len(cells) < 3:
+            continue
+        ym = re.fullmatch(r"(\d{4})", cells[0])
+        md = re.fullmatch(r"(\d{1,2})\s*월\s*(\d{1,2})\s*일", cells[1])
+        if not ym or not md:
+            continue
+        try:
+            value = float(cells[2].replace(",", ""))
+        except ValueError:
+            continue
+        found[f"{int(ym.group(1)):04d}-{int(md.group(1)):02d}-{int(md.group(2)):02d}"] = value
+    changes = [{"d": d, "v": found[d]} for d in sorted(found)]
+    if not changes:
+        raise RuntimeError("한국은행 기준금리 표 파싱 결과 없음")
+    return changes
+
+
+def _month_ends(now: datetime, months: int) -> list:
+    """이번 달(아직 끝나지 않음)은 빼고 최근 months 개월의 [(YYYY-MM, 말일)] 오름차순."""
+    year, month = now.year, now.month
+    out = []
+    for _ in range(months):
+        month -= 1
+        if month == 0:
+            year, month = year - 1, 12
+        nxt = date(year + 1, 1, 1) if month == 12 else date(year, month + 1, 1)
+        out.append((f"{year:04d}-{month:02d}", nxt - timedelta(days=1)))
+    out.reverse()
+    return out
+
+
+def fetch_bok_base_rate(now: datetime) -> dict:
+    """한국은행 「기준금리 추이」 공개 페이지 — BIS WS_CBPOL 실패 때 쓰는 기준금리 대체값(월말 기준, %).
+
+    BIS 월말 시리즈와 같은 모양으로 맞춘다: 각 달의 마지막 날까지 시행 중인 기준금리.
+    """
+    changes = _bok_base_rate_changes()
+    series = []
+    for label, end_day in _month_ends(now, 24):
+        value = None
+        for ch in changes:
+            if ch["d"] <= end_day.isoformat():
+                value = ch["v"]
+            else:
+                break
+        if value is not None:
+            series.append({"d": label, "v": value})
+    if not series:
+        raise RuntimeError("한국은행 기준금리 월별 값 없음")
+    return {"as_of": series[-1]["d"], "value": rnd(series[-1]["v"], 2),
+            "prev": series[-2] if len(series) >= 2 else None,
+            "history": series[-24:],
+            "source_id": "bok_base_rate",
+            "note": "월말 기준, 한국은행 공개 기준금리 추이"}
+
+
+def fetch_oecd_cpi(now: datetime) -> dict:
+    """OECD SDMX — 한국 소비자물가 전년동월비(월, %). BIS WS_LONG_CPI 실패 때 쓰는 대체값."""
+    start = (now.date() - timedelta(days=800)).strftime("%Y-%m")
+    text = fetch_text(OECD_CPI_URL.format(start=start), timeout=45)
+    found = {}
+    for row in csv.DictReader(io.StringIO(text)):
+        period = (row.get("TIME_PERIOD") or "").strip()
+        value = (row.get("OBS_VALUE") or "").strip()
+        if not re.fullmatch(r"\d{4}-\d{2}", period) or value in ("", "-"):
+            continue
+        try:
+            found[period] = float(value)
+        except ValueError:
+            continue
+    series = [{"d": d, "v": found[d]} for d in sorted(found)]
+    if not series:
+        raise RuntimeError("OECD 소비자물가 값 없음")
+    return {"as_of": series[-1]["d"], "value": rnd(series[-1]["v"], 1),
+            "prev": series[-2] if len(series) >= 2 else None,
+            "history": series[-24:],
+            "source_id": "oecd_cpi",
+            "note": "전년동월비, OECD SDMX 집계"}
 
 
 # ---------------------------------------------------------------------------
@@ -239,6 +344,13 @@ def build_metrics(fresh: dict, existing: dict, now: datetime) -> list:
         as_of = None
         prev = None
         status = "ok"
+        # 대체 소스가 값을 내주면 그 출처 id·비고를 그대로 단다(BIS 성공 때는 METRIC_SPECS 값 유지)
+        if group == "rate" and rate and rate.get("source_id"):
+            source_id = rate["source_id"]
+            note = rate.get("note") or note
+        elif group == "price" and cpi and cpi.get("source_id"):
+            source_id = cpi["source_id"]
+            note = cpi.get("note") or note
 
         if group == "fx":
             if fx_values.get(mid) is not None:
@@ -330,10 +442,23 @@ SOURCE_REGISTRY = {
         "homepage": "https://stats.bis.org/",
         "license": "공개 API, 키 불필요",
     },
+    "bok_base_rate": {
+        "name": "한국은행 기준금리 추이 · 한국은행 공개 페이지 (BIS 실패 시 대체)",
+        "url": BOK_BASE_RATE_URL,
+        "homepage": "https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643",
+        "license": "공개 페이지, 키 불필요",
+    },
     "bis_cpi": {
         "name": "국제결제은행(BIS) 소비자물가 · 한국",
         "url": "https://stats.bis.org/api/v1/data/WS_LONG_CPI/M.KR?format=csv",
         "homepage": "https://stats.bis.org/",
+        "license": "공개 API, 키 불필요",
+    },
+    "oecd_cpi": {
+        "name": "OECD 소비자물가 · 한국 전년동월비 (BIS 실패 시 대체)",
+        "url": ("https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_PRICES@DF_PRICES_ALL,1.0/"
+                "KOR.M.N.CPI.PA._T.N.GY"),
+        "homepage": "https://data-explorer.oecd.org/",
         "license": "공개 API, 키 불필요",
     },
 }
@@ -348,13 +473,16 @@ def collect(existing: dict | None = None, now: datetime | None = None,
     fetchers = fetchers or {
         "fx": lambda: fetch_fx(now),
         "fred": fetch_fred_fx,
-        "rate": lambda: fetch_bok_base_rate(now),
-        "cpi": lambda: fetch_cpi(now),
+        "rate": lambda: fetch_bis_base_rate(now),
+        "cpi": lambda: fetch_bis_cpi(now),
+        "rate_alt": lambda: fetch_bok_base_rate(now),
+        "cpi_alt": lambda: fetch_oecd_cpi(now),
     }
 
     fresh: dict = {}
     errors = []
     source_status = {}
+    fallbacks = []
 
     def run_source(key, source_id):
         started = time.time()
@@ -373,12 +501,28 @@ def collect(existing: dict | None = None, now: datetime | None = None,
             return None
 
     fresh["fx"] = run_source("fx", "ecb")
-    fresh["rate"] = run_source("rate", "bis_cbpol")
-    fresh["cpi"] = run_source("cpi", "bis_cpi")
     if not fresh["fx"]:
         fresh["fred"] = run_source("fred", "fred")
     else:
         source_status["fred"] = {"status": "skipped", "elapsed_ms": 0}
+
+    # BIS가 장애로 실패하면 공식 공개 대체 소스(한국은행 페이지·OECD SDMX)로 한 번 더 시도한다.
+    # 대체 소스까지 성공하면 6개 지표 모두 새 값이므로 status 는 ok, 대신 run.fallbacks 에 남긴다.
+    fresh["rate"] = run_source("rate", "bis_cbpol")
+    if fresh["rate"]:
+        source_status["bok_base_rate"] = {"status": "skipped", "elapsed_ms": 0}
+    elif "rate_alt" in fetchers:
+        fresh["rate"] = run_source("rate_alt", "bok_base_rate")
+        if fresh["rate"]:
+            fallbacks.append("bok_base_rate")
+
+    fresh["cpi"] = run_source("cpi", "bis_cpi")
+    if fresh["cpi"]:
+        source_status["oecd_cpi"] = {"status": "skipped", "elapsed_ms": 0}
+    elif "cpi_alt" in fetchers:
+        fresh["cpi"] = run_source("cpi_alt", "oecd_cpi")
+        if fresh["cpi"]:
+            fallbacks.append("oecd_cpi")
 
     metrics = build_metrics(fresh, existing or {}, now)
     ok_count = sum(1 for m in metrics if m["status"] == "ok")
@@ -386,7 +530,7 @@ def collect(existing: dict | None = None, now: datetime | None = None,
 
     if ok_count == 0:
         status = "failed"
-    elif errors or stale_count:
+    elif stale_count or ok_count < len(metrics):
         status = "partial"
     else:
         status = "ok"
@@ -417,6 +561,7 @@ def collect(existing: dict | None = None, now: datetime | None = None,
             "refreshed": ok_count,
             "stale": stale_count,
             "total": len(metrics),
+            "fallbacks": fallbacks,
             "errors": errors,
         },
         "metrics": metrics,
