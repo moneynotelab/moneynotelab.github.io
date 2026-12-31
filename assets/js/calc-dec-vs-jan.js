@@ -4,17 +4,18 @@
    12월 31일 퇴사(이직일 2026-12-31)와 1월 1·2일 퇴사(이직일 2027-01-01·01-02)를
    실업급여·건강보험 1월분·퇴직소득 귀속연도 세 축으로 나눠 비교한다.
 
-   기준 법령·자료 (확인일 2026-12-10)
+   기준 법령·자료 (확인일 2026-12-31)
    - 고용보험법 제45조(기초일액), 제46조① (구직급여일액 = 기초일액의 60%),
      제46조② (60%가 최저구직급여일액보다 낮으면 최저액 지급 = 하한 우선),
      제46조 (최저구직급여일액 = 이직일 최저임금 × 1일 소정근로시간 × 80%),
      제48조① (수급기간: 이직일 다음 날부터 12개월), 제50조 및 별표 1(소정급여일수)
    - 고용보험법 시행령 제68조① — 급여기초임금일액 상한.
      2026년 이직자 113,500원(2025.12.23. 개정, 2026.1.1. 시행) → 상한액 68,100원.
-     2027년 상한은 2026.9.22. 입법예고된 개정령안(공고 제2026-446호)이
-     "최저임금 × 8시간 × 1,374/1,000"으로 바꾸는 안이며, 2026.12.10. 기준 공포되지 않아
-     확정 금액이 아니다. 이 계산기는 ① 개정 전(113,500원) ② 개정안(117,614원) 두 값을
-     함께 계산해 범위로 보여 준다. 원 미만은 버린다.
+     2027년 이직자: 2026.12.31. 공포된 개정령(대통령령 제37052호, 2027.1.1. 시행)이 상한을
+     "이직일 당시 최저임금 × 8시간 × 1.374배"로 바꿨다. 10,700원 → 기초일액 상한
+     117,614.4원(원 미만 버림 117,614원) → 상한액 70,568원(117,614 × 60%, 원 미만 버림).
+     조문은 산식만 정하므로 금액은 산식으로 계산한 값이다. 부칙 제2조: 시행 전(2026.12.31.
+     까지) 이직자는 종전 규정(113,500원 → 68,100원)을 따른다.
    - 2026년 최저임금 시급 10,320원 (최저임금위원회 고시) → 하한 8시간 66,048원
    - 2027년 최저임금 시급 10,700원 (고용노동부고시 제2026-60호, 2026.8.5., 시행 2027.1.1.)
      → 하한 8시간 = 10,700 × 8 × 80% = 68,480원
@@ -60,10 +61,8 @@ var DecJanCalc = (function () {
     y2027: {
       year: 2027,
       minHourly: 10700,        // 고용노동부고시 제2026-60호
-      capBaseDaily: 113500,    // 개정 전 상한 (그대로면 상·하한 역전)
-      capBaseProposal: 117614, // 개정안: 10,700 × 8 × 1.374 (원 미만 버림)
-      capDailyRef: 68100,      // 개정 전 상한액
-      capDailyProposal: 70568  // 117,614 × 60% (원 미만 버림)
+      capBaseDaily: 117614,    // 시행령 제68조① 개정(대통령령 제37052호): 10,700 × 8 × 1.374 (원 미만 버림)
+      capDaily: 70568          // 117,614 × 60% (원 미만 버림)
     },
     minRate: 0.8,
     healthRate: 0.0719,
@@ -141,13 +140,13 @@ var DecJanCalc = (function () {
     return Math.floor(pay / days);
   }
 
-  /* 구직급여일액 — cap: "2026" | "2027low" | "2027high" */
+  /* 구직급여일액 — cap: "2026" | "2027" (2027년은 시행령 제68조① 개정 산식으로 확정) */
   function dailyFor(base, hours, cap) {
     var b = int(base);
     if (b <= 0) return { daily: 0, applied: "empty", capBase: 0, raw: 0, floor: floorDaily(hours, cap === "2026" ? 2026 : 2027) };
     var year = cap === "2026" ? 2026 : 2027;
     var floor = floorDaily(hours, year);
-    var capBase = cap === "2027high" ? BASE.y2027.capBaseProposal : BASE.y2026.capBaseDaily;
+    var capBase = cap === "2026" ? BASE.y2026.capBaseDaily : BASE.y2027.capBaseDaily;
     var capped = Math.min(b, capBase);
     var raw = Math.floor(capped * 6 / 10);
     if (raw < floor) return { daily: floor, applied: "floor", capBase: capBase, raw: raw, floor: floor };
@@ -239,18 +238,14 @@ var DecJanCalc = (function () {
     var base = baseDaily(input.totalPay, payDays);
 
     var d2026 = dailyFor(base, hours, "2026");
-    var d2027Low = dailyFor(base, hours, "2027low");
-    var d2027High = dailyFor(base, hours, "2027high");
+    var d2027 = dailyFor(base, hours, "2027");
 
     var total2026 = d2026.daily * days;
-    var total2027Low = d2027Low.daily * days;
-    var total2027High = d2027High.daily * days;
+    var total2027 = d2027.daily * days;
 
     /* 1월로 넘겼을 때 실업급여가 늘어나는 폭 */
-    var gainLow = total2027Low - total2026;
-    var gainHigh = total2027High - total2026;
-    var gainDailyLow = d2027Low.daily - d2026.daily;
-    var gainDailyHigh = d2027High.daily - d2026.daily;
+    var gain = total2027 - total2026;
+    var gainDaily = d2027.daily - d2026.daily;
 
     /* 건강보험 1월분 */
     var job = jobJanuary(input.wage);
@@ -271,8 +266,7 @@ var DecJanCalc = (function () {
     var unempYear = day.year;
 
     /* 1월로 넘겼을 때의 순차이 (지역가입자를 고른 경우) */
-    var netLow = healthDiffLocal === null ? gainLow : gainLow - healthDiffLocal;
-    var netHigh = healthDiffLocal === null ? gainHigh : gainHigh - healthDiffLocal;
+    var net = healthDiffLocal === null ? gain : gain - healthDiffLocal;
 
     return {
       retireDay: dayKey,
@@ -294,21 +288,15 @@ var DecJanCalc = (function () {
       floor2026: d2026.floor,
       cap2026: BASE.y2026.capDaily,
 
-      daily2027Low: d2027Low.daily,
-      daily2027High: d2027High.daily,
-      applied2027Low: d2027Low.applied,
-      applied2027High: d2027High.applied,
-      floor2027: d2027Low.floor,
-      cap2027Ref: BASE.y2027.capDailyRef,
-      cap2027Proposal: BASE.y2027.capDailyProposal,
+      daily2027: d2027.daily,
+      applied2027: d2027.applied,
+      floor2027: d2027.floor,
+      cap2027: BASE.y2027.capDaily,
 
       total2026: total2026,
-      total2027Low: total2027Low,
-      total2027High: total2027High,
-      gainLow: gainLow,
-      gainHigh: gainHigh,
-      gainDailyLow: gainDailyLow,
-      gainDailyHigh: gainDailyHigh,
+      total2027: total2027,
+      gain: gain,
+      gainDaily: gainDaily,
 
       wage: job.wage,
       jobHealth: job.health,
@@ -328,8 +316,7 @@ var DecJanCalc = (function () {
       retireRate: retireTax ? retireTax.effectiveRate : null,
       attributionYear: day.dec ? 2026 : 2027,
 
-      netLow: netLow,
-      netHigh: netHigh
+      net: net
     };
   }
 
@@ -420,7 +407,7 @@ var DecJanCalc = (function () {
       ShareCard.clear();
       return;
     }
-    var gain = rangeText(r.gainLow, r.gainHigh);
+    var gain = wonText(r.gain);
     ShareCard.update({
       page: "dec-vs-jan",
       title: "12월 퇴사 vs 1월 퇴사 비교",
@@ -430,11 +417,11 @@ var DecJanCalc = (function () {
       big: "+" + gain,
       conditions: [
         "퇴직 전 3개월 급여 " + wonText(Number(digits(input.totalPay)) || 0) + " · 1일 " + r.hours + "시간",
-        "2027년 상한 미확정 → 하한 68,480원 / 개정안 70,568원"
+        "2027년 상한 70,568원(확정) · 하한 68,480원"
       ],
       metrics: [
         { label: "2026년 이직자 총액", value: wonText(r.total2026) },
-        { label: "2027년 하한 총액", value: wonText(r.total2027Low) },
+        { label: "2027년 이직자 총액", value: wonText(r.total2027) },
         { label: "1월분 건강보험(직장)", value: wonText(r.jobTotal) }
       ],
       source: "moneynotelab.github.io/calc-dec-vs-jan.html"
@@ -456,7 +443,7 @@ var DecJanCalc = (function () {
       if (empty) {
         mainEl.innerHTML = '<span class="verdict__amount">퇴직 전 3개월 급여를</span> 입력하세요';
       } else {
-        mainEl.innerHTML = '<span class="verdict__amount">+' + rangeText(r.gainLow, r.gainHigh) + "</span> 실업급여";
+        mainEl.innerHTML = '<span class="verdict__amount">+' + wonText(r.gain) + "</span> 실업급여";
       }
     }
     setText("verdictLabel", r.retireDayLabel + " 퇴사 · " + r.age + "세 · " + r.periodLabel);
@@ -466,31 +453,21 @@ var DecJanCalc = (function () {
         sub.textContent = "퇴직 전 3개월 임금 총액을 넣으면 두 이직일의 실업급여를 나란히 계산합니다.";
       } else {
         sub.textContent =
-          "1월로 넘기면 하루 " + wonText(r.gainDailyLow) +
-          (r.gainDailyLow !== r.gainDailyHigh ? " ~ " + wonText(r.gainDailyHigh) : "") +
-          "씩, " + r.days + "일이면 " + rangeText(r.gainLow, r.gainHigh) + " 더 받습니다.";
+          "1월로 넘기면 하루 " + wonText(r.gainDaily) +
+          "씩, " + r.days + "일이면 " + wonText(r.gain) + " 더 받습니다.";
       }
     }
 
     setText("mDaily2026", empty ? "—" : wonText(r.daily2026));
-    setText("mDaily2027", empty ? "—" : rangeText(r.daily2027Low, r.daily2027High));
-    setText("mGainDay", empty ? "—" : rangeText(r.gainDailyLow, r.gainDailyHigh));
-    setText("mGainTotal", empty ? "—" : rangeText(r.gainLow, r.gainHigh));
+    setText("mDaily2027", empty ? "—" : wonText(r.daily2027));
+    setText("mGainDay", empty ? "—" : wonText(r.gainDaily));
+    setText("mGainTotal", empty ? "—" : wonText(r.gain));
 
     setText("tBase", empty ? "—" : wonText(r.base));
     setText("tFloor2026", wonText(r.floor2026) + " (" + r.hours + "시간 × 10,320원 × 80%)");
     setText("tFloor2027", wonText(r.floor2027) + " (" + r.hours + "시간 × 10,700원 × 80%)");
     setText("tApplied2026", empty ? "—" : APPLIED[r.applied2026]);
-    var a27 = $("tApplied2027");
-    if (a27) {
-      if (empty) {
-        a27.textContent = "—";
-      } else if (r.daily2027Low === r.daily2027High) {
-        a27.textContent = APPLIED[r.applied2027Low];
-      } else {
-        a27.textContent = "개정 전 " + APPLIED[r.applied2027Low] + " / 개정안 " + APPLIED[r.applied2027High];
-      }
-    }
+    setText("tApplied2027", empty ? "—" : APPLIED[r.applied2027]);
 
     /* 건강보험 1월분 */
     setText("hJob", wonText(r.jobTotal) + " (건강 " + wonText(r.jobHealth) + " + 장기요양 " + wonText(r.jobLtc) + ")");
@@ -522,7 +499,7 @@ var DecJanCalc = (function () {
     }
 
     /* 순차이 */
-    setText("nNet", empty ? "—" : rangeText(r.netLow, r.netHigh));
+    setText("nNet", empty ? "—" : wonText(r.net));
     var nNote = $("nNote");
     if (nNote) {
       if (empty) {
@@ -531,7 +508,7 @@ var DecJanCalc = (function () {
         nNote.textContent = "1월분 지역보험료를 계산하지 못해 실업급여 차이만 더했습니다.";
       } else {
         nNote.textContent =
-          "실업급여 차이 " + rangeText(r.gainLow, r.gainHigh) + "에서 1월분 건강보험 차이 " +
+          "실업급여 차이 " + wonText(r.gain) + "에서 1월분 건강보험 차이 " +
           wonText(r.healthDiffLocal) + "을 뺀 값입니다. 임의계속가입을 고르면 1월분은 직장가입자와 같은 금액이라 " +
           "건강보험 차이가 0원이 됩니다.";
       }
@@ -549,8 +526,8 @@ var DecJanCalc = (function () {
     if (tbody) {
       var rows = [
         ["적용 연도", "2026년 이직자", "2027년 이직자"],
-        ["1일 구직급여액", empty ? "—" : wonText(r.daily2026), empty ? "—" : rangeText(r.daily2027Low, r.daily2027High)],
-        ["총 예상 수급액(" + r.days + "일)", empty ? "—" : wonText(r.total2026), empty ? "—" : rangeText(r.total2027Low, r.total2027High)],
+        ["1일 구직급여액", empty ? "—" : wonText(r.daily2026), empty ? "—" : wonText(r.daily2027)],
+        ["총 예상 수급액(" + r.days + "일)", empty ? "—" : wonText(r.total2026), empty ? "—" : wonText(r.total2027)],
         ["2027년 1월분 건강보험", r.locTotal === null ? "—" : wonText(r.locTotal) + " (지역)", wonText(r.jobTotal) + " (직장·근로자 부담)"],
         ["퇴직소득 귀속연도", "2026년", "2027년"],
         ["퇴직소득세", r.retireTax === null ? "—" : wonText(r.retireTax), r.retireTax === null ? "—" : wonText(r.retireTax)]

@@ -20,9 +20,13 @@ var HealthCalc = (function () {
     minMonthly: 20160,
     maxMonthly: 4591740,
     propertyDeduction: 100000000, // 1억원
-    lowIncomeThreshold: 3360000 // 연 336만원 이하 → 소득분 하한
+    lowIncomeThreshold: 3360000, // 연 336만원 이하 → 소득분 하한
+    ltcRate2027: 0.009994,       // 2027년 장기요양보험료율(소득 대비) — 보건복지부 2026.10.30. 장기요양위원회 의결
+    healthRate2027: 0.0719,      // 2027년 건강보험료율 동결 — 2026.9.8. 제15차 건정심
+    pointValue2027: 211.5        // 2027년 재산 부과점수당 금액 동결 — 같은 건정심
   };
   BASE.ltcRatio = BASE.ltcRate / BASE.healthRate; // 0.1314047...
+  BASE.ltcRatio2027 = BASE.ltcRate2027 / BASE.healthRate2027; // 0.139 (건강보험료의 13.90%)
 
   /* 재산등급별 점수표 — [등급 상한(만원), 점수]. 마지막은 상한 없음(null). */
   var PROPERTY_GRADES = [
@@ -129,6 +133,21 @@ var HealthCalc = (function () {
     };
   }
 
+  /* 2027년 1월분 미리보기 — 확정된 2027년 값(건강보험료율 7.19% 동결·재산 점수당 211.5원 동결·
+     장기요양보험료율 0.9994% = 건강보험료의 13.90%)만 반영한다. 건강보험료는 같으므로
+     장기요양보험료만 2027년 비율(13.90%)로 다시 계산한다. */
+  function preview2027(input) {
+    var arb = arbitraryPremium(input.avgMonthlyWage);
+    var loc = localPremium(input);
+    var arbLtc = floor10(arb.health * BASE.ltcRatio2027);
+    var locLtc = floor10(loc.health * BASE.ltcRatio2027);
+    return {
+      arbitrary: { health: arb.health, ltc: arbLtc, total: arb.health + arbLtc, delta: arbLtc - arb.ltc },
+      local: { health: loc.health, ltc: locLtc, total: loc.health + locLtc, delta: locLtc - loc.ltc },
+      ratio: BASE.ltcRatio2027
+    };
+  }
+
   /* 두 제도 비교 */
   function compare(input) {
     var arb = arbitraryPremium(input.avgMonthlyWage);
@@ -196,6 +215,7 @@ var HealthCalc = (function () {
     arbitraryPremium: arbitraryPremium,
     localPremium: localPremium,
     compare: compare,
+    preview2027: preview2027,
     deadlineFor: deadlineFor,
     weekday: weekday,
     floor10: floor10,
@@ -275,6 +295,7 @@ var HealthCalc = (function () {
       var el = $(id);
       if (el) el.hidden = true;
     });
+    setText("preview2027", "");
     if (typeof ShareCard !== "undefined") ShareCard.clear();
   }
 
@@ -450,6 +471,15 @@ var HealthCalc = (function () {
           " 월별 보험료 상한(4,591,740원)이 적용되었습니다.";
       }
     }
+
+    /* 2027년 1월분 미리보기 (장기요양보험료율만 0.9994% = 건강보험료의 13.90%로 바뀜) */
+    var p27 = HealthCalc.preview2027(input);
+    setText(
+      "preview2027",
+      "2027년 1월분 미리보기(장기요양보험료율 0.9994% = 건강보험료의 13.90%, 건강보험료율 7.19%는 그대로): " +
+        "임의계속가입 " + money(p27.arbitrary.total) + "원(지금보다 +" + money(p27.arbitrary.delta) + "원) · " +
+        "지역가입자 " + money(p27.local.total) + "원(+" + money(p27.local.delta) + "원)."
+    );
 
     publishShare(r, input);
   }
